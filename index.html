@@ -38,6 +38,9 @@ button.b:active{transform:scale(.97)}
 button.b:disabled{opacity:.4}
 button.big{width:100%;padding:16px;font-size:18px;background:var(--brass);color:#1b140a;border:none}
 button.big.stop{background:var(--warn);color:#fff}
+#playBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 24px));z-index:50;display:none}
+#playBar button{box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#playBar.on{display:block}
 button.sm{padding:6px 10px;font-size:14px}
 .bpm{font-size:64px;font-weight:700;text-align:center;line-height:1;font-variant-numeric:tabular-nums}
 .bpm small{font-size:16px;color:var(--muted);font-weight:500;margin-left:4px}
@@ -151,7 +154,7 @@ ul.help li+li{margin-top:8px}
     <button class="tile" data-go="instrument"><i>⚙️</i>Instrument<span>Instellingen</span></button>
     <button class="tile" data-go="hulp"><i>❓</i>Handleiding<span>Zo werkt de app</span></button>
   </div>
-  <p class="muted" style="text-align:center;margin-top:18px">Oefenmaatje voor brassband Euphonia · gemaakt door Rudi<br>Versie 17 · 2 december 2026</p>
+  <p class="muted" style="text-align:center;margin-top:18px">Oefenmaatje voor brassband Euphonia · gemaakt door Rudi<br>Versie 18 · 2 december 2026</p>
 </section>
 
 <!-- HANDLEIDING -->
@@ -593,6 +596,7 @@ ul.help li+li{margin-top:8px}
   </div>
 </section>
 </main>
+<div id="playBar"><button class="b big" id="playBarBtn">▶ Speel</button></div>
 
 <script>
 (function(){
@@ -925,6 +929,7 @@ function go(id){
   if(id==='akkoorden')renderChord();
   if(id==='inblazen')renderExercise();
   if(id==='techniek')renderTech();
+  syncBar();
   try{if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);}catch(e){}
 }
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{
@@ -978,7 +983,7 @@ $('iA4').addEventListener('change',e=>{cfg.a4=Math.max(430,Math.min(450,+e.targe
 $('frOk').addEventListener('click',()=>{cfg.instr=$('frInstr').value;cfg.clef=I().clefs[0];$('firstRun').style.display='none';applyInstrument();});
 
 /* =================== SPEEL-ENGINE (notenreeks) =================== */
-const P={playing:false,bus:null,raf:null,times:[],box:null,end:0,onEnd:null};
+const P={cur:-2,playing:false,bus:null,raf:null,times:[],box:null,end:0,onEnd:null};
 function playSeq(seq,o){
   stopEverything();audio();
   P.bus=ctx.createGain();P.bus.connect(master);
@@ -992,18 +997,42 @@ function playSeq(seq,o){
     b+=it.d;
   });
   if(o.click)for(let i=0;i<Math.ceil(b);i++)click(start+i*beat,1,P.bus);
-  P.end=start+b*beat;P.box=o.box;P.onEnd=o.onEnd;P.playing=true;
+  P.cur=-2;P.end=start+b*beat;P.box=o.box;P.onEnd=o.onEnd;P.playing=true;
   keepAwake(true);
   const loop=()=>{
     if(!P.playing)return;
     const now=ctx.currentTime;let cur=-1;
     for(let i=0;i<P.times.length;i++)if(P.times[i]<=now)cur=i;
-    highlight(P.box,cur);
+    if(cur!==P.cur){P.cur=cur;highlight(P.box,cur);followNote(cur);}
     if(now>=P.end+0.1){const cb=P.onEnd;stopSeq();if(cb)cb();return;}
     P.raf=requestAnimationFrame(loop);
   };
   P.raf=requestAnimationFrame(loop);
 }
+// meescrollen: houd de klinkende noot in beeld, boven de zwevende speelknop
+function followNote(i){
+  if(i<0||!P.box)return;
+  const g=P.box.querySelector(`.n[data-i="${i}"]`);if(!g)return;
+  const r=g.getBoundingClientRect(),bar=$('playBar').classList.contains('on')?90:20;
+  if(r.top<70||r.bottom>window.innerHeight-bar-20){
+    window.scrollBy({top:r.top-window.innerHeight*0.22,behavior:'smooth'});
+  }
+}
+// zwevende speelknop: zichtbaar als de gewone speelknop buiten beeld is
+let barIO=null;const barSeen=new Map();
+function activePlayBtn(){const sec=document.querySelector('main>section.on');return sec?sec.querySelector('[data-seqplay]'):null;}
+function syncBar(){
+  const real=activePlayBtn(),bar=$('playBar'),bb=$('playBarBtn');
+  const show=!!real&&barSeen.get(real)===false;
+  bar.classList.toggle('on',show);
+  if(real){bb.textContent=real.textContent;bb.classList.toggle('stop',real.classList.contains('stop'));}
+}
+function watchPlayBtn(btn){
+  if(!('IntersectionObserver' in window))return;
+  if(!barIO)barIO=new IntersectionObserver(es=>{es.forEach(e=>barSeen.set(e.target,e.isIntersecting));syncBar();});
+  barIO.observe(btn);
+}
+$('playBarBtn').addEventListener('click',()=>{const real=activePlayBtn();if(real)real.click();});
 function stopSeq(){
   if(!P.playing)return;
   P.playing=false;cancelAnimationFrame(P.raf);
@@ -1011,6 +1040,7 @@ function stopSeq(){
   if(P.box)highlight(P.box,-1);
   keepAwake(false);
   document.querySelectorAll('[data-seqplay]').forEach(b=>{b.textContent='▶ Speel';b.classList.remove('stop');});
+  syncBar();
 }
 // herbruikbare spelerkaart
 function buildPlayer(card,key,getSeq,getBox,getTitle,defBpm){
@@ -1043,8 +1073,9 @@ function buildPlayer(card,key,getSeq,getBox,getTitle,defBpm){
     playSeq(seq,{bpm:st.bpm,tone:st.mode!=='click',click:st.mode!=='tone',countIn:true,box:getBox(),onEnd:()=>{
       if(st.rep){if(st.grow)setB(st.bpm+st.grow);q('msg').textContent=`Nog een keer, nu op ${st.bpm} bpm`;start();}
     }});
-    btn.textContent='■ Stop';btn.classList.add('stop');q('msg').textContent='';
+    btn.textContent='■ Stop';btn.classList.add('stop');q('msg').textContent='';syncBar();
   };
+  watchPlayBtn(btn);
   btn.addEventListener('click',()=>{if(P.playing)stopSeq();else start();});
   q('done').addEventListener('click',()=>{
     addLog({t:Date.now(),piece:getTitle(),min:0,bpm:st.bpm,note:''});
