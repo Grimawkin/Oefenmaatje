@@ -102,6 +102,12 @@ ul.log .main div:first-child{font-weight:600}
 .staff{width:100%;overflow:hidden;background:#fbf7ef;border-radius:10px;padding:6px 4px}
 .staff svg{display:block;width:100%;height:auto;color:#2a2219}
 .staff .n.hl{color:#c27a00}
+.staff .lnbg{fill:transparent;transition:fill .2s}
+.staff .lnbg.on{fill:rgba(226,170,60,.18)}
+details.tips summary{cursor:pointer;font-weight:700;color:var(--brass2);list-style:none}
+details.tips summary::-webkit-details-marker{display:none}
+details.tips summary::after{content:' ▸'}
+details.tips[open] summary::after{content:' ▾'}
 .staff .n.hl text{fill:#c27a00}
 .tip{background:#16120e;border-left:3px solid var(--brass);border-radius:6px;padding:10px 12px;font-size:14px;line-height:1.45}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
@@ -154,7 +160,7 @@ ul.help li+li{margin-top:8px}
     <button class="tile" data-go="instrument"><i>⚙️</i>Instrument<span>Instellingen</span></button>
     <button class="tile" data-go="hulp"><i>❓</i>Handleiding<span>Zo werkt de app</span></button>
   </div>
-  <p class="muted" style="text-align:center;margin-top:18px">Oefenmaatje voor brassband Euphonia · gemaakt door Rudi<br>Versie 18 · 2 december 2026</p>
+  <p class="muted" style="text-align:center;margin-top:18px">Oefenmaatje voor brassband Euphonia · gemaakt door Rudi<br>Versie 19 · 5 december 2026</p>
 </section>
 
 <!-- HANDLEIDING -->
@@ -268,11 +274,11 @@ ul.help li+li{margin-top:8px}
     </div>
     <div class="status" id="sMsg" style="color:var(--muted)"></div>
   </div>
+  <div class="card" id="sPlayer"></div>
   <div class="card">
     <h2 id="sTitle">Toonladder</h2>
     <div class="staff" id="sStaff"></div>
   </div>
-  <div class="card" id="sPlayer"></div>
 </section>
 
 <!-- AKKOORDEN -->
@@ -320,12 +326,12 @@ ul.help li+li{margin-top:8px}
     <p class="muted" id="eDesc" style="margin:10px 0 0"></p>
     <div class="row"><label class="check"><input type="checkbox" id="eFing" checked> Grepen</label></div>
   </div>
+  <div class="card" id="ePlayer"></div>
   <div class="card">
     <h2 id="eTitle">Oefening</h2>
     <div class="staff" id="eStaff"></div>
     <div class="status" id="eMsg" style="color:var(--muted)"></div>
   </div>
-  <div class="card" id="ePlayer"></div>
 </section>
 
 <!-- TECHNIEK (Clarke-stijl) -->
@@ -344,13 +350,9 @@ ul.help li+li{margin-top:8px}
     </div>
     <div class="status" id="tMsg" style="color:var(--muted)"></div>
   </div>
-  <div class="card">
-    <h2 id="tTitle">Oefening</h2>
-    <div class="staff" id="tStaff"></div>
-  </div>
   <div class="card" id="tPlayer"></div>
-  <div class="card">
-    <h2>Zo oefen je dit</h2>
+  <details class="card tips">
+    <summary>Zo oefen je dit</summary>
     <ul class="help">
       <li>Speel <b>zacht en gebonden</b>. Elk blokje speel je <b>in één adem</b>, ook de herhalingen.</li>
       <li>Na elk blokje gaat het patroon een <b>halve toon</b> verder. Adem rustig in tijdens de rust.</li>
@@ -358,6 +360,10 @@ ul.help li+li{margin-top:8px}
       <li>Hoorbaar of voelbaar knijpen? Dan stop je dat blokje en speel je het lager of langzamer.</li>
       <li>De oefeningen zijn geïnspireerd op de <i>Technical Studies</i> van Herbert L. Clarke, maar het zijn eigen patronen.</li>
     </ul>
+  </details>
+  <div class="card">
+    <h2 id="tTitle">Oefening</h2>
+    <div class="staff" id="tStaff"></div>
   </div>
 </section>
 
@@ -713,6 +719,7 @@ function renderStaff(box,items,opts){
   const off=clef==='treble'?0:-14;
   let s=`<svg viewBox="0 0 ${W} ${LH*lines.length}" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,system-ui,sans-serif">`;
   lines.forEach((line,li)=>{
+    s+=`<rect class="lnbg" data-l="${li}" x="0" y="${li*LH+4}" width="${W}" height="${LH-8}" rx="8"/>`;
     const y0=li*LH+top,yb=y0+staffH;
     const yOf=di=>yb-(di-ref)*sp/2;
     const isFinal=li===lines.length-1;
@@ -734,7 +741,7 @@ function renderStaff(box,items,opts){
       const state={};
       m.forEach(i=>{
         const it=items[i];const cx=x+nW/2;
-        s+=`<g class="n" data-i="${i}">`;
+        s+=`<g class="n" data-i="${i}" data-l="${li}">`;
         if(it.rest){
           if(it.d>=4)s+=`<rect x="${cx-6}" y="${y0+sp}" width="12" height="${sp/2}" fill="currentColor"/>`;
           else s+=`<rect x="${cx-6}" y="${y0+2*sp-sp/2}" width="12" height="${sp/2}" fill="currentColor"/>`;
@@ -792,7 +799,7 @@ function clefF(x,y0,sp){
   <circle cx="${x+5}" cy="${yF+0.3*sp}" r="2.6" fill="currentColor"/>
   <circle cx="${x+22}" cy="${yF-0.5*sp}" r="1.7" fill="currentColor"/><circle cx="${x+22}" cy="${yF+0.5*sp}" r="1.7" fill="currentColor"/>`;
 }
-function highlight(box,i){box.querySelectorAll('.n').forEach(g=>g.classList.toggle('hl',+g.dataset.i===i));}
+function highlight(box,i){box.querySelectorAll('.n').forEach(g=>g.classList.toggle('hl',+g.dataset.i===i));if(i<0)box.querySelectorAll('.lnbg').forEach(r=>r.classList.remove('on'));}
 
 /* =================== AUDIO =================== */
 let ctx=null,outBus=null,master=null,droneBus=null,synthBus=null;
@@ -997,7 +1004,7 @@ function playSeq(seq,o){
     b+=it.d;
   });
   if(o.click)for(let i=0;i<Math.ceil(b);i++)click(start+i*beat,1,P.bus);
-  P.cur=-2;P.end=start+b*beat;P.box=o.box;P.onEnd=o.onEnd;P.playing=true;
+  P.cur=-2;P.line=-1;P.seq=seq;P.follow=o.follow!==false;P.end=start+b*beat;P.box=o.box;P.onEnd=o.onEnd;P.playing=true;
   keepAwake(true);
   const loop=()=>{
     if(!P.playing)return;
@@ -1009,14 +1016,25 @@ function playSeq(seq,o){
   };
   P.raf=requestAnimationFrame(loop);
 }
-// meescrollen: houd de klinkende noot in beeld, boven de zwevende speelknop
+// meescrollen als een bladomslag: de actieve notenbalk licht op; is het de onderste balk
+// die nog in beeld past, dan springt die naar boven op een rustig moment (rust, lange noot
+// of laatste noot van de regel). Valt de actieve balk buiten beeld, dan direct.
 function followNote(i){
   if(i<0||!P.box)return;
   const g=P.box.querySelector(`.n[data-i="${i}"]`);if(!g)return;
-  const r=g.getBoundingClientRect(),bar=$('playBar').classList.contains('on')?90:20;
-  if(r.top<70||r.bottom>window.innerHeight-bar-20){
-    window.scrollBy({top:r.top-window.innerHeight*0.22,behavior:'smooth'});
-  }
+  const l=+g.dataset.l;
+  if(l!==P.line){P.line=l;P.box.querySelectorAll('.lnbg').forEach(r=>r.classList.toggle('on',+r.dataset.l===l));}
+  if(!P.follow)return;
+  const lnR=P.box.querySelector(`.lnbg[data-l="${l}"]`).getBoundingClientRect();
+  const topM=12,botM=window.innerHeight-($('playBar').classList.contains('on')?96:16);
+  const turn=()=>window.scrollBy({top:lnR.top-topM,behavior:'auto'});
+  if(lnR.top<0||lnR.bottom>botM){turn();return;}
+  const nx=P.box.querySelector(`.lnbg[data-l="${l+1}"]`);if(!nx)return;
+  if(nx.getBoundingClientRect().bottom<=botM)return; // volgende balk staat al in beeld
+  const it=P.seq[i],ng=P.box.querySelector(`.n[data-i="${i+1}"]`);
+  const lastOfLine=!ng||+ng.dataset.l!==l;
+  const restAhead=P.seq.slice(i+1).some((x,k)=>{const gg=P.box.querySelector(`.n[data-i="${i+1+k}"]`);return gg&&+gg.dataset.l===l&&(x.rest||x.d>=2);});
+  if(it.rest||(it.d>=2&&!restAhead)||lastOfLine)turn();
 }
 // zwevende speelknop: zichtbaar als de gewone speelknop buiten beeld is
 let barIO=null;const barSeen=new Map();
@@ -1044,7 +1062,7 @@ function stopSeq(){
 }
 // herbruikbare spelerkaart
 function buildPlayer(card,key,getSeq,getBox,getTitle,defBpm){
-  const st=store.get('bo.player.'+key,{bpm:defBpm,mode:'both',grow:0,rep:false});
+  const st=Object.assign({follow:true},store.get('bo.player.'+key,{bpm:defBpm,mode:'both',grow:0,rep:false}));
   card.innerHTML=`<h2>Oefenen</h2>
   <div class="row"><label>Tempo</label><input type="number" min="30" max="240" data-k="bpm" value="${st.bpm}"><label>bpm</label>
   <button class="b sm" data-k="minus">−4</button><button class="b sm" data-k="plus">+4</button></div>
@@ -1053,6 +1071,7 @@ function buildPlayer(card,key,getSeq,getBox,getTitle,defBpm){
   </div></div>
   <div class="row"><label class="check"><input type="checkbox" data-k="rep" ${st.rep?'checked':''}> Herhalen</label>
   <label>elke keer +</label><input type="number" min="0" max="10" data-k="grow" value="${st.grow}" style="width:60px"><label>bpm</label></div>
+  <div class="row"><label class="check"><input type="checkbox" data-k="follow" ${st.follow?'checked':''}> Meescrollen met de noten</label></div>
   <div class="row" style="margin-top:12px"><button class="b big" data-seqplay="${key}">▶ Speel</button></div>
   <div class="row"><button class="b" data-k="done" style="flex:1">✅ Gehaald op dit tempo</button></div>
   <div class="status" data-k="msg"></div>`;
@@ -1066,11 +1085,12 @@ function buildPlayer(card,key,getSeq,getBox,getTitle,defBpm){
   q('minus').addEventListener('click',()=>setB(st.bpm-4));
   q('plus').addEventListener('click',()=>setB(st.bpm+4));
   q('rep').addEventListener('change',e=>{st.rep=e.target.checked;save();});
+  q('follow').addEventListener('change',e=>{st.follow=e.target.checked;P.follow=st.follow;save();});
   q('grow').addEventListener('change',e=>{st.grow=Math.max(0,Math.min(10,+e.target.value||0));save();});
   const btn=card.querySelector('[data-seqplay]');
   const start=()=>{
     const seq=getSeq();if(!seq||!seq.length){q('msg').textContent='Niets te spelen binnen jouw bereik.';return;}
-    playSeq(seq,{bpm:st.bpm,tone:st.mode!=='click',click:st.mode!=='tone',countIn:true,box:getBox(),onEnd:()=>{
+    playSeq(seq,{follow:st.follow,bpm:st.bpm,tone:st.mode!=='click',click:st.mode!=='tone',countIn:true,box:getBox(),onEnd:()=>{
       if(st.rep){if(st.grow)setB(st.bpm+st.grow);q('msg').textContent=`Nog een keer, nu op ${st.bpm} bpm`;start();}
     }});
     btn.textContent='■ Stop';btn.classList.add('stop');q('msg').textContent='';syncBar();
