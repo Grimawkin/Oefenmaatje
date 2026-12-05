@@ -150,7 +150,7 @@ ul.help li+li{margin-top:8px}
     <button class="tile" data-go="routine"><i>📋</i>Routine<span>Oefenen met plan en timer</span></button>
     <button class="tile pitch" data-go="inblazen"><i>🌬️</i>Inblazen<span>Lange tonen en lipslurs</span></button>
     <button class="tile pitch" data-go="toonladders"><i>🎼</i>Toonladders<span>Met noten en grepen</span></button>
-    <button class="tile pitch" data-go="techniek"><i>⚡</i>Techniek<span>Oefeningen in de stijl van Clarke</span></button>
+    <button class="tile pitch" data-go="techniek"><i>⚡</i>Techniek<span>Vingers en lippen soepel</span></button>
     <button class="tile pitch" data-go="akkoorden" data-basic="1"><i>🎶</i>Akkoorden<span>Zuiver spelen: terts en kwint</span></button>
     <button class="tile pitch" data-go="tuner" data-basic="1"><i>🎯</i>Stemapparaat<span>Met naald, via de microfoon</span></button>
     <button class="tile pitch" data-go="drone" data-basic="1"><i>🎵</i>Stemtoon<span>Stemmen op gehoor</span></button>
@@ -160,7 +160,7 @@ ul.help li+li{margin-top:8px}
     <button class="tile" data-go="instrument"><i>⚙️</i>Instrument<span>Instellingen</span></button>
     <button class="tile" data-go="hulp"><i>❓</i>Handleiding<span>Zo werkt de app</span></button>
   </div>
-  <p class="muted" style="text-align:center;margin-top:18px">Oefenmaatje voor brassband Euphonia · gemaakt door Rudi<br>Versie 19 · 5 december 2026</p>
+  <p class="muted" style="text-align:center;margin-top:18px">Oefenmaatje voor brassband Euphonia · gemaakt door Rudi<br>Versie 20 · 5 december 2026</p>
 </section>
 
 <!-- HANDLEIDING -->
@@ -196,7 +196,7 @@ ul.help li+li{margin-top:8px}
     <h2>De onderdelen</h2>
     <ul class="help">
       <li><b>📋 Routine:</b> een oefenplan met timer per onderdeel. Stemtoon en metronoom gaan vanzelf aan. Pas onderdelen aan onder <i>Routine aanpassen</i>. Een afgeronde routine komt in je logboek.</li>
-      <li><b>⚡ Techniek:</b> korte, gebonden patronen in de stijl van Clarke. Je speelt een blokje in één adem, daarna schuift het een halve toon op. Kies richting, herhalingen per adem, beginnoot en het aantal stappen.</li>
+      <li><b>⚡ Techniek:</b> korte, gebonden patronen. Je speelt een blokje in één adem, daarna schuift het een halve toon op. Kies richting, herhalingen per adem, beginnoot en het aantal stappen.</li>
       <li><b>🌬️ Inblazen:</b> lange tonen, zachte aanzet, lipslurs en een vingeroefening, met noten en grepen op het scherm.</li>
       <li><b>🎼 Toonladders:</b> majeur, mineur en chromatisch, met voortekening en grepen. De noot die klinkt kleurt mee. Tik op <b>Gehaald</b> om je tempo vast te leggen.</li>
       <li><b>🎶 Akkoorden:</b> kies of jij grondtoon, terts of kwint speelt. <b>Band speelt mee</b> laat de andere tonen klinken. <b>Hoor het verschil</b> laat getemperd en zuiver na elkaar horen. De waarden zijn oefenreferenties ten opzichte van de grondtoon, geen universele correcties: in een stuk hangt de beste toonhoogte af van de functie van de toon en van wat de band doet.</li>
@@ -334,7 +334,7 @@ ul.help li+li{margin-top:8px}
   </div>
 </section>
 
-<!-- TECHNIEK (Clarke-stijl) -->
+<!-- TECHNIEK -->
 <section id="techniek">
   <div class="card">
     <div class="row"><select id="tSel" style="flex:1"></select></div>
@@ -358,7 +358,6 @@ ul.help li+li{margin-top:8px}
       <li>Na elk blokje gaat het patroon een <b>halve toon</b> verder. Adem rustig in tijdens de rust.</li>
       <li>Begin langzaam. Gaat het een paar keer gelijk en ontspannen, zet het tempo dan een paar bpm hoger.</li>
       <li>Hoorbaar of voelbaar knijpen? Dan stop je dat blokje en speel je het lager of langzamer.</li>
-      <li>De oefeningen zijn geïnspireerd op de <i>Technical Studies</i> van Herbert L. Clarke, maar het zijn eigen patronen.</li>
     </ul>
   </details>
   <div class="card">
@@ -981,13 +980,13 @@ function applyInstrument(){
   $('sOct').value=cfg.level==2?'2':'1';
   initDroneUI();
 }
-$('iSel').addEventListener('change',e=>{cfg.instr=e.target.value;cfg.clef=I().clefs[0];stopEverything();applyInstrument();});
+$('iSel').addEventListener('change',e=>{cfg.instr=e.target.value;cfg.clef=I().clefs[0];stopEverything();applyInstrument();techInstrChanged();});
 document.querySelectorAll('#iClef button').forEach(b=>b.addEventListener('click',()=>{cfg.clef=b.dataset.v;stopEverything();applyInstrument();}));
 document.querySelectorAll('#iLevel button').forEach(b=>b.addEventListener('click',()=>{cfg.level=+b.dataset.v;applyInstrument();}));
 $('iNat').addEventListener('change',e=>{cfg.nat=e.target.checked;saveCfg();});
 $('iLift').addEventListener('change',e=>{cfg.lift=e.target.checked;saveCfg();if(D.on)startDrone();if(C.on)startChord();droneLabel();});
 $('iA4').addEventListener('change',e=>{cfg.a4=Math.max(430,Math.min(450,+e.target.value||442));applyInstrument();});
-$('frOk').addEventListener('click',()=>{cfg.instr=$('frInstr').value;cfg.clef=I().clefs[0];$('firstRun').style.display='none';applyInstrument();});
+$('frOk').addEventListener('click',()=>{cfg.instr=$('frInstr').value;cfg.clef=I().clefs[0];$('firstRun').style.display='none';applyInstrument();techInstrChanged();});
 
 /* =================== SPEEL-ENGINE (notenreeks) =================== */
 const P={cur:-2,playing:false,bus:null,raf:null,times:[],box:null,end:0,onEnd:null};
@@ -1335,21 +1334,21 @@ function renderExercise(){
 function rebuildExPlayer(){const ex=EX[+$('eSel').value];buildPlayer($('ePlayer'),'ex.'+ex.id,()=>curEx,()=>$('eStaff'),()=>ex.key?`${ex.name} (${$('eKey').selectedOptions[0].textContent})`:ex.name,ex.bpm);}
 rebuildExPlayer();
 
-/* =================== TECHNIEK (Clarke-stijl) =================== */
+/* =================== TECHNIEK =================== */
 // Patronen: 'c' = halve tonen t.o.v. de grondtoon, 'g' = trappen van de majeurtoonladder (1 = grondtoon).
 // Lengtes zijn veelvouden van 4, zodat elk blokje netjes in hele maten valt.
 const TECH=[
   {id:'chrom',name:'Chromatisch kringetje',bpm:80,c:[0,1,2,1],
-   desc:'Drie halve tonen heen en weer, steeds opnieuw, zonder tong. Houd de vingers dicht bij de ventielen en de lucht gelijkmatig.'},
+   desc:'Drie halve tonen heen en weer, steeds opnieuw, gebonden. Houd de lucht gelijkmatig en de bewegingen klein.'},
   {id:'five',name:'Vijf tonen op en neer',bpm:80,g:[1,2,3,4,5,4,3,2],
    desc:'Tonen 1 t/m 5 van de majeurtoonladder op en neer. Na elk blokje schuift het een halve toon op, dus je komt vanzelf door alle toonsoorten.'},
   {id:'arp1',name:'Gebroken akkoord',bpm:72,g:[1,3,5,3],
    desc:'Grondtoon, terts en kwint. Laat de lucht doorstromen bij de sprongen. De lippen doen het werk, niet de druk op het mondstuk.'},
-  {id:'oct',name:'Toonladder tot de none (gevorderd)',bpm:72,g:[1,2,3,4,5,6,7,8,9,8,7,6,5,4,3,2],
+  {id:'oct',name:'Toonladder tot de none',bpm:72,g:[1,2,3,4,5,6,7,8,9,8,7,6,5,4,3,2],
    desc:'De toonladder tot net boven het octaaf en terug. Speel de bovenkant net zo ontspannen als de onderkant.'},
-  {id:'arp2',name:'Akkoord tot de decime (gevorderd)',bpm:66,g:[1,3,5,8,10,8,5,3],
+  {id:'arp2',name:'Akkoord tot de decime',bpm:66,g:[1,3,5,8,10,8,5,3],
    desc:'Een gebroken akkoord over meer dan een octaaf. Begin laag en rustig, en stop als het knijpen wordt.'},
-  {id:'four',name:'Toonladder in groepjes van vier (gevorderd)',bpm:72,g:[1,2,3,4,2,3,4,5,3,4,5,6,4,5,6,7,5,6,7,8,8,7,6,5,4,3,2,1],
+  {id:'four',name:'Toonladder in groepjes van vier',bpm:72,g:[1,2,3,4,2,3,4,5,3,4,5,6,4,5,6,7,5,6,7,8,8,7,6,5,4,3,2,1],
    desc:'Telkens vier tonen omhoog, en een trap hoger opnieuw. Daarna de toonladder in één keer terug.'}
 ];
 const MAJ=[0,2,4,5,7,9,11];
@@ -1372,7 +1371,10 @@ function techBlock(ex,root,reps){
   return out;
 }
 $('tSel').innerHTML=TECH.map((e,i)=>`<option value="${i}">${e.name}</option>`).join('');
-const tState=store.get('bo.tech',{i:0,dir:1,rep:2,steps:5,start:null});
+// instrumentgroep: lage koperblazers spreken trager aan en hebben meer lucht nodig
+function techGroup(){const id=I().id;return ['ebb','bbb','btb'].includes(id)?'laag':['bar','eup','tbn'].includes(id)?'midden':'hoog';}
+const TECH_GRP={hoog:{f:1,rep:2},midden:{f:0.9,rep:2},laag:{f:0.75,rep:1}};
+const tState=store.get('bo.tech',{i:0,dir:1,rep:TECH_GRP[techGroup()].rep,steps:5,start:null});
 $('tSel').value=Math.min(tState.i,TECH.length-1);$('tDir').value=tState.dir;$('tRep').value=tState.rep;$('tSteps').value=tState.steps;
 let curTech=[];
 function techSeq(){
@@ -1397,17 +1399,28 @@ function techSeq(){
   const msg=n<steps?`Na ${n} ${n===1?'stap':'stappen'} kom je aan de rand van je bereik, dus daar stopt de oefening.`:'';
   return {seq,msg};
 }
-function techTitle(){const ex=TECH[+$('tSel').value];return `${ex.name.replace(/ \(gevorderd\)/,'')} · vanaf ${$('tStart').selectedOptions[0]?$('tStart').selectedOptions[0].textContent:''} ${+$('tDir').value>0?'omhoog':'omlaag'}`;}
+function techTitle(){const ex=TECH[+$('tSel').value];return `${ex.name} · vanaf ${$('tStart').selectedOptions[0]?$('tStart').selectedOptions[0].textContent:''} ${+$('tDir').value>0?'omhoog':'omlaag'}`;}
 function renderTech(){
   stopSeq();
   if(I().kind==='perc')return;
   const ex=TECH[+$('tSel').value];
-  $('tDesc').textContent=ex.desc;$('tTitle').textContent=ex.name;
+  $('tDesc').textContent=ex.desc+(I().kind==='slide'?' Trombone: speel gebonden met een zachte legatotong ("doe" of "loe") en beweeg de schuif snel en kort, zodat je niet tussen de tonen glijdt.':'')+(techGroup()==='laag'?' Lage tonen spreken trager aan: neem een rustig tempo en adem op tijd.':'');
+  $('tTitle').textContent=ex.name;
   const r=techSeq();curTech=r.seq;$('tMsg').textContent=r.msg;
   renderStaff($('tStaff'),curTech,{fing:$('tFing').checked,key:0});
   Object.assign(tState,{i:+$('tSel').value,dir:+$('tDir').value,rep:+$('tRep').value,steps:+$('tSteps').value});store.set('bo.tech',tState);
 }
-function rebuildTechPlayer(){const ex=TECH[+$('tSel').value];buildPlayer($('tPlayer'),'tech.'+ex.id,()=>curTech,()=>$('tStaff'),techTitle,ex.bpm);}
+function rebuildTechPlayer(){
+  const ex=TECH[+$('tSel').value],g=techGroup();
+  const bpm=Math.max(40,Math.round(ex.bpm*TECH_GRP[g].f/2)*2);
+  buildPlayer($('tPlayer'),'tech.'+ex.id+(g==='hoog'?'':'.'+g),()=>curTech,()=>$('tStaff'),techTitle,bpm);
+}
+let techLastGrp=techGroup();
+function techInstrChanged(){
+  const g=techGroup();if(g===techLastGrp)return;techLastGrp=g;
+  $('tRep').value=TECH_GRP[g].rep;tState.rep=TECH_GRP[g].rep;tState.start=null;$('tStart').innerHTML='';store.set('bo.tech',tState);
+  rebuildTechPlayer();
+}
 ['tSel','tDir','tRep','tStart','tSteps','tFing'].forEach(id=>$(id).addEventListener('change',()=>{
   if(id==='tSel'){tState.start=null;$('tStart').value='';rebuildTechPlayer();}
   if(id==='tDir'){tState.start=null;$('tStart').innerHTML='';}
@@ -1810,7 +1823,7 @@ const DEFAULTS=[
     {n:'Lange tonen op de stemtoon',m:5,tool:'drone'},
     {n:'Lipslurs',m:5,tool:'metro',bpm:72,grow:1},
     {n:'Toonladders & articulatie',m:5,tool:'metro',bpm:84,grow:1},
-    {n:'Techniek (Arban / Clarke)',m:5,tool:'metro',bpm:90,grow:1},
+    {n:'Techniek',m:5,tool:'metro',bpm:90,grow:1},
     {n:'Concertstuk: lastige passages',m:6,tool:'none'},
     {n:'Uitspelen: zacht en mooi',m:2,tool:'drone'}]},
   {name:'Kort maar krachtig (15 min)',steps:[
