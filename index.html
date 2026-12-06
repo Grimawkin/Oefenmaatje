@@ -49,6 +49,8 @@ button.sm{padding:6px 10px;font-size:14px}
 .dot{width:22px;height:22px;border-radius:50%;background:#3a3128;transition:background .05s}
 .dot.acc{border:2px solid var(--brass)}
 .dot.lit{background:var(--brass2)}
+.dot.grp{border:2px solid #8a7350}
+.dots .dgap{width:10px}
 .check{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--text)}
 .check input{width:20px;height:20px;accent-color:var(--brass)}
 .muted{color:var(--muted);font-size:13px}
@@ -160,7 +162,7 @@ ul.help li+li{margin-top:8px}
     <button class="tile" data-go="instrument"><i>⚙️</i>Instrument<span>Instellingen</span></button>
     <button class="tile" data-go="hulp"><i>❓</i>Handleiding<span>Zo werkt de app</span></button>
   </div>
-  <p class="muted" style="text-align:center;margin-top:18px">Oefenmaatje voor brassband Euphonia · gemaakt door Rudi<br>Versie 20 · 5 december 2026</p>
+  <p class="muted" style="text-align:center;margin-top:18px">Oefenmaatje voor brassband Euphonia · gemaakt door Rudi<br>Versie 21 · 6 december 2026</p>
 </section>
 
 <!-- HANDLEIDING -->
@@ -198,11 +200,14 @@ ul.help li+li{margin-top:8px}
       <li><b>📋 Routine:</b> een oefenplan met timer per onderdeel. Stemtoon en metronoom gaan vanzelf aan. Pas onderdelen aan onder <i>Routine aanpassen</i>. Een afgeronde routine komt in je logboek.</li>
       <li><b>⚡ Techniek:</b> korte, gebonden patronen. Je speelt een blokje in één adem, daarna schuift het een halve toon op. Kies richting, herhalingen per adem, beginnoot en het aantal stappen.</li>
       <li><b>🌬️ Inblazen:</b> lange tonen, zachte aanzet, lipslurs en een vingeroefening, met noten en grepen op het scherm.</li>
+      <li><b>🔢 Vier ventielen:</b> euphonium, Es-bas en Bes-bas tonen grepen voor 4 ventielen (compenserend). Een <b>oranje</b> greep is een zuivere hulpgreep: 4 in plaats van 1-3 en 2-4 in plaats van 1-2-3. Heb je 3 ventielen, zet het dan uit bij Instrument. De laagste toon is de pedaal-C (open).</li>
+      <li><b>🎯 Triggers:</b> bij cornet en sopraan staat bij de lage D en G (1-3) en de lage Cis en Fis (1-2-3) een oranje <b>T</b>: die tonen zijn van zichzelf te hoog, dus gebruik je trigger.</li>
+      <li><b>👂 Gehoor gaat voor:</b> hulpgrepen en triggers zijn theorie en een hulpmiddel. Elk instrument en elke speler is anders: een goed gehoor is belangrijker. Luister naar de band en stel bij.</li>
       <li><b>🎼 Toonladders:</b> majeur, mineur en chromatisch, met voortekening en grepen. De noot die klinkt kleurt mee. Tik op <b>Gehaald</b> om je tempo vast te leggen.</li>
       <li><b>🎶 Akkoorden:</b> kies of jij grondtoon, terts of kwint speelt. <b>Band speelt mee</b> laat de andere tonen klinken. <b>Hoor het verschil</b> laat getemperd en zuiver na elkaar horen. De waarden zijn oefenreferenties ten opzichte van de grondtoon, geen universele correcties: in een stuk hangt de beste toonhoogte af van de functie van de toon en van wat de band doet.</li>
       <li><b>🎯 Stemapparaat:</b> druk op Start en sta de microfoon toe. Je ziet de noot zoals jij hem leest. Speel je in een akkoord, kies dan bij <i>Waar mik je op?</i> een doel.</li>
       <li><b>🎵 Stemtoon:</b> een aanhoudende toon om op gehoor te stemmen. De knoppen Stem-Bes, Stem-A en Stem-F laten zien welke noot jij speelt.</li>
-      <li><b>⏱️ Metronoom:</b> met maatsoort, onderverdeling en tempoladder. De tempoladder versnelt vanzelf van je begin- naar je eindtempo.</li>
+      <li><b>⏱️ Metronoom:</b> met elke maatsoort (ook 5/8, 7/8 en 9/8 met groepering zoals 2+2+3), onderverdeling en tempoladder. De tempoladder versnelt vanzelf van je begin- naar je eindtempo.</li>
       <li><b>🔁 Loop:</b> laad een opname, zet A en B rond een lastige passage en verlaag de snelheid. De toonhoogte blijft gelijk.</li>
       <li><b>📒 Logboek:</b> oefentijd, weekdoel en tempo-records. Routines en toonladders vullen het automatisch.</li>
     </ul>
@@ -243,6 +248,7 @@ ul.help li+li{margin-top:8px}
       <label>Stemming A =</label><input type="number" id="iA4" value="442" min="430" max="450"><label>Hz</label>
     </div>
     <div class="row">
+      <label class="check" id="iFourRow"><input type="checkbox" id="iFour" checked> 4 ventielen (compenserend)</label>
       <label class="check"><input type="checkbox" id="iLift" checked> Lage tonen hoger afspelen</label>
       <label class="check"><input type="checkbox" id="iNat" checked> Natuurlijkere klank bij toonladders en oefeningen</label>
     </div>
@@ -407,7 +413,8 @@ ul.help li+li{margin-top:8px}
 <!-- METRONOOM -->
 <section id="metro">
   <div class="card">
-    <div class="bpm"><span id="bpmVal">90</span><small>bpm</small></div>
+    <div class="bpm"><span id="bpmVal">90</span><small id="bpmUnit">bpm</small></div>
+    <div class="sub" id="meterName" style="margin-top:-2px"></div>
     <div class="sub" id="tempoName">Andante</div>
     <div class="dots" id="dots"></div>
     <div class="row">
@@ -423,12 +430,19 @@ ul.help li+li{margin-top:8px}
   <div class="card">
     <h2>Instellingen</h2>
     <div class="row">
-      <label for="beats">Tellen per maat</label>
-      <select id="beats"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select>
-      <label for="sub">Onderverdeling</label>
-      <select id="sub"><option value="1">geen</option><option value="2">achtsten</option><option value="3">triolen</option><option value="4">zestienden</option></select>
+      <label for="beats">Maatsoort</label>
+      <select id="beats"></select><span style="font-size:22px;font-weight:700">/</span>
+      <select id="den"><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option><option value="16">16</option></select>
     </div>
-    <div class="row"><label class="check"><input type="checkbox" id="accent" checked> Accent op tel 1</label></div>
+    <div class="row" id="grpRow">
+      <label for="grp">Groepering</label><select id="grp" style="flex:1"></select>
+    </div>
+    <div class="row">
+      <label for="sub">Onderverdeling</label>
+      <select id="sub"><option value="1">geen</option><option value="2">2 per tel</option><option value="3">3 per tel (triool)</option><option value="4">4 per tel</option></select>
+    </div>
+    <p class="muted" style="margin:4px 0 0">De onderste noot (2, 4, 8 of 16) bepaalt welke noot één tel krijgt; het tempo geldt voor die noot. Bij bijvoorbeeld 7/8 kies je de groepering, zoals 2+2+3. Het begin van elke groep krijgt dan een licht accent.</p>
+    <div class="row"><label class="check"><input type="checkbox" id="accent" checked> Accenten (tel 1 en begin van elke groep)</label></div>
     <div class="row"><label for="vol">Volume</label><input type="range" id="vol" min="0" max="100" value="85"></div>
   </div>
   <div class="card">
@@ -615,22 +629,24 @@ const store={
 /* =================== INSTRUMENTEN =================== */
 // t = transpositie: klinkend = genoteerd (g-sleutel) + t. lo/hi = bereik in g-sleutelnotatie.
 const INSTR=[
-  {id:'sop',name:'Es-sopraancornet',short:'Es-sopraan',t:3,kind:'valves',lo:54,hi:81,clefs:['treble'],ic:'🎺'},
-  {id:'cor',name:'Cornet in Bes',short:'Cornet',t:-2,kind:'valves',lo:54,hi:82,clefs:['treble'],ic:'🎺'},
+  {id:'sop',name:'Es-sopraancornet',short:'Es-sopraan',t:3,kind:'valves',lo:54,hi:81,clefs:['treble'],trig:true,ic:'🎺'},
+  {id:'cor',name:'Cornet in Bes',short:'Cornet',t:-2,kind:'valves',lo:54,hi:82,clefs:['treble'],trig:true,ic:'🎺'},
   {id:'bug',name:'Bugel in Bes',short:'Bugel',t:-2,kind:'valves',lo:54,hi:79,clefs:['treble'],ic:'🎺'},
   {id:'alt',name:'Althoorn in Es',short:'Althoorn',t:-9,kind:'valves',lo:54,hi:79,clefs:['treble'],ic:'📯'},
   {id:'bar',name:'Bariton in Bes',short:'Bariton',t:-14,kind:'valves',lo:54,hi:79,clefs:['treble','bass'],ic:'📯'},
   {id:'tbn',name:'Tenortrombone',short:'Trombone',t:-14,kind:'slide',lo:54,hi:79,clefs:['treble','bass'],ic:'🎺'},
   {id:'btb',name:'Bastrombone',short:'Bastrombone',t:-14,kind:'slide',lo:54,hi:76,clefs:['bass'],ic:'🎺'},
-  {id:'eup',name:'Euphonium in Bes',short:'Euphonium',t:-14,kind:'valves',lo:54,hi:81,clefs:['treble','bass'],ic:'📯'},
-  {id:'ebb',name:'Es-bas',short:'Es-bas',t:-21,kind:'valves',lo:54,hi:76,clefs:['treble','bass'],ic:'📯'},
-  {id:'bbb',name:'Bes-bas',short:'Bes-bas',t:-26,kind:'valves',lo:54,hi:76,clefs:['treble','bass'],ic:'📯'}
+  {id:'eup',name:'Euphonium in Bes',short:'Euphonium',t:-14,kind:'valves',lo:54,hi:81,clefs:['treble','bass'],v4:true,lo4:48,ic:'📯'},
+  {id:'ebb',name:'Es-bas',short:'Es-bas',t:-21,kind:'valves',lo:54,hi:76,clefs:['treble','bass'],v4:true,lo4:48,ic:'📯'},
+  {id:'bbb',name:'Bes-bas',short:'Bes-bas',t:-26,kind:'valves',lo:54,hi:76,clefs:['treble','bass'],v4:true,lo4:48,ic:'📯'}
 ];
 let cfg=Object.assign({instr:null,clef:'treble',level:1,a4:442,lift:true},store.get('bo.cfg',{}));
 // eenmalig: oude standaard 440 → nieuwe standaard 442
 if(!cfg.v2){if(+cfg.a4===440)cfg.a4=442;cfg.v2=true;try{localStorage.setItem('bo.cfg',JSON.stringify(cfg));}catch(e){}}
 if(cfg.instr&&!INSTR.some(x=>x.id===cfg.instr))cfg.instr=null; // bv. oud 'slagwerk'
-const I=()=>INSTR.find(x=>x.id===cfg.instr)||INSTR[1];
+const baseI=()=>INSTR.find(x=>x.id===cfg.instr)||INSTR[1];
+// vier ventielen (compenserend): extra laag bereik tot de genoteerde lage Cis
+const I=()=>{const b=baseI();return (b.v4&&cfg.fourV!==false)?Object.assign({},b,{lo:b.lo4,four:true}):b;};
 const isBass=()=>cfg.clef==='bass'&&I().clefs.includes('bass');
 const shift=()=>isBass()?0:I().t;            // klinkend = display + shift
 const toDisp=tw=>isBass()?tw+I().t:tw;        // g-sleutelnotatie -> eigen notatie
@@ -669,9 +685,21 @@ function nameOf(m){const [L,a]=SP_DEF[pc(m)];return nl(L,a);}
 /* =================== GREPEN =================== */
 const VALVES={54:'123',55:'13',56:'23',57:'12',58:'1',59:'2',60:'0',61:'123',62:'13',63:'23',64:'12',65:'1',66:'2',67:'0',68:'23',69:'12',70:'1',71:'2',72:'0',73:'12',74:'1',75:'2',76:'0',77:'1',78:'2',79:'0',80:'23',81:'12',82:'1',83:'2',84:'0'};
 const SLIDE={40:'7',41:'6',42:'5',43:'4',44:'3',45:'2',46:'1',47:'7',48:'6',49:'5',50:'4',51:'3',52:'2',53:'1',54:'5',55:'4',56:'3',57:'2',58:'1',59:'4',60:'3',61:'2',62:'1',63:'3',64:'2',65:'1',66:'3',67:'2/4',68:'3',69:'2',70:'1',71:'2',72:'1'};
+// 4 ventielen: zuivere hulpgrepen (4 i.p.v. 1-3, 2-4 i.p.v. 1-2-3) en het extra lage register (compenserend)
+const VALVES4={62:'4',61:'24',55:'4',54:'24',53:'14',52:'124',51:'234',50:'134',49:'1234',48:'0'};
+// triggers (1e en 3e ventiel) bij cornet en sopraan: 1-3 en 1-2-3 in het lage register zijn te hoog
+const TRIG={62:1,61:1,55:1,54:1};
+const fmtV=v=>v==='0'?'0':v.split('').join('-');
+function fingInfo(d){
+  const ins=I();
+  const tw=ins.kind==='valves'?toTw(d):null;
+  if(ins.kind==='valves'&&ins.four&&VALVES4[tw]){return {txt:fmtV(VALVES4[tw]),alt:VALVES[tw]&&VALVES[tw]!==VALVES4[tw]?fmtV(VALVES[tw]):''};}
+  if(ins.kind==='valves'&&ins.trig&&TRIG[tw])return {txt:fingering(d),alt:'',trig:true};
+  return {txt:fingering(d),alt:''};
+}
 function fingering(d){
   const ins=I();
-  if(ins.kind==='valves'){const v=VALVES[toTw(d)];return v==null?'':(v==='0'?'0':v.split('').join('-'));}
+  if(ins.kind==='valves'){const tw=toTw(d);const v=(ins.four&&VALVES4[tw])||VALVES[tw];return v==null?'':fmtV(v);}
   if(ins.kind==='slide'){const v=SLIDE[sounding(d)];return v==null?'':v;}
   return '';
 }
@@ -764,7 +792,9 @@ function renderStaff(box,items,opts){
           }
           state[sk]=it.a;
           if(opts.fing){
-            s+=`<text x="${cx}" y="${yb+below+12}" font-size="${fSize}" font-weight="600" text-anchor="middle" fill="currentColor">${fingering(it.m)}</text>`;
+            const fi=fingInfo(it.m);
+            const hot=fi.alt||fi.trig;
+            s+=`<text x="${cx}" y="${yb+below+12}" font-size="${fi.trig&&fi.txt.length>3?fSize-2:fSize}" font-weight="${hot?800:600}" text-anchor="middle" fill="${hot?'#b8620a':'currentColor'}"${fi.trig?' letter-spacing="-0.4"':''}>${fi.txt}${fi.trig?'<tspan font-size="7" dy="-5">T</tspan>':''}${fi.alt?`<title>Hulpgreep, zuiverder dan ${fi.alt}</title>`:fi.trig?'<title>Trigger gebruiken: deze greep is van zichzelf te hoog</title>':''}</text>`;
           }
         }
         if(it.label)s+=`<text x="${cx}" y="${yb+below+fingH+12}" font-size="10" text-anchor="middle" fill="#8a7a66">${esc(it.label)}</text>`;
@@ -837,8 +867,8 @@ function audio(){
 function click(time,kind,dest){
   const o=ctx.createOscillator(),g=ctx.createGain();
   o.type='square';
-  o.frequency.value=kind===0?1760:kind===1?1050:700;
-  const peak=kind===2?0.2:kind===0?0.6:0.45;
+  o.frequency.value=kind===0?1760:kind===3?1400:kind===1?1050:700;
+  const peak=kind===2?0.2:kind===0?0.6:kind===3?0.52:0.45;
   g.gain.setValueAtTime(0.0001,time);
   g.gain.exponentialRampToValueAtTime(peak,time+0.002);
   g.gain.exponentialRampToValueAtTime(0.0001,time+0.05);
@@ -960,7 +990,7 @@ function applyInstrument(){
   $('iClefRow').style.display=ins.clefs.length>1?'':'none';
   document.querySelectorAll('#iClef button').forEach(b=>b.classList.toggle('on',b.dataset.v===cfg.clef));
   document.querySelectorAll('#iLevel button').forEach(b=>b.classList.toggle('on',+b.dataset.v===+cfg.level));
-  $('iA4').value=cfg.a4;$('iLift').checked=cfg.lift!==false;$('iNat').checked=cfg.nat!==false;
+  $('iA4').value=cfg.a4;$('iLift').checked=cfg.lift!==false;$('iFourRow').style.display=baseI().v4?'':'none';$('iFour').checked=cfg.fourV!==false;$('iNat').checked=cfg.nat!==false;
   const perc=ins.kind==='perc';
   const clefTxt=isBass()?'f-sleutel, in C (je leest wat klinkt)':'g-sleutel';
   $('badgeName').textContent=ins.name;
@@ -972,7 +1002,8 @@ function applyInstrument(){
     const ex=toDisp(60);
     info=`<b>${ins.name}</b><br>Notatie: ${clefTxt}.<br>`+
       (isBass()?`Je leest in C: een genoteerde ${nameOf(ex)} klinkt ook als ${nameOf(ex)}.`:`Een genoteerde C klinkt als <b>${nameOf(60+ins.t)}</b> (${intervalName(ins.t)}).`)+
-      `<br>Grepen: ${ins.kind==='slide'?'trekstanden 1–7':'ventielen 1-2-3 (0 = open)'}.`+
+      `<br>Grepen: ${ins.kind==='slide'?'trekstanden 1–7':ins.four?'ventielen 1-2-3-4 (0 = open). Een <b style="color:#e08a2c">oranje</b> greep is een hulpgreep met het 4e ventiel: 4 in plaats van 1-3 en 2-4 in plaats van 1-2-3. Die klinkt zuiverder, want 1-3 en 1-2-3 zijn van zichzelf te hoog.':ins.trig?'ventielen 1-2-3 (0 = open). Een <b style="color:#e08a2c">oranje</b> greep met een <b>T</b> vraagt om de trigger: bij 1-3 (lage D en G) de trigger van het 3e ventiel uittrekken, bij 1-2-3 (lage Cis en Fis) nog verder, of beide triggers':'ventielen 1-2-3 (0 = open)'}.`+
+      (ins.four||ins.trig?'<br><i>Je gehoor gaat altijd voor: deze grepen zijn een hulpmiddel. Elk instrument en elke speler is anders, dus luister naar de band en stel bij.</i>':'')+
       `<br>Toonladders: ${cfg.level==2?'twee octaven waar het bereik dat toelaat':'één octaaf'}.`+
       `<br>Stemtoon: A = ${cfg.a4} Hz.`;
   }
@@ -980,6 +1011,7 @@ function applyInstrument(){
   $('sOct').value=cfg.level==2?'2':'1';
   initDroneUI();
 }
+$('iFour').addEventListener('change',e=>{cfg.fourV=e.target.checked;stopEverything();applyInstrument();});
 $('iSel').addEventListener('change',e=>{cfg.instr=e.target.value;cfg.clef=I().clefs[0];stopEverything();applyInstrument();techInstrChanged();});
 document.querySelectorAll('#iClef button').forEach(b=>b.addEventListener('click',()=>{cfg.clef=b.dataset.v;stopEverything();applyInstrument();}));
 document.querySelectorAll('#iLevel button').forEach(b=>b.addEventListener('click',()=>{cfg.level=+b.dataset.v;applyInstrument();}));
@@ -1224,7 +1256,7 @@ function renderChord(){
     7:`Jij speelt de <b>kwint</b> (${nl(nt.L,nt.a)}). Die mag een heel klein beetje <b>hoger</b> (2 cent): bijna recht, maar je hoort een zweving meteen.`,
     10:`Jij speelt de <b>septiem</b> (${nl(nt.L,nt.a)}). Zuiver ligt die maar liefst <b>31 cent lager</b>. In de praktijk spelen bands hem vaak iets minder laag, maar wel duidelijk omlaag.`
   };
-  $('cTip').innerHTML=tips[nt.iv]+(fingering(nt.m)?` <span class="muted">Greep: ${fingering(nt.m)}.</span>`:'');
+  $('cTip').innerHTML=tips[nt.iv]+(fingering(nt.m)?` <span class="muted">Greep: ${fingInfo(nt.m).txt}${fingInfo(nt.m).alt?` (zuiverder dan ${fingInfo(nt.m).alt})`:fingInfo(nt.m).trig?', met trigger':''}.</span>`:'');
   saveC();
 }
 function saveC(){cState.root=+$('cRoot').value;cState.type=$('cType').value;store.set('bo.chord',cState);}
@@ -1430,29 +1462,62 @@ function techInstrChanged(){
 rebuildTechPlayer();
 
 /* =================== METRONOOM =================== */
-const M={bpm:90,beats:4,sub:1,accent:true,playing:false,nextTime:0,tick:0,timer:null,queue:[],ladderBars:0,ladder:false};
+const M={bpm:90,beats:4,den:4,grp:'',sub:1,accent:true,playing:false,nextTime:0,tick:0,timer:null,queue:[],ladderBars:0,ladder:false};
 const saved=store.get('cornet.metro',null);
-if(saved){Object.assign(M,{bpm:saved.bpm||90,beats:saved.beats||4,sub:saved.sub||1,accent:saved.accent!==false});}
-$('bpm').value=M.bpm;$('beats').value=M.beats;$('sub').value=M.sub;$('accent').checked=M.accent;
-function saveMetro(){store.set('cornet.metro',{bpm:M.bpm,beats:M.beats,sub:M.sub,accent:M.accent})}
+if(saved){Object.assign(M,{bpm:saved.bpm||90,beats:saved.beats||4,den:saved.den||4,grp:saved.grp||'',sub:saved.sub||1,accent:saved.accent!==false});}
+$('beats').innerHTML=Array.from({length:15},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');
+$('bpm').value=M.bpm;$('beats').value=M.beats;$('den').value=M.den;$('sub').value=M.sub;$('accent').checked=M.accent;
+function saveMetro(){store.set('cornet.metro',{bpm:M.bpm,beats:M.beats,den:M.den,grp:M.grp,sub:M.sub,accent:M.accent})}
+// groeperingen: alle verdelingen van n tellen in groepjes van 2 en 3 (max. 12 keuzes)
+function groupings(n){
+  const out=[];const rec=(left,acc)=>{if(out.length>200)return;if(left===0){out.push(acc.join('+'));return;}if(left>=2)rec(left-2,acc.concat(2));if(left>=3)rec(left-3,acc.concat(3));};
+  rec(n,[]);
+  const score=g=>{const p=g.split('+').map(Number);return (new Set(p).size===1?0:1)*100+p.length;};
+  return out.sort((a,b)=>score(a)-score(b)).slice(0,12);
+}
+function defaultGroup(n,den){
+  if(den<8||n<4)return '';
+  if(n%3===0)return Array(n/3).fill(3).join('+');
+  if(n===5)return '2+3';if(n===7)return '2+2+3';
+  return groupings(n)[0]||'';
+}
+const NOTE_SYM={2:'𝅗𝅥',4:'♩',8:'♪',16:'𝅘𝅥𝅯'};
+const NOTE_NAME={2:'halve noot',4:'kwartnoot',8:'achtste noot',16:'zestiende noot'};
+function buildGrpUI(){
+  const n=M.beats,opts=groupings(n);
+  $('grp').innerHTML=`<option value="">geen (alleen accent op tel 1)</option>`+opts.map(g=>`<option value="${g}">${g}</option>`).join('');
+  if(M.grp&&!opts.includes(M.grp))M.grp='';
+  $('grp').value=M.grp;
+  $('grpRow').style.display=n>=4?'':'none';
+  $('bpmUnit').textContent=`${NOTE_SYM[M.den]} per minuut`;
+  $('meterName').textContent=`${M.beats}/${M.den}`+(M.grp?` · ${M.grp}`:'')+` · tel = ${NOTE_NAME[M.den]}`;
+}
+function groupStarts(){const st=new Set([0]);if(M.grp){let i=0;M.grp.split('+').forEach(g=>{st.add(i);i+=+g;});}return st;}
 function tempoName(b){
+  b=b*4/M.den; // tempoaanduiding naar kwartnoot-tempo
   if(b<60)return'Largo';if(b<66)return'Larghetto';if(b<76)return'Adagio';if(b<108)return'Andante';
   if(b<120)return'Moderato';if(b<156)return'Allegro';if(b<176)return'Vivace';if(b<200)return'Presto';return'Prestissimo (succes!)';
 }
 function setBpm(v){
-  M.bpm=Math.max(30,Math.min(240,Math.round(v)));
+  const mx=M.den>=8?400:240;$('bpm').max=mx;
+  M.bpm=Math.max(30,Math.min(mx,Math.round(v)));
   $('bpm').value=M.bpm;$('bpmVal').textContent=M.bpm;$('tempoName').textContent=tempoName(M.bpm);
   saveMetro();
 }
 function buildDots(){
   const d=$('dots');d.innerHTML='';
-  for(let i=0;i<M.beats;i++){const s=document.createElement('div');s.className='dot'+(i===0&&M.accent?' acc':'');d.appendChild(s);}
+  const gs=groupStarts();
+  for(let i=0;i<M.beats;i++){
+    if(i>0&&M.grp&&gs.has(i)){const g=document.createElement('span');g.className='dgap';d.appendChild(g);}
+    const s=document.createElement('div');s.className='dot'+(M.accent?(i===0?' acc':gs.has(i)&&M.grp?' grp':''):'');d.appendChild(s);
+  }
 }
 function scheduler(){
   while(M.nextTime<ctx.currentTime+0.12){
     const isBeat=M.tick%M.sub===0;
     const beatIdx=Math.floor(M.tick/M.sub);
-    click(M.nextTime,isBeat?((beatIdx===0&&M.accent)?0:1):2);
+    const gs=M._gs||(M._gs=groupStarts());
+    click(M.nextTime,isBeat?(M.accent?(beatIdx===0?0:(M.grp&&gs.has(beatIdx))?3:1):1):2);
     if(isBeat)M.queue.push({beat:beatIdx,time:M.nextTime});
     M.nextTime+=60/M.bpm/M.sub;
     M.tick++;
@@ -1472,7 +1537,8 @@ function draw(){
   const dots=$('dots').children;
   while(M.queue.length&&M.queue[0].time<=ctx.currentTime){
     const q=M.queue.shift();
-    for(let i=0;i<dots.length;i++)dots[i].classList.toggle('lit',i===q.beat);
+    const ds=[...dots].filter(x=>x.classList.contains('dot'));
+    for(let i=0;i<ds.length;i++)ds[i].classList.toggle('lit',i===q.beat);
   }
   requestAnimationFrame(draw);
 }
@@ -1491,16 +1557,19 @@ function startMetro(useLadder){
 function stopMetro(){
   if(!M.playing)return;
   M.playing=false;clearInterval(M.timer);
-  [...$('dots').children].forEach(d=>d.classList.remove('lit'));
+  [...$('dots').children].forEach(d=>d.classList.remove('lit'));M._gs=null;
   $('play').textContent='▶ Start';$('play').classList.remove('stop');
   keepAwake(false);
 }
 $('play').addEventListener('click',()=>M.playing?stopMetro():startMetro(true));
 $('bpm').addEventListener('input',e=>setBpm(+e.target.value));
 document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>setBpm(M.bpm+(+b.dataset.d))));
-$('beats').addEventListener('change',e=>{M.beats=+e.target.value;M.tick=0;buildDots();saveMetro();});
+function meterChanged(){M.tick=0;M._gs=null;buildGrpUI();buildDots();setBpm(M.bpm);saveMetro();}
+$('beats').addEventListener('change',e=>{M.beats=+e.target.value;M.grp=defaultGroup(M.beats,M.den);meterChanged();});
+$('den').addEventListener('change',e=>{M.den=+e.target.value;M.grp=defaultGroup(M.beats,M.den);meterChanged();});
+$('grp').addEventListener('change',e=>{M.grp=e.target.value;meterChanged();});
 $('sub').addEventListener('change',e=>{M.sub=+e.target.value;M.tick=0;saveMetro();});
-$('accent').addEventListener('change',e=>{M.accent=e.target.checked;buildDots();saveMetro();});
+$('accent').addEventListener('change',e=>{M.accent=e.target.checked;M._gs=null;buildDots();saveMetro();});
 $('vol').addEventListener('input',e=>{if(master)master.gain.value=e.target.value/100;});
 $('ladderOn').addEventListener('change',e=>{
   M.ladderBars=0;
@@ -1514,7 +1583,7 @@ $('tap').addEventListener('click',()=>{
   taps.push(t);if(taps.length>5)taps.shift();
   if(taps.length>=2)setBpm(60000/((taps[taps.length-1]-taps[0])/(taps.length-1)));
 });
-setBpm(M.bpm);buildDots();
+buildGrpUI();setBpm(M.bpm);buildDots();
 
 
 /* =================== STEMAPPARAAT =================== */
