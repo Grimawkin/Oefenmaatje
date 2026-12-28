@@ -1,6 +1,6 @@
 # Instrumentfoto’s
 
-Foto’s zijn als onbewerkte Wikimedia Commons-voorbeeldweergaven opgenomen.
+Foto’s zijn Wikimedia Commons-voorbeeldweergaven. In v26 is de witte achtergrond transparant gemaakt en de witruimte bijgesneden. De aangepaste beelden blijven CC BY-SA 4.0.
 
 - [Es-sopraancornet](https://commons.wikimedia.org/wiki/File:CornEb.02.jpg) — ricchard; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - [Yamaha YCR-6330II](https://commons.wikimedia.org/wiki/File:Yamaha_Cornet_YCR-6330II_crop.png) — Yamaha Corporation; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

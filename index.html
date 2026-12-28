@@ -48,7 +48,7 @@
       <div class="muted" id="badgeInfo"></div>
       <button class="b sm heroEdit" data-go="instrument">Wijzig instrument</button>
     </div>
-    <div class="heroImage" id="heroMedia" hidden><img id="heroPhoto" alt="" decoding="async"><span class="photoCaption" id="heroPhotoCaption"></span></div>
+    <div class="heroImage" id="heroMedia" hidden><img id="heroPhoto" alt="" decoding="async"></div>
   </div>
   <h2 class="groupTitle">Hulpmiddelen</h2>
   <div class="tiles primaryTools">
@@ -72,68 +72,89 @@
     <button class="footBtn" data-go="instrument"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m12 2 1.8 3.2 3.7.5.7 3.6 3.1 2.7-3.1 2.7-.7 3.6-3.7.5L12 22l-1.8-3.2-3.7-.5-.7-3.6L2.7 12l3.1-2.7.7-3.6 3.7-.5z"/></svg><span>Instrument</span></button>
     <button class="footBtn" data-go="hulp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.2 2.5c-1.1.7-1.5 1.1-1.5 2.5M12 17h.01"/></svg><span>Handleiding</span></button>
   </div>
-  <p class="muted appFooter">Oefenmaatje voor Brassband Euphonia · Rudi<br>Versie 25 · 28 december 2026</p>
+  <p class="muted appFooter">Oefenmaatje voor Brassband Euphonia · Rudi<br>Versie 26 · 28 december 2026<br><button class="footerLink" data-go="credits">Beeldverantwoording</button></p>
 </section>
 
 <!-- HANDLEIDING -->
-<section id="hulp">
-  <div class="card"><h2>Beeldverantwoording</h2><p class="muted">De instrumentbeelden zijn echte foto’s, geen AI-illustraties. De afbeeldingen zijn voorbeelden van instrumenttypen; ze tonen niet noodzakelijk jouw merk of model.</p><div id="photoCredits"></div><p class="muted">Muziektekens: Noto Music (Google), <a href="NOTO-MUSIC-LICENSE.txt">SIL Open Font License 1.1</a>.</p></div>
-  <div class="card">
-    <h2>Op je beginscherm zetten</h2>
-    <p class="muted" style="margin:0 0 8px">Dan opent de app als een gewone app en werkt hij ook zonder internet.</p>
-    <ul class="help">
-      <li><b>iPhone/iPad:</b> open de app in Safari, tik op de deelknop en kies <b>Zet op beginscherm</b>.</li>
-      <li><b>Android:</b> open de app in Chrome, tik op het menu (⋮) en kies <b>App installeren</b>.</li>
-      <li><b>Windows:</b> open de app in <b>Chrome</b> of <b>Edge</b> en klik op het installeer-icoontje rechts in de adresbalk. Of kies in het menu <b>App installeren</b> (Edge: Apps → <b>Deze site als app installeren</b>).</li>
-      <li><b>Mac:</b> in <b>Chrome</b> of <b>Edge</b> werkt het hetzelfde als op Windows. In <b>Safari</b> (macOS Sonoma of nieuwer) kies je <b>Bestand → Zet in Dock</b>.</li>
-    </ul>
+<section id="hulp" class="guide">
+  <div class="card installCard">
+    <h2>Oefenmaatje installeren</h2>
+    <p>Zet Oefenmaatje op je beginscherm of bureaublad. Je hoeft niets uit een appwinkel te downloaden.</p>
+    <div class="installIntro"><b>Begin hier</b><p>Open deze website in Safari, Chrome of Edge. Gebruik je de ingebouwde browser van bijvoorbeeld WhatsApp of ChatGPT? Open de link eerst in je gewone browser.</p></div>
+    <button class="b big" id="installApp" hidden>Oefenmaatje installeren</button>
+    <p class="muted" id="installStatus" role="status" hidden></p>
+    <p class="installLabel">Kies je apparaat:</p>
+    <details class="installPlatform" data-platform="ios" open>
+      <summary>iPhone en iPad <span>Safari</span></summary>
+      <ol><li>Open Oefenmaatje in <b>Safari</b>.</li><li>Tik op de deelknop <span class="shareSymbol" aria-label="vierkant met pijl omhoog">⇧</span>. Soms staat deze achter het meer-menu (…).</li><li>Scrol in het deelmenu en kies <b>Zet op beginscherm</b>. Zie je die optie niet? Kijk bij <b>Wijzig taken</b>.</li><li>Zet <b>Open als webapp</b> aan als die optie verschijnt en tik op <b>Voeg toe</b>.</li><li>Open Oefenmaatje voortaan via het icoontje op je beginscherm.</li></ol>
+    </details>
+    <details class="installPlatform" data-platform="android">
+      <summary>Android <span>Chrome</span></summary>
+      <ol><li>Open Oefenmaatje in <b>Chrome</b>.</li><li>Tik rechtsboven op het menu (⋮).</li><li>Kies <b>Toevoegen aan startscherm</b> en vervolgens <b>Installeren</b>, of kies rechtstreeks <b>App installeren</b>. De tekst kan per versie verschillen.</li><li>Bevestig de installatie en open de app via het nieuwe icoontje.</li></ol>
+    </details>
+    <details class="installPlatform" data-platform="windows">
+      <summary>Windows <span>Chrome of Edge</span></summary>
+      <ol><li>Open Oefenmaatje in <b>Chrome</b> of <b>Edge</b>.</li><li>Klik op het installatie-icoontje in de adresbalk, als dit zichtbaar is.</li><li>Geen icoontje? Kies in Chrome het menu (⋮) → <b>Casten, opslaan en delen</b> → <b>Pagina installeren als app</b>. In Edge: menu (…) → <b>Apps</b> → <b>Deze site als app installeren</b>.</li><li>Bevestig. Daarna kun je Oefenmaatje openen via Start of vastmaken aan de taakbalk.</li></ol>
+    </details>
+    <details class="installPlatform" data-platform="mac">
+      <summary>Mac <span>Safari of Chrome</span></summary>
+      <ol><li>Open Oefenmaatje in <b>Safari</b> (macOS Sonoma 14 of nieuwer).</li><li>Kies <b>Bestand → Voeg toe aan Dock</b>, of gebruik de deelknop en kies dezelfde optie.</li><li>Bevestig met <b>Voeg toe</b>. Open de app daarna via het Dock.</li></ol>
+      <p>Gebruik je Chrome? Volg dan de Chrome-stappen bij Windows.</p>
+    </details>
+    <div class="installIntro"><b>Ook zonder internet oefenen</b><p>Open de geïnstalleerde app eerst met internetverbinding en wacht tot hij geladen is. Daarna kunnen de opgeslagen appbestanden offline werken. Bij een privétestversie kan toegang opnieuw een internetverbinding vereisen.</p></div>
+    <p class="muted">Ga je naar een andere browser, een ander apparaat of een andere websiteversie? Maak eerst een back-up via Logboek. Je gegevens worden niet automatisch overgezet.</p>
   </div>
   <div class="card">
-    <h2>Uitgebreid of eenvoudig</h2>
-    <ul class="help">
-      <li>Bovenaan het startscherm kies je <b>Uitgebreid</b> (alle onderdelen) of <b>Eenvoudig</b> (alleen Akkoorden, Stemapparaat, Stemtoon en Metronoom). De app onthoudt je keuze.</li>
-    </ul>
+    <h2>Aan de slag</h2>
+    <ol class="guideSteps"><li>Kies bij <b>Instrument</b> jouw instrument, notatie en niveau.</li><li>Controleer de stemming van je band (standaard A = 442 Hz).</li><li>Kies op het startscherm <b>Uitgebreid</b> voor alle oefeningen, of <b>Eenvoudig</b> voor akkoorden, stemapparaat, stemtoon en metronoom.</li><li>Wil je gericht oefenen? Begin met een routine, of kies een losse oefening.</li></ol>
   </div>
   <div class="card">
-    <h2>Instrument</h2>
-    <ul class="help">
-      <li><b>Instrument:</b> alles wordt erop afgestemd: wat je ziet, wat je hoort en welke grepen erbij staan.</li>
-      <li><b>Notatie:</b> baritons, trombones, euphoniums en bassen kiezen tussen <b>g-sleutel</b> (brassband) en <b>f-sleutel in C</b>.</li>
-      <li><b>Niveau:</b> Basis (toonladders over één octaaf) of Gevorderd (twee octaven).</li>
-      <li><b>Stemming:</b> standaard A = 442 Hz. Pas dit aan als je band op een andere stemming speelt.</li>
-      <li><b>Natuurlijkere klank:</b> staat standaard aan. Toonladders en oefeningen klinken dan meer als een echte blazer, met een zachte aanzet en een lichte trilling per instrument. Zet het uit om de oude, eenvoudige klank te horen.</li>
-      <li><b>Lage tonen hoger afspelen:</b> staat standaard aan, zodat stemtoon en akkoorden goed hoorbaar zijn via een telefoon- of tabletspeaker. Met een koptelefoon kun je het uitzetten.</li>
-    </ul>
+    <h2>Instrument instellen</h2>
+    <dl class="guideList">
+      <dt>Notatie en niveau</dt><dd>Voor bariton, trombone, euphonium en bassen kies je de g-sleutel (brassband) of f-sleutel (in C). Basis gebruikt één octaaf; Gevorderd twee, waar het bereik dat toelaat. Stel zo nodig je persoonlijke speelbereik in.</dd>
+      <dt>Klank</dt><dd>De natuurlijke klank simuleert een blazer met een zachte aanzet en een lichte trilling. Zet deze uit als je liever een eenvoudige, duidelijke oefentoon hoort.</dd>
+      <dt>Laag register</dt><dd>Met <i>Lage tonen hoger afspelen</i> zijn stemtonen en akkoorden beter hoorbaar op kleine speakers. Zet het uit als je de werkelijke lage toonhoogte wilt horen.</dd>
+      <dt>Ventielen en triggers</dt><dd>Bij euphonium en bassen kun je kiezen voor drie of vier ventielen (compenserend). Oranje hulpgrepen geven 4 in plaats van 1-3 en 2-4 in plaats van 1-2-3 aan. Een oranje T bij cornet en sopraan wijst op een triggercorrectie. De laagste toon in de vier-ventielweergave is de pedaal-C (open). Grepen en triggers zijn richtlijnen: luister altijd naar de band.</dd>
+    </dl>
   </div>
   <div class="card">
-    <h2>De onderdelen</h2>
-    <ul class="help">
-      <li><b>📋 Routine:</b> een oefenplan met timer per onderdeel. Stemtoon en metronoom gaan vanzelf aan. Pas onderdelen aan onder <i>Routine aanpassen</i>. Een afgeronde routine komt in je logboek.</li>
-      <li><b>⚡ Techniek:</b> korte, gebonden patronen. Je speelt een blokje in één adem, daarna schuift het een halve toon op. Kies richting, herhalingen per adem, beginnoot en het aantal stappen.</li>
-      <li><b>🌬️ Inblazen:</b> lange tonen, zachte aanzet, lipslurs en een vingeroefening, met noten en grepen op het scherm.</li>
-      <li><b>🔢 Vier ventielen:</b> euphonium, Es-bas en Bes-bas tonen grepen voor 4 ventielen (compenserend). Een <b>oranje</b> greep is een zuivere hulpgreep: 4 in plaats van 1-3 en 2-4 in plaats van 1-2-3. Heb je 3 ventielen, zet het dan uit bij Instrument. De laagste toon is de pedaal-C (open).</li>
-      <li><b>🎯 Triggers:</b> bij cornet en sopraan staat bij de lage D en G (1-3) en de lage Cis en Fis (1-2-3) een oranje <b>T</b>: die tonen zijn van zichzelf te hoog, dus gebruik je trigger.</li>
-      <li><b>🔄 Nieuwe versie:</b> als er een nieuwe versie is, verschijnt bovenin een geel balkje. Tik op <b>Verversen</b> en je hebt hem. Ben je net aan het spelen, tik dan op ✕: de volgende keer dat je de app opent, krijg je de nieuwe versie vanzelf.</li>
-      <li><b>👂 Gehoor gaat voor:</b> hulpgrepen en triggers zijn theorie en een hulpmiddel. Elk instrument en elke speler is anders: een goed gehoor is belangrijker. Luister naar de band en stel bij.</li>
-      <li><b>🎼 Toonladders:</b> majeur, mineur en chromatisch, met voortekening en grepen. De noot die klinkt kleurt mee. Tik op <b>Gehaald</b> om je tempo vast te leggen.</li>
-      <li><b>🎶 Akkoorden:</b> kies of jij grondtoon, terts of kwint speelt. <b>Band speelt mee</b> laat de andere tonen klinken. <b>Hoor het verschil</b> laat getemperd en zuiver na elkaar horen. De waarden zijn oefenreferenties ten opzichte van de grondtoon, geen universele correcties: in een stuk hangt de beste toonhoogte af van de functie van de toon en van wat de band doet.</li>
-      <li><b>🎯 Stemapparaat:</b> druk op Start en sta de microfoon toe. Je ziet de noot zoals jij hem leest. Speel je in een akkoord, kies dan bij <i>Waar mik je op?</i> een doel.</li>
-      <li><b>🎵 Stemtoon:</b> een aanhoudende toon om op gehoor te stemmen. De knoppen Stem-Bes, Stem-A en Stem-F laten zien welke noot jij speelt.</li>
-      <li><b>⏱️ Metronoom:</b> met elke maatsoort (ook 5/8, 7/8 en 9/8 met groepering zoals 2+2+3), onderverdeling en tempoladder. De tempoladder versnelt vanzelf van je begin- naar je eindtempo.</li>
-      <li><b>🔁 Loop:</b> laad een opname, zet A en B rond een lastige passage en verlaag de snelheid. De toonhoogte blijft gelijk.</li>
-      <li><b>📒 Logboek:</b> oefentijd, weekdoel en tempo-records. Routines en toonladders vullen het automatisch.</li>
-    </ul>
-    <p class="muted" style="margin:10px 0 0">Bij toonladders, techniek, inblazen en akkoorden kies je onder <i>Oefenen</i> zelf het tempo, of de app meespeelt of alleen tikt, en of hij herhaalt met elke keer een paar bpm erbij.</p>
+    <h2>Oefenen</h2>
+    <dl class="guideList">
+      <dt>Routine</dt><dd>Een persoonlijk oefenplan met een timer per onderdeel. Stemtoon en metronoom kunnen automatisch starten. Pas je plan aan via <i>Routine aanpassen</i>. Voltooide onderdelen worden geregistreerd.</dd>
+      <dt>Inblazen</dt><dd>Lange tonen, zachte aanzet, lipslurs en vingeroefeningen met noten en grepen op het scherm.</dd>
+      <dt>Techniek</dt><dd>Korte gebonden patronen die je in één adem speelt. Daarna verschuift het patroon een halve toon. Kies richting, beginnoot, herhalingen en aantal stappen.</dd>
+      <dt>Toonladders</dt><dd>Majeur, mineur en chromatisch, met voortekens en grepen. De klinkende noot licht op. Tik op <b>Gehaald</b> om je tempo vast te leggen.</dd>
+      <dt>Akkoorden</dt><dd>Kies grondtoon, terts of kwint. Met <i>Band speelt mee</i> hoor je de overige akkoordtonen. <i>Hoor het verschil</i> vergelijkt getemperde en zuivere stemming. De aangegeven afwijkingen zijn oefenreferenties, geen vaste correcties voor ieder muziekstuk.</dd>
+    </dl>
+    <p class="muted">Bij toonladders, techniek, inblazen en akkoorden stel je onder Oefenen het tempo, de begeleiding en eventuele automatische herhaling in.</p>
   </div>
   <div class="card">
-    <h2>Tips en veelgestelde vragen</h2>
-    <ul class="help">
-      <li><b>Het geluid is te zacht.</b> Zet het volume van je telefoon of tablet zelf hoger. Bij de metronoom en de stemtoon zitten ook volumeschuiven. Klinken stemtoon of akkoorden dof, controleer dan of <i>Lage tonen hoger afspelen</i> aan staat bij Instrument.</li>
-      <li><b>Het stemapparaat doet niets.</b> Sta de microfoon toe als de browser erom vraagt. Heb je eerder "Niet toestaan" gekozen, zet de microfoon dan aan in de instellingen van je browser.</li>
-      <li><b>Heb ik de nieuwste versie?</b> Onderaan het startscherm staat het versienummer. Een update komt binnen als je de app helemaal sluit en weer opent.</li>
-      <li><b>Waar blijven mijn gegevens?</b> Je logboek, routines en instellingen staan alleen op je eigen apparaat. Er gaat niets naar een server. Onderaan het <b>Logboek</b> kun je een back-up maken en die op een ander apparaat terugzetten.</li>
-      <li><b>Vragen of ideeën?</b> Laat het Rudi weten.</li>
-    </ul>
+    <h2>Hulpmiddelen</h2>
+    <dl class="guideList">
+      <dt>Stemapparaat</dt><dd>Tik op Start en geef toestemming voor de microfoon. Je ziet de noot in jouw notatie. Kies bij <i>Waar mik je op?</i> eventueel een akkoordfunctie.</dd>
+      <dt>Stemtoon</dt><dd>Stem op gehoor met een aanhoudende referentietoon. Bij Stem-Bes, Stem-A en Stem-F zie je welke noot jij speelt.</dd>
+      <dt>Metronoom</dt><dd>Kies maatsoort, onderverdeling en tempo. Ook onregelmatige maatsoorten zijn mogelijk. De tempoladder versnelt in zelfgekozen stappen.</dd>
+      <dt>Loop</dt><dd>Open een eigen opname, markeer een passage met A en B en oefen eventueel langzamer zonder de toonhoogte te veranderen.</dd>
+      <dt>Logboek</dt><dd>Bekijk je oefentijd, weekdoel en tempo-records. Routines en behaalde toonladdertempo’s worden hierin bijgehouden.</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <h2>Veelgestelde vragen</h2>
+    <details class="guideFaq"><summary>Waarom hoor ik weinig geluid?</summary><p>Controleer je apparaatvolume en de volumeregeling in de metronoom of stemtoon. Zet zo nodig <i>Lage tonen hoger afspelen</i> aan.</p></details>
+    <details class="guideFaq"><summary>Waarom werkt het stemapparaat niet?</summary><p>Geef de app toestemming voor de microfoon. Heb je eerder geweigerd? Controleer de microfoonrechten in de browser- en apparaatinstellingen.</p></details>
+    <details class="guideFaq"><summary>Hoe krijg ik een nieuwe versie?</summary><p>Bij een beschikbare update verschijnt een gele balk. Tik op <b>Verversen</b> wanneer je klaar bent met oefenen. Je vindt het versienummer onderaan het startscherm.</p></details>
+    <details class="guideFaq"><summary>Waar blijven mijn gegevens?</summary><p>Je routines, logboek en instellingen worden lokaal in je browser bewaard. Ze worden niet door Oefenmaatje naar een server gestuurd. Maak regelmatig een back-up via Logboek; bij wissen van browsergegevens kunnen ze verloren gaan.</p></details>
+    <details class="guideFaq"><summary>De installatieoptie ontbreekt. Wat nu?</summary><p>Controleer of je de site in je gewone browser hebt geopend en of je browser actueel is. Mogelijk is de app al geïnstalleerd of ondersteunt je browser de installatie niet. Je kunt in dat geval gewoon via de website oefenen.</p></details>
+    <p class="muted">Vragen of ideeën? Laat het Rudi weten.</p>
+  </div>
+</section>
+<section id="credits" class="guide">
+  <div class="card">
+    <h2>Beeldverantwoording</h2>
+    <p>De instrumentbeelden zijn echte foto's uit Wikimedia Commons. De witte achtergrond is transparant gemaakt en de witruimte is bijgesneden; de foto's zijn niet opnieuw getekend. Ze tonen voorbeeldmodellen, niet noodzakelijk jouw eigen instrument.</p>
+    <p>De aangepaste foto's worden onder dezelfde licentie beschikbaar gesteld (CC BY-SA 4.0).</p>
+    <div id="photoCredits"></div>
+    <p class="muted">Muziektekens: Noto Music (Google), <a href="NOTO-MUSIC-LICENSE.txt">SIL Open Font License 1.1</a>.</p>
   </div>
 </section>
 

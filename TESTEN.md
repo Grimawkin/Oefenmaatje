@@ -24,3 +24,9 @@ Voor publicatie: test ook een update vanaf v22 én een verse installatie op iOS 
 - De telanimatie volgt de bestaande audioqueue. De stemmeter verbergt verouderde metingen als er geen betrouwbare toon meer is.
 - De routine toont de actuele onderdelenstatus (voltooid, overgeslagen, actief, nog te doen) en de werkelijk geoefende tijd; een overgeslagen onderdeel telt niet als voltooid.
 - Gecontroleerd in de lokale browserpreview: onboarding, instrumentfoto, stemmeter in rust, metronoom starten/stoppen en actieve tel, toonladder en grepen, routine starten/overslaan/pauzeren/stoppen. Core-regressietest geslaagd. Testen op een fysiek instrument en op iOS/Android, inclusief microfoontoegang en PWA-installatie, staan nog open.
+
+## Versie 26
+- Handleiding herschreven, installatie per platform met native installatieprompt waar ondersteund, losse beeldverantwoording.
+- Negen bestaande instrumentfoto's met transparante achtergrond als lossless WebP, bron en CC BY-SA 4.0 vermeld; geen nieuwe afbeelding voor Es-bas.
+- Kerncontroles (node --check app.js en node tests/core.cjs): geslaagd.
+- Installatie op fysieke iPhone, Android, Windows en Mac moet nog in de praktijk worden getest.

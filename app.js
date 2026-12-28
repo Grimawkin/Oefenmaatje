@@ -35,7 +35,7 @@ const toDisp=tw=>isBass()?tw+I().t:tw;        // g-sleutelnotatie -> eigen notat
 const toTw=d=>isBass()?d-I().t:d;
 const sounding=d=>d+shift();
 function hz(m){const a=Math.max(400,Math.min(480,+cfg.a4||442));return a*Math.pow(2,(m-69)/12);}
-const PHOTOS={"sop":{"src":"photos/sop.jpg","source":"https://commons.wikimedia.org/wiki/File:CornEb.02.jpg","author":"ricchard","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Es-sopraancornet"},"cor":{"src":"photos/cor.png","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Cornet_YCR-6330II_crop.png","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YCR-6330II"},"bug":{"src":"photos/bug.jpg","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Flugelhorn_YFH-8310Z.jpg","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YFH-8310Z"},"alt":{"src":"photos/alt.jpg","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Alto_horn_YAH-203.tif","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YAH-203"},"bar":{"src":"photos/bar.jpg","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Baritone_horn_YBH-301.tif","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YBH-301"},"tbn":{"src":"photos/tbn.png","source":"https://commons.wikimedia.org/wiki/File:Yamaha_tenor_trombone_YSL-882V.png","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YSL-882V"},"btb":{"src":"photos/btb.jpg","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Bass_trombone_YBL-822_G_horizontal.tif","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YBL-822G"},"eup":{"src":"photos/eup.jpg","source":"https://commons.wikimedia.org/wiki/File:BC_Euphonium_ed1.jpg","author":"Besson / Buffet Crampon","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Besson euphonium"},"bbb":{"src":"photos/bbb.jpg","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Contrabass_tuba_YBB-321.tif","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YBB-321"}};
+const PHOTOS={"sop":{"src":"photos/sop.webp","source":"https://commons.wikimedia.org/wiki/File:CornEb.02.jpg","author":"ricchard","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Es-sopraancornet"},"cor":{"src":"photos/cor.webp","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Cornet_YCR-6330II_crop.png","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YCR-6330II"},"bug":{"src":"photos/bug.webp","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Flugelhorn_YFH-8310Z.jpg","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YFH-8310Z"},"alt":{"src":"photos/alt.webp","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Alto_horn_YAH-203.tif","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YAH-203"},"bar":{"src":"photos/bar.webp","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Baritone_horn_YBH-301.tif","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YBH-301"},"tbn":{"src":"photos/tbn.webp","source":"https://commons.wikimedia.org/wiki/File:Yamaha_tenor_trombone_YSL-882V.png","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YSL-882V"},"btb":{"src":"photos/btb.webp","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Bass_trombone_YBL-822_G_horizontal.tif","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YBL-822G"},"eup":{"src":"photos/eup.webp","source":"https://commons.wikimedia.org/wiki/File:BC_Euphonium_ed1.jpg","author":"Besson / Buffet Crampon","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Besson euphonium"},"bbb":{"src":"photos/bbb.webp","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Contrabass_tuba_YBB-321.tif","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YBB-321"}};
 function setMode(m){
   m=m==='simple'?'simple':'full';store.set('bo.mode',m);
   document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
@@ -325,7 +325,7 @@ document.addEventListener('pointerdown',wakeAudio,true);
 function stopEverything(){stopMetro();stopDrone();stopSeq();stopChord();stopTuner();if(!au.paused)au.pause();}
 
 /* =================== NAVIGATIE =================== */
-const TITLES={home:'Brassband · Concert Black',instrument:'Instrument',toonladders:'Toonladders',techniek:'Techniek',akkoorden:'Akkoorden',inblazen:'Inblazen',routine:'Routine',metro:'Metronoom',drone:'Stemtoon',loop:'Loop',log:'Logboek',tuner:'Stemapparaat',hulp:'Handleiding'};
+const TITLES={home:'Brassband · Concert Black',instrument:'Instrument',toonladders:'Toonladders',techniek:'Techniek',akkoorden:'Akkoorden',inblazen:'Inblazen',routine:'Routine',metro:'Metronoom',drone:'Stemtoon',loop:'Loop',log:'Logboek',tuner:'Stemapparaat',hulp:'Handleiding',credits:'Beeldverantwoording'};
 function go(id){
   if(!TITLES[id])id='home';
   stopSeq();stopChord();if(id!=='tuner')stopTuner();
@@ -389,7 +389,6 @@ function applyInstrument(){
   if(pic&&cfg.instr){
     if(photo.getAttribute('src')!==pic.src)photo.src=pic.src;
     photo.alt=ins.name+' – '+pic.model;
-    $('heroPhotoCaption').textContent=pic.model;
   }else{photo.removeAttribute('src');photo.alt='';}
   $('badgeInfo').textContent=perc?'Metronoom, routines en logboek':`${clefTxt} · ${cfg.level==2?'gevorderd':'basis'}`;
   document.querySelectorAll('.tile.pitch').forEach(t=>t.classList.toggle('off',perc));
@@ -1521,13 +1520,33 @@ $('themeToggle').addEventListener('click',()=>applyTheme(document.documentElemen
 $('heroPhoto').addEventListener('error',()=>$('heroMedia').hidden=true);
 $('photoCredits').innerHTML='<ul class="help">'+Object.values(PHOTOS).map(pic=>`<li><a href="${pic.source}" target="_blank" rel="noopener noreferrer">${esc(pic.model)}</a> — ${esc(pic.author)} · <a href="${pic.licenseUrl}" target="_blank" rel="noopener noreferrer">${pic.license}</a></li>`).join('')+'</ul>';
 
+
+let installPrompt=null;
+const installBtn=$('installApp'),installStatus=$('installStatus');
+function showInstalled(){
+  installBtn.hidden=true;installStatus.hidden=false;installStatus.textContent='Oefenmaatje is geopend als geïnstalleerde app.';
+}
+const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(standalone())showInstalled();
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;if(!standalone())installBtn.hidden=false;});
+window.addEventListener('appinstalled',()=>{installPrompt=null;showInstalled();});
+installBtn.addEventListener('click',async()=>{
+  if(!installPrompt)return;
+  const prompt=installPrompt;installPrompt=null;installBtn.hidden=true;
+  try{await prompt.prompt();const choice=await prompt.userChoice;installStatus.hidden=false;installStatus.textContent=choice.outcome==='accepted'?'Installatie bevestigd in je browser.':'Installatie niet voltooid. Gebruik eventueel de stappen hieronder.';}
+  catch(e){installStatus.hidden=false;installStatus.textContent='Installeren via de knop lukte niet. Volg de stappen hieronder.';}
+});
+const ua=navigator.userAgent||'';
+const platform=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':/Windows/.test(ua)?'windows':/Macintosh|Mac OS X/.test(ua)?'mac':'ios';
+document.querySelectorAll('.installPlatform').forEach(el=>{el.open=el.dataset.platform===platform;});
+
 if(!cfg.instr){$('firstRun').style.display='';}
 applyInstrument();
 renderLog();showTimer();renderAll();resetRunView();
 let rsT=null;window.addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(()=>{const on=document.querySelector('main>section.on');if(!on)return;if(on.id==='toonladders')renderScale();if(on.id==='akkoorden')renderChord();if(on.id==='inblazen')renderExercise();if(on.id==='techniek')renderTech();},300);});
 if(location.hash.length>1)go(location.hash.slice(1));
 // melding bij een nieuwe versie: bij openen/terugkeren kijken we (hooguit elke 10 min) naar het versienummer in sw.js
-const APP_V=25;let updChecked=0,updDismissed=0;
+const APP_V=26;let updChecked=0,updDismissed=0;
 async function checkUpdate(force){
   if(!window.isSecureContext||location.protocol==='file:'||/claude\.ai|claudeusercontent/.test(location.hostname))return;
   const now=Date.now();if(!force&&now-updChecked<10*60*1000)return;updChecked=now;
