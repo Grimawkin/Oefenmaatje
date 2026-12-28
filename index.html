@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brassband Oefenmaatje</title>
-<meta name="theme-color" content="#14110d">
+<meta name="theme-color" content="#11151b">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -15,50 +15,69 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-  <button class="b sm" id="back">← Start</button>
+<header class="appHeader">
+  <button class="b sm" id="back" aria-label="Terug naar start">← Start</button>
+  <div class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l2-6 4 12 4-12 2 6h3"/><path d="M3 21h18" opacity=".35"/></svg></div>
   <div class="ttl">
-    <h1>🎺 Brassband <span>Oefenmaatje</span></h1>
-    <p id="subTitle">Je oefencoach voor alle koperblazers</p>
+    <h1>oefen<span>maatje</span></h1>
+    <p id="subTitle">Brassband · Concert Black</p>
   </div>
+  <button class="iconBtn" id="themeToggle" aria-label="Lichte weergave" title="Lichte/donkere weergave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
 </header>
 <main>
 
 <!-- START -->
 <section id="home" class="on">
-  <div class="seg" id="modeSeg" style="margin-bottom:12px" role="group" aria-label="Weergave">
-    <button data-m="full" class="on">Uitgebreid</button><button data-m="simple">Eenvoudig</button>
-  </div>
-  <div class="card" id="firstRun" style="display:none">
-    <h2>Welkom! Welk instrument speel je?</h2>
-    <p class="muted" style="margin:0 0 10px">Toonladders, grepen, stemtoon en oefeningen worden daarop afgestemd.</p>
-    <div class="row"><select id="frInstr" style="flex:1"></select><button class="b" id="frOk">Kies</button></div>
-  </div>
-  <div class="card" id="instrumentBadge">
-    <div class="badge">
-      <div style="flex:1"><div class="muted">Je speelt</div><b id="badgeName">–</b><div class="muted" id="badgeInfo"></div></div>
-      <button class="b sm" data-go="instrument">Wijzig</button>
+  <div class="homeTop">
+    <div><h2 class="pageTitle">Mijn oefenruimte</h2></div>
+    <div class="seg" id="modeSeg" role="group" aria-label="Weergave">
+      <button data-m="full" class="on">Uitgebreid</button><button data-m="simple">Eenvoudig</button>
     </div>
   </div>
-  <div class="tiles">
-    <button class="tile" data-go="routine"><i>📋</i>Routine<span>Oefenen met plan en timer</span></button>
-    <button class="tile pitch" data-go="inblazen"><i>🌬️</i>Inblazen<span>Lange tonen en lipslurs</span></button>
-    <button class="tile pitch" data-go="toonladders"><i>🎼</i>Toonladders<span>Met noten en grepen</span></button>
-    <button class="tile pitch" data-go="techniek"><i>⚡</i>Techniek<span>Vingers en lippen soepel</span></button>
-    <button class="tile pitch" data-go="akkoorden" data-basic="1"><i>🎶</i>Akkoorden<span>Zuiver spelen: terts en kwint</span></button>
-    <button class="tile pitch" data-go="tuner" data-basic="1"><i>🎯</i>Stemapparaat<span>Met naald, via de microfoon</span></button>
-    <button class="tile pitch" data-go="drone" data-basic="1"><i>🎵</i>Stemtoon<span>Stemmen op gehoor</span></button>
-    <button class="tile" data-go="metro" data-basic="1"><i>⏱️</i>Metronoom<span>Met tempoladder</span></button>
-    <button class="tile" data-go="loop"><i>🔁</i>Loop<span>Opname vertragen en herhalen</span></button>
-    <button class="tile" data-go="log"><i>📒</i>Logboek<span>Weekdoel en records</span></button>
-    <button class="tile" data-go="instrument"><i>⚙️</i>Instrument<span>Instellingen</span></button>
-    <button class="tile" data-go="hulp"><i>❓</i>Handleiding<span>Zo werkt de app</span></button>
+  <div class="card welcome" id="firstRun" style="display:none">
+    <div class="welcomeCopy"><h2>Welk instrument speel je?</h2>
+      <p class="muted" style="margin:0 0 12px">De oefeningen, toonhoogte en grepen worden daarop afgestemd.</p>
+      <div class="row"><select id="frInstr" aria-label="Instrument" style="flex:1"></select><button class="b big choose" id="frOk">Kies</button></div>
+    </div>
+    <div class="welcomeMark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l2-6 4 12 4-12 2 6h3"/><path d="M3 21h18" opacity=".35"/></svg></div>
   </div>
-  <p class="muted" style="text-align:center;margin-top:18px">Oefenmaatje voor brassband Euphonia · gemaakt door Rudi<br>Versie 23 · 28 december 2026</p>
+  <div class="card instrumentHero" id="instrumentBadge">
+    <div class="heroCopy">
+      <p class="eyebrow">Mijn instrument</p>
+      <h2 id="badgeName">–</h2>
+      <div class="muted" id="badgeInfo"></div>
+      <button class="b sm heroEdit" data-go="instrument">Wijzig instrument</button>
+    </div>
+    <div class="heroImage" id="heroMedia" hidden><img id="heroPhoto" alt="" decoding="async"><span class="photoCaption" id="heroPhotoCaption"></span></div>
+  </div>
+  <h2 class="groupTitle">Hulpmiddelen</h2>
+  <div class="tiles primaryTools">
+    <button class="tile pitch" data-go="tuner" data-basic="1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16a9 9 0 1 1 18 0"/><path d="M12 15l4-6"/><path d="M4 13h2m12 0h2M12 5v2"/><circle cx="12" cy="15" r="1.5"/></svg></i><div><strong>Stemapparaat</strong><span>Zuiverheid meten</span></div><b class="tileArrow" aria-hidden="true">›</b></button>
+    <button class="tile" data-go="metro" data-basic="1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20h12L15 4H9L6 20Z"/><path d="m12 17 6-10M15 10l3 2"/><path d="M10 7h3m-4 4h3m-4 4h3"/></svg></i><div><strong>Metronoom</strong><span>Tempo en ritme</span></div><b class="tileArrow" aria-hidden="true">›</b></button>
+    <button class="tile pitch" data-go="drone" data-basic="1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c2-7 4-7 6 0s4 7 6 0 4-7 6 0"/></svg></i><div><strong>Stemtoon</strong><span>Stemmen op gehoor</span></div><b class="tileArrow" aria-hidden="true">›</b></button>
+    <button class="tile pitch" data-go="akkoorden" data-basic="1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg></i><div><strong>Akkoorden</strong><span>Harmonie en balans</span></div><b class="tileArrow" aria-hidden="true">›</b></button>
+  </div>
+  <div class="extendedGroup" id="extendedTools">
+    <h2 class="groupTitle">Oefenen</h2>
+    <div class="tiles practiceTools">
+    <button class="tile pitch" data-go="inblazen"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h13a3 3 0 1 0-3-3M2 12h17a3 3 0 1 1-3 3M5 16h6a3 3 0 1 1-3 3"/></svg></i><div><strong>Inblazen</strong><span>Lange tonen en lipslurs</span></div><b class="tileArrow" aria-hidden="true">›</b></button>
+    <button class="tile pitch" data-go="toonladders"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18M3 8h18M3 12h18M3 16h18M3 20h18" opacity=".45"/><path d="M9 17V8m8 5V4"/><ellipse cx="7" cy="17" rx="2.4" ry="1.7" fill="currentColor"/><ellipse cx="15" cy="13" rx="2.4" ry="1.7" fill="currentColor"/></svg></i><div><strong>Toonladders</strong><span>Noten en grepen</span></div><b class="tileArrow" aria-hidden="true">›</b></button>
+    <button class="tile pitch" data-go="techniek"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7l1-7Z"/></svg></i><div><strong>Techniek</strong><span>Vingers en lippen</span></div><b class="tileArrow" aria-hidden="true">›</b></button>
+    <button class="tile" data-go="routine"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M9 3h6v4H9zM8 11l1 1 2-2m2 2h3M8 17l1 1 2-2m2 2h3"/></svg></i><div><strong>Routine</strong><span>Oefenschema en timer</span></div><b class="tileArrow" aria-hidden="true">›</b></button>
+    <button class="tile" data-go="loop"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg></i><div><strong>Loop</strong><span>Opname vertragen en herhalen</span></div><b class="tileArrow" aria-hidden="true">›</b></button>
+    <button class="tile" data-go="log"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18m4-13h5m-5 4h5m-5 4h3"/></svg></i><div><strong>Logboek</strong><span>Weekdoel en records</span></div><b class="tileArrow" aria-hidden="true">›</b></button>
+    </div>
+  </div>
+  <div class="homeFooter">
+    <button class="footBtn" data-go="instrument"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m12 2 1.8 3.2 3.7.5.7 3.6 3.1 2.7-3.1 2.7-.7 3.6-3.7.5L12 22l-1.8-3.2-3.7-.5-.7-3.6L2.7 12l3.1-2.7.7-3.6 3.7-.5z"/></svg><span>Instrument</span></button>
+    <button class="footBtn" data-go="hulp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.2 2.5c-1.1.7-1.5 1.1-1.5 2.5M12 17h.01"/></svg><span>Handleiding</span></button>
+  </div>
+  <p class="muted appFooter">Oefenmaatje voor Brassband Euphonia · Rudi<br>Versie 24 · 28 december 2026</p>
 </section>
 
 <!-- HANDLEIDING -->
 <section id="hulp">
+  <div class="card"><h2>Beeldverantwoording</h2><p class="muted">De instrumentbeelden zijn echte foto’s, geen AI-illustraties. De afbeeldingen zijn voorbeelden van instrumenttypen; ze tonen niet noodzakelijk jouw merk of model.</p><div id="photoCredits"></div></div>
   <div class="card">
     <h2>Op je beginscherm zetten</h2>
     <p class="muted" style="margin:0 0 8px">Dan opent de app als een gewone app en werkt hij ook zonder internet.</p>
@@ -269,7 +288,7 @@
 
 <!-- ROUTINE -->
 <section id="routine">
-  <div class="card" id="runCard">
+  <div class="card instrumentPanel" id="runCard">
     <div class="row"><select id="rSel" style="flex:1"></select></div>
     <div style="margin-top:14px">
       <div class="sub" id="rStepName">Kies een routine en druk op Start</div>
@@ -307,10 +326,8 @@
 
 <!-- METRONOOM -->
 <section id="metro">
-  <div class="card">
-    <div class="bpm"><span id="bpmVal">90</span><small id="bpmUnit">bpm</small></div>
-    <div class="sub" id="meterName" style="margin-top:-2px"></div>
-    <div class="sub" id="tempoName">Andante</div>
+  <div class="card instrumentPanel metroPanel">
+    <div class="tempoDial"><div class="bpm"><span id="bpmVal">90</span><small id="bpmUnit">bpm</small></div><div class="sub" id="tempoName">Andante</div></div><div class="sub" id="meterName"></div>
     <div class="dots" id="dots"></div>
     <div class="row">
       <button class="b" data-d="-5">−5</button>
@@ -358,7 +375,7 @@
 
 <!-- STEMAPPARAAT -->
 <section id="tuner">
-  <div class="card">
+  <div class="card instrumentPanel tunerPanel">
     <svg id="tuGauge" viewBox="0 0 300 175" xmlns="http://www.w3.org/2000/svg"></svg>
     <div class="note-big" id="tuBig"><span id="tuNote">–</span><small id="tuInfo">Druk op Start en speel een lange toon</small></div>
     <div class="sub" id="tuCents" style="font-size:18px;margin-top:6px">&nbsp;</div>
@@ -383,8 +400,8 @@
 
 <!-- STEMTOON -->
 <section id="drone">
-  <div class="card">
-    <div class="note-big"><span id="dWritten">C</span><small id="dSounds"></small></div>
+  <div class="card instrumentPanel dronePanel">
+    <div class="droneDisc"><div class="note-big"><span id="dWritten">C</span><small id="dSounds"></small></div></div>
     <div class="row" style="margin-top:16px"><button class="b big" id="dPlay">▶ Stemtoon aan</button></div>
     <div class="quick" style="margin-top:10px" id="dQuick"></div>
   </div>

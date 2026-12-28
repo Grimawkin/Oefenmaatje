@@ -35,10 +35,11 @@ const toDisp=tw=>isBass()?tw+I().t:tw;        // g-sleutelnotatie -> eigen notat
 const toTw=d=>isBass()?d-I().t:d;
 const sounding=d=>d+shift();
 function hz(m){const a=Math.max(400,Math.min(480,+cfg.a4||442));return a*Math.pow(2,(m-69)/12);}
+const PHOTOS={"sop":{"src":"photos/sop.jpg","source":"https://commons.wikimedia.org/wiki/File:CornEb.02.jpg","author":"ricchard","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Es-sopraancornet"},"cor":{"src":"photos/cor.png","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Cornet_YCR-6330II_crop.png","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YCR-6330II"},"bug":{"src":"photos/bug.jpg","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Flugelhorn_YFH-8310Z.jpg","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YFH-8310Z"},"alt":{"src":"photos/alt.jpg","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Alto_horn_YAH-203.tif","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YAH-203"},"bar":{"src":"photos/bar.jpg","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Baritone_horn_YBH-301.tif","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YBH-301"},"tbn":{"src":"photos/tbn.png","source":"https://commons.wikimedia.org/wiki/File:Yamaha_tenor_trombone_YSL-882V.png","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YSL-882V"},"btb":{"src":"photos/btb.jpg","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Bass_trombone_YBL-822_G_horizontal.tif","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YBL-822G"},"eup":{"src":"photos/eup.jpg","source":"https://commons.wikimedia.org/wiki/File:BC_Euphonium_ed1.jpg","author":"Besson / Buffet Crampon","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Besson euphonium"},"bbb":{"src":"photos/bbb.jpg","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Contrabass_tuba_YBB-321.tif","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YBB-321"}};
 function setMode(m){
   m=m==='simple'?'simple':'full';store.set('bo.mode',m);
   document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
-  document.querySelectorAll('.tiles .tile').forEach(t=>{t.style.display=(m==='simple'&&!t.dataset.basic)?'none':'';});
+  $('extendedTools').style.display=m==='simple'?'none':'';
 }
 document.querySelectorAll('#modeSeg button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 setMode(store.get('bo.mode','full'));
@@ -335,7 +336,7 @@ document.addEventListener('pointerdown',wakeAudio,true);
 function stopEverything(){stopMetro();stopDrone();stopSeq();stopChord();stopTuner();if(!au.paused)au.pause();}
 
 /* =================== NAVIGATIE =================== */
-const TITLES={home:'Je oefencoach voor alle koperblazers',instrument:'Instrument',toonladders:'Toonladders',techniek:'Techniek',akkoorden:'Akkoorden',inblazen:'Inblazen',routine:'Routine',metro:'Metronoom',drone:'Stemtoon',loop:'Loop',log:'Logboek',tuner:'Stemapparaat',hulp:'Handleiding'};
+const TITLES={home:'Brassband · Concert Black',instrument:'Instrument',toonladders:'Toonladders',techniek:'Techniek',akkoorden:'Akkoorden',inblazen:'Inblazen',routine:'Routine',metro:'Metronoom',drone:'Stemtoon',loop:'Loop',log:'Logboek',tuner:'Stemapparaat',hulp:'Handleiding'};
 function go(id){
   if(!TITLES[id])id='home';
   stopSeq();stopChord();if(id!=='tuner')stopTuner();
@@ -393,6 +394,13 @@ function applyInstrument(){
   $('instrumentBadge').style.display=cfg.instr?'':'none';
   $('firstRun').style.display=cfg.instr?'none':'';
   $('badgeName').textContent=ins.name;
+  const pic=PHOTOS[ins.id],photo=$('heroPhoto');
+  $('heroMedia').hidden=!pic||!cfg.instr;
+  if(pic&&cfg.instr){
+    if(photo.getAttribute('src')!==pic.src)photo.src=pic.src;
+    photo.alt=ins.name+' – '+pic.model;
+    $('heroPhotoCaption').textContent=pic.model;
+  }else{photo.removeAttribute('src');photo.alt='';}
   $('badgeInfo').textContent=perc?'Metronoom, routines en logboek':`${clefTxt} · ${cfg.level==2?'gevorderd':'basis'}`;
   document.querySelectorAll('.tile.pitch').forEach(t=>t.classList.toggle('off',perc));
   let info;
@@ -1013,11 +1021,11 @@ function detectPitch(buf,sr,minF,maxF){
   const g=$('tuGauge');const cx=150,cy=160,r=125;let s='';
   const pt=(deg,rad)=>[cx+rad*Math.sin(deg*Math.PI/180),cy-rad*Math.cos(deg*Math.PI/180)];
   const arc=(a,b,rad,col,w)=>{const [x1,y1]=pt(a,rad),[x2,y2]=pt(b,rad);return `<path d="M${x1} ${y1} A ${rad} ${rad} 0 0 1 ${x2} ${y2}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;};
-  s+=arc(-60,60,r,'#3a3128',14)+arc(-18,18,r,'#7a5a1c',14)+arc(-6,6,r,'#7cc48a',14);
-  for(let c=-50;c<=50;c+=10){const d=c*1.2;const [x1,y1]=pt(d,r-14),[x2,y2]=pt(d,r-(c%50===0||c===0?30:22));s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#a89a88" stroke-width="2"/>`;}
-  [[-50,'−50'],[0,'0'],[50,'+50']].forEach(([c,t])=>{const [x,y]=pt(c*1.2,r-44);s+=`<text x="${x}" y="${y+4}" fill="#a89a88" font-size="12" text-anchor="middle" font-family="system-ui">${t}</text>`;});
-  s+=`<text x="40" y="172" fill="#a89a88" font-size="12" font-family="system-ui">te laag</text><text x="260" y="172" fill="#a89a88" font-size="12" text-anchor="end" font-family="system-ui">te hoog</text>`;
-  s+=`<g id="tuNeedle" style="transform-origin:${cx}px ${cy}px"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-r+6}" stroke="#f5c96a" stroke-width="4" stroke-linecap="round"/></g><circle cx="${cx}" cy="${cy}" r="8" fill="#f5c96a"/>`;
+  s+=arc(-60,60,r,'var(--line)',14)+arc(-18,18,r,'var(--brass2)',14)+arc(-6,6,r,'var(--ok)',14);
+  for(let c=-50;c<=50;c+=10){const d=c*1.2;const [x1,y1]=pt(d,r-14),[x2,y2]=pt(d,r-(c%50===0||c===0?30:22));s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--muted)" stroke-width="2"/>`;}
+  [[-50,'−50'],[0,'0'],[50,'+50']].forEach(([c,t])=>{const [x,y]=pt(c*1.2,r-44);s+=`<text x="${x}" y="${y+4}" fill="var(--muted)" font-size="12" text-anchor="middle" font-family="system-ui">${t}</text>`;});
+  s+=`<text x="40" y="172" fill="var(--muted)" font-size="12" font-family="system-ui">te laag</text><text x="260" y="172" fill="var(--muted)" font-size="12" text-anchor="end" font-family="system-ui">te hoog</text>`;
+  s+=`<g id="tuNeedle" style="transform-origin:${cx}px ${cy}px"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-r+6}" stroke="var(--brass)" stroke-width="4" stroke-linecap="round"/></g><circle cx="${cx}" cy="${cy}" r="8" fill="var(--brass)"/>`;
   g.innerHTML=s;
 })();
 const TU={on:false,stream:null,src:null,an:null,buf:null,iv:null,hist:[],target:0,quiet:0,pending:false,request:0};
@@ -1474,13 +1482,27 @@ $('rPause').addEventListener('click',()=>{
 $('rSkip').addEventListener('click',()=>{if(R.active){R.paused=false;$('rPause').textContent='❚❚ Pauze';nextStep('skipped');}});
 
 /* =================== START =================== */
+function applyTheme(mode){
+  const light=mode==='light';
+  document.documentElement.dataset.theme=light?'light':'dark';
+  store.set('bo.theme',light?'light':'dark');
+  const btn=$('themeToggle');
+  btn.setAttribute('aria-label',light?'Donkere weergave':'Lichte weergave');
+  btn.setAttribute('aria-pressed',String(light));
+  document.querySelector('meta[name="theme-color"]').content=light?'#f4f2ee':'#11151b';
+}
+applyTheme(store.get('bo.theme','dark'));
+$('themeToggle').addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light'));
+$('heroPhoto').addEventListener('error',()=>$('heroMedia').hidden=true);
+$('photoCredits').innerHTML='<ul class="help">'+Object.values(PHOTOS).map(pic=>`<li><a href="${pic.source}" target="_blank" rel="noopener noreferrer">${esc(pic.model)}</a> — ${esc(pic.author)} · <a href="${pic.licenseUrl}" target="_blank" rel="noopener noreferrer">${pic.license}</a></li>`).join('')+'</ul>';
+
 if(!cfg.instr){$('firstRun').style.display='';}
 applyInstrument();
 renderLog();showTimer();renderAll();resetRunView();
 let rsT=null;window.addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(()=>{const on=document.querySelector('main>section.on');if(!on)return;if(on.id==='toonladders')renderScale();if(on.id==='akkoorden')renderChord();if(on.id==='inblazen')renderExercise();if(on.id==='techniek')renderTech();},300);});
 if(location.hash.length>1)go(location.hash.slice(1));
 // melding bij een nieuwe versie: bij openen/terugkeren kijken we (hooguit elke 10 min) naar het versienummer in sw.js
-const APP_V=23;let updChecked=0,updDismissed=0;
+const APP_V=24;let updChecked=0,updDismissed=0;
 async function checkUpdate(force){
   if(!window.isSecureContext||location.protocol==='file:'||/claude\.ai|claudeusercontent/.test(location.hostname))return;
   const now=Date.now();if(!force&&now-updChecked<10*60*1000)return;updChecked=now;

@@ -6,7 +6,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname,'..');
-const MIME = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png'};
+const MIME = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg'};
 (async()=>{
   const server=http.createServer((req,res)=>{
     const u=new URL(req.url,'http://localhost');
@@ -22,7 +22,7 @@ const MIME = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.js
   try {
     const context=await browser.newContext(),page=await context.newPage(),errors=[];
     page.on('pageerror',e=>errors.push(String(e)));
-    const go=async id=>{if(!await page.locator('#home').isVisible())await page.locator('#back').click();await page.locator('[data-go="'+id+'"]').first().click();};
+    const go=async id=>{if(!await page.locator('#home').isVisible())await page.locator('#back').click();await page.locator('[data-go="'+id+'"]:visible').first().click();};
     const stored=key=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
     await page.goto(base+'/seed');
     await page.evaluate(async()=>{await caches.open('ander-project');await caches.open('oefenmaatje-v22');localStorage.setItem('cornet.log',JSON.stringify([{t:Date.now(),piece:'Toonladder Bes majeur',min:0,bpm:88,note:''}]));});
@@ -31,8 +31,16 @@ const MIME = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.js
     await page.locator('#frOk').click();assert(await page.locator('#instrumentBadge').isVisible());
     await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
     await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-    assert.deepEqual((await page.evaluate(()=>caches.keys())).sort().map(k=>k.split(':')[0]),['ander-project','oefenmaatje-v23']);
-    console.log('PASS onboarding en cache-isolatie');
+    assert.deepEqual((await page.evaluate(()=>caches.keys())).sort().map(k=>k.split(':')[0]),['ander-project','oefenmaatje-v24']);
+    await page.locator('#heroPhoto').evaluate(img=>img.decode());
+    assert(await page.locator('#heroMedia').isVisible());
+    await page.locator('#themeToggle').click();
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+    await page.locator('#themeToggle').click();
+    await page.locator('#modeSeg [data-m=simple]').click();
+    assert(!(await page.locator('#extendedTools').isVisible()));
+    await page.locator('#modeSeg [data-m=full]').click();
+    console.log('PASS onboarding, foto, thema, weergave en cache-isolatie');
     await go('toonladders');
     await page.locator('#sPlayer [data-k=done]').click();
     await page.locator('#sStart').selectOption({index:1});
