@@ -1,7 +1,7 @@
 // Brassband Oefenmaatje – service worker
 // Verhoog VERSIE bij iedere release, gelijk met APP_V in app.js.
-const VERSIE = 'oefenmaatje-v24';
-const BESTANDEN = ['./', './index.html', './styles.css', './app.js', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './icon-512-maskable.png', './photos/sop.jpg', './photos/cor.png', './photos/bug.jpg', './photos/alt.jpg', './photos/bar.jpg', './photos/tbn.png', './photos/btb.jpg', './photos/eup.jpg', './photos/bbb.jpg'];
+const VERSIE = 'oefenmaatje-v25';
+const BESTANDEN = ['./', './index.html', './styles.css', './app.js', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './icon-512-maskable.png', './NOTO-MUSIC-LICENSE.txt', './icon.svg', './photos/sop.jpg', './photos/cor.png', './photos/bug.jpg', './photos/alt.jpg', './photos/bar.jpg', './photos/tbn.png', './photos/btb.jpg', './photos/eup.jpg', './photos/bbb.jpg'];
 const SCOPE = self.registration.scope;
 const CACHE = VERSIE + ':' + SCOPE;
 const EIGEN_PADEN = new Set(BESTANDEN.map(p => new URL(p, SCOPE).pathname));

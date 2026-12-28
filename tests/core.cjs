@@ -37,7 +37,7 @@ return {scales,notes};
 console.log('PASS transposities, grepen, trekstanden, frequenties en '+result.scales+' toonladders ('+result.notes+' noten) op bereik, spelling en begin/einde');
 // Test de daadwerkelijke service-worker code met nagebootste cache-API.
 (async()=>{
- const handlers={},deleted=[],kept=['ander-project','oefenmaatje-v22','oefenmaatje-v24:https://example.com/Oefenmaatje/','oefenmaatje-v22:https://example.com/Anders/'];
+ const handlers={},deleted=[],kept=['ander-project','oefenmaatje-v22','oefenmaatje-v25:https://example.com/Oefenmaatje/','oefenmaatje-v22:https://example.com/Anders/'];
  const scope='https://example.com/Oefenmaatje/';
  const cache={addAll:async()=>{},match:async()=>undefined,put:async()=>{}};
  const sw={registration:{scope},location:{origin:'https://example.com'},addEventListener:(name,fn)=>handlers[name]=fn,skipWaiting:async()=>{},clients:{claim:async()=>{}}};
@@ -51,12 +51,12 @@ console.log('PASS transposities, grepen, trekstanden, frequenties en '+result.sc
 
 // Roep de routinefuncties zelf aan met een gecontroleerde klok en minimale DOM.
 const routineElements=new Map(),routineLogs=[];
-const el=id=>{if(!routineElements.has(id))routineElements.set(id,{style:{},classList:{add(){},remove(){}},addEventListener(type,fn){this[type]=fn;}});return routineElements.get(id);};
+const el=id=>{if(!routineElements.has(id))routineElements.set(id,{style:{},setAttribute(k,v){this[k]=v},classList:{add(){},remove(){}},addEventListener(type,fn){this[type]=fn;}});return routineElements.get(id);};
 let now=0;
-const rt=vm.createContext({console,$:el,Date:{now:()=>now},setInterval:()=>1,clearInterval(){},stopMetro(){},stopDrone(){},startMetro(){},startDrone(){},setBpm(){},audio(){},stopEverything(){},keepAwake(){},chime(){},I:()=>({kind:'valves'}),M:{bpm:80},addLog:e=>routineLogs.push(e),renderAll(){},renderRoutineList(){},lockRoutineEditor(){},saveRoutines(){},ICON:{metro:'⏱️'},total:r=>r.steps.reduce((a,s)=>a+s.m,0),rIdx:0,routines:[{name:'Test',steps:[{n:'Techniek',m:1,tool:'metro',bpm:80,grow:2}]}]});
+const rt=vm.createContext({console,$:el,Date:{now:()=>now},setInterval:()=>1,clearInterval(){},stopMetro(){},stopDrone(){},startMetro(){},startDrone(){},setBpm(){},audio(){},stopEverything(){},keepAwake(){},chime(){},I:()=>({kind:'valves'}),M:{bpm:80},addLog:e=>routineLogs.push(e),renderAll(){},renderRoutineList(){},esc:s=>s,lockRoutineEditor(){},saveRoutines(){},ICON:{metro:'⏱️'},total:r=>r.steps.reduce((a,s)=>a+s.m,0),rIdx:0,routines:[{name:'Test',steps:[{n:'Techniek',m:1,tool:'metro',bpm:80,grow:2}]}]});
 vm.runInContext("let pendingGrowth=null;"+slice('function clearGrowth(){','function renderEditor(){')+slice('const R={','/* =================== START'),rt);
 const get=code=>vm.runInContext(code,rt);
-get('startRoutine();nextStep("skipped")');assert.equal(routineLogs.length,0);assert.equal(get('routines[0].steps[0].bpm'),80);assert.equal(get('pendingGrowth'),null);assert.match(el('rStatus').textContent,/overgeslagen/);
-get('startRoutine()');now=61000;get('tick()');assert.equal(routineLogs.length,1);assert.equal(routineLogs[0].min,1);assert.equal(get('routines[0].steps[0].bpm'),80);assert(get('pendingGrowth!==null'));el('rGrow').click();assert.equal(get('routines[0].steps[0].bpm'),82);el('rGrow').click();assert.equal(get('routines[0].steps[0].bpm'),82);
+get('startRoutine();nextStep("skipped")');assert.equal(routineLogs.length,0);assert.equal(get('routines[0].steps[0].bpm'),80);assert.equal(get('pendingGrowth'),null);assert.match(el('rStatus').textContent,/overgeslagen/);assert.match(el('rDoneCount').textContent,/0 van 1 voltooid · 1 overgeslagen/);assert.match(el('rSegments').innerHTML,/routineSegment skipped/);
+get('startRoutine()');now=61000;get('tick()');assert.equal(routineLogs.length,1);assert.equal(routineLogs[0].min,1);assert.equal(get('routines[0].steps[0].bpm'),80);assert(get('pendingGrowth!==null'));assert.equal(el('rDoneCount').textContent,'1 van 1 voltooid');assert.equal(el('rBarTrack')['aria-valuenow'],'100');el('rGrow').click();assert.equal(get('routines[0].steps[0].bpm'),82);el('rGrow').click();assert.equal(get('routines[0].steps[0].bpm'),82);
 get('startRoutine();pauseRoutine()');now+=100000;get('tick()');assert.equal(get('R.spent'),0);get('stopRoutine(true)');assert.equal(routineLogs.length,1);
 console.log('PASS routine overslaan/voltooien, geen fictieve tijd, optionele eenmalige tempogroei en pauzetijd');

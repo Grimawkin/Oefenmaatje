@@ -244,3 +244,138 @@ button.choose{width:auto;min-width:72px}
 }
 @media(max-width:360px){header.appHeader{gap:8px;padding:12px 10px}.brandmark{display:none}main{padding:14px 10px 32px}.homeTop{display:block}#modeSeg{margin-top:12px}.heroCopy{padding:12px}.heroImage{width:35%}.tile{min-height:120px;padding:10px}.tileArrow{right:10px}.tile strong{font-size:14px}.card{padding:13px}.instrumentHero,.welcome{padding:0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Concert Black 25 — precision instruments and legible music */
+.brandmark svg{width:29px;height:29px}
+.welcomeMark svg{width:96px}
+.panelTop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.instrumentLabel{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:600}
+.liveState{display:inline-flex;align-items:center;gap:7px;min-height:28px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap;background:var(--input)}
+.liveState::before{content:"";width:7px;height:7px;background:var(--muted);border-radius:50%;flex:none}
+.liveState[data-state=waiting]::before{background:var(--brass)}
+.liveState[data-state=tuned]::before,.liveState[data-state=near]::before,.liveState[data-state=offpitch]::before{background:var(--ok)}
+.liveState[data-state=tuned]{color:var(--ok)}
+/* Tuner: dial and numeric deviation share the same measured state. */
+.tunerFace{--reading:var(--muted);background:var(--input);border:1px solid var(--line);border-radius:18px;padding:12px 20px 19px;box-shadow:inset 0 2px 12px #0001}
+.tunerFace[data-state=tuned]{--reading:var(--ok)}
+.tunerFace[data-state=near]{--reading:var(--brass2)}
+.tunerFace[data-state=offpitch]{--reading:var(--warn)}
+#tuGauge{max-width:420px;overflow:visible}
+.gaugeTrack{stroke:var(--line)}
+.gaugeNear{stroke:var(--brass2);opacity:.45}
+.gaugeOk{stroke:var(--ok)}
+.gaugeNumber{font-size:12px;fill:var(--muted);font-variant-numeric:tabular-nums}
+.gaugeDirection{font-size:9.5px;fill:var(--muted);font-weight:650;letter-spacing:1.2px}
+.majorTick{stroke:var(--muted);stroke-width:1.5}
+.minorTick{stroke:var(--muted);stroke-width:1;opacity:.5}
+.zeroTick{stroke:var(--ok);stroke-width:2.4}
+.needlePointer,.needleHub{fill:var(--reading)}
+.hubCap{fill:var(--input)}
+.tunerFace[data-state=idle] #tuNeedle,.tunerFace[data-state=waiting] #tuNeedle{opacity:.33}
+.tunerReadout{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;border-top:1px solid var(--line);margin:7px 0 0;padding:19px 0 13px}
+.tunerReadout>.note-big{font-size:clamp(38px,8vw,64px);letter-spacing:-.03em;line-height:1.1;overflow-wrap:anywhere;min-width:0}
+.tunerReadout .note-big small{font-size:13px;letter-spacing:normal;line-height:1.4;min-height:35px}
+.tuneDeviation{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;text-align:center;border-left:1px solid var(--line);padding-left:12px}
+.tuneDeviation>span{font-size:clamp(37px,7vw,61px);letter-spacing:-.04em;line-height:1.1;font-weight:550;color:var(--reading);font-variant-numeric:tabular-nums}
+.tuneDeviation small{font-size:13px;color:var(--muted);letter-spacing:0;margin-top:8px}
+#tuCents{color:var(--reading);font-weight:650;font-size:16px;margin:0;text-align:center;min-height:24px}
+/* Metronoom: arc is the tempo setting; motion is driven by actual queued beat events. */
+.tempoDial{position:relative;display:grid;place-items:center;width:clamp(175px,57vw,260px);aspect-ratio:1;border:0;background:var(--input);box-shadow:none;border-radius:50%;margin:12px auto 16px}
+.tempoFace{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dialTrack,.tempoArc{fill:none;stroke-width:5}
+.dialTrack{stroke:var(--line)}
+.tempoArc{stroke:var(--brass);stroke-linecap:round;transition:stroke-dasharray .15s ease}
+.tempoReadout{position:relative;z-index:1;line-height:1}
+.tempoDial .bpm{font-size:clamp(46px,12vw,76px);letter-spacing:-.06em;line-height:1}
+.tempoDial .bpm small{font-size:11px;letter-spacing:.025em;max-width:110px;text-align:center;margin:8px auto 0;text-transform:none}
+#tempoName{font-size:14px;margin-top:8px}
+.tempoDial.downbeat .tempoArc{stroke:var(--brass2);stroke-width:8}
+.meterStrip{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.meterStrip .sub{text-align:left;margin:0;font-size:14px}
+.beatCount{font-size:14px;font-weight:650;color:var(--brass2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.beatRail{height:5px;width:100%;background:var(--line);border-radius:10px;position:relative;margin:0 auto 12px}
+.beatRail span{position:absolute;left:50%;top:50%;width:17px;height:17px;background:var(--brass);border:3px solid var(--card);border-radius:50%;transform:translate(-50%,-50%);transition:left .12s ease;box-shadow:0 0 0 1px var(--brass)}
+#dots{gap:6px;flex-wrap:wrap;margin:15px 0 20px;align-items:center}
+#dots .dot{display:grid;place-items:center;width:clamp(24px,6.1vw,38px);height:clamp(24px,6.1vw,38px);border-radius:10px;color:var(--muted);border:1px solid var(--line);background:var(--input);font-size:13px;font-weight:650;box-shadow:none;font-variant-numeric:tabular-nums}
+#dots .dot.acc{border:2px solid var(--brass)}
+#dots .dot.grp{border-color:var(--brass2)}
+#dots .dot.lit{background:var(--brass);color:var(--bg);border-color:var(--brass);box-shadow:0 0 10px #d9b87430}
+:root[data-theme=light] #dots .dot.lit{color:white}
+#dots .dgap{width:3px;flex:none}
+/* Score: clear engraving and aligned, high-contrast fingerings. */
+.scoreHeading{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin-bottom:10px}
+.scoreHeading h2{margin:0;font-size:20px;line-height:1.25}
+.scoreHeading .muted{font-size:13px}
+.scoreCard .staff{padding:9px 8px;box-shadow:inset 0 0 0 1px #fff3;background:#fffdf7}
+.staff svg{color:#282a2d}
+.staff .fingChip{fill:#e9e6de;stroke:#d6d2c8;stroke-width:.7}
+.staff .fingChip.special{fill:#f1ddba;stroke:#cfab6d}
+.staff .fingText{fill:#252b2e;font-variant-numeric:tabular-nums}
+.staff .fingText.special{fill:#8c4c0c}
+.staff .n.hl{color:#986b20}
+.staff .n.hl .fingChip{fill:#d7ad58;stroke:#986b20}
+.staff .n.hl .fingText{fill:#352309}
+.staff .lnbg.on{fill:#e9dcb140}
+.scoreLegend{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:13px;color:var(--muted);font-size:13px}
+.scoreLegend:empty{display:none}
+.legendChip{display:inline-grid;place-items:center;min-width:24px;min-height:23px;border:1px solid var(--line);border-radius:5px;color:var(--text);background:var(--input);font-weight:650;padding:1px 5px}
+.legendChip.special{color:var(--brass2);background:var(--softgold);border-color:var(--brass)}
+#sMsg:empty{display:none}
+#sPlayer [data-k=mode]{display:flex;flex-wrap:wrap}
+#sPlayer [data-k=mode] button{flex:1}
+#sPlayer [data-k=done]{background:transparent;border-color:var(--line);color:var(--brass2)}
+/* Routine: completed, skipped, active and pending remain distinguishable. */
+.routineSummary{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:18px 0 7px;font-variant-numeric:tabular-nums}
+#rDoneCount{font-weight:650;color:var(--text)}
+.routineSegments{display:flex;gap:4px;height:11px}
+.routineSegment{display:block;min-width:5px;border-radius:4px;background:var(--line)}
+.routineSegment.current{background:var(--brass)}
+.routineSegment.done{background:var(--ok)}
+.routineSegment.skipped{background:repeating-linear-gradient(135deg,var(--warn) 0px,var(--warn) 3px,var(--input) 3px,var(--input) 6px);border:1px solid var(--warn)}
+.routineFocus{display:flex;align-items:center;justify-content:center;gap:22px;margin:20px auto}
+.routineRing{position:relative;flex:none;width:clamp(138px,35vw,172px);aspect-ratio:1}
+.routineRing>svg{width:100%;height:100%;display:block}
+.ringTrack,.ringValue{fill:none;stroke-width:6;stroke-linecap:round}
+.ringTrack{stroke:var(--line)}
+.ringValue{stroke:var(--brass);transition:stroke-dasharray .25s linear}
+.ringContent{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:5px}
+.timeLabel{font-size:12px;color:var(--muted);font-weight:550}
+#rTimer{font-size:clamp(29px,7vw,41px);font-weight:590;letter-spacing:-.04em}
+.routineCurrent{flex:1;min-width:0}
+#rStepName{text-align:left;font-size:clamp(17px,4vw,25px);font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+#rNext{text-align:left;line-height:1.4;font-size:14px;margin-top:7px}
+#rNext:empty{display:none}
+#rBarTrack{height:5px;border:0;background:var(--line)}
+.steps li{display:flex;padding:12px 4px;gap:12px;border-top:1px solid var(--line);text-decoration:none;align-items:center}
+.steps li.now{background:var(--softgold);border:1px solid var(--brass);margin:3px -6px;border-radius:11px;padding:11px 9px;color:var(--text)}
+.steps li.done{color:var(--text);text-decoration:none}
+.steps li.skipped{color:var(--text);text-decoration:none}
+.stepIndex{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--input);border:1px solid var(--line);color:var(--muted);font-weight:650;font-variant-numeric:tabular-nums;flex:none}
+.steps li.now .stepIndex{background:var(--brass);color:var(--bg);border-color:var(--brass)}
+:root[data-theme=light] .steps li.now .stepIndex{color:white}
+.steps li.done .stepIndex{color:var(--ok);border-color:var(--ok)}
+.steps li.skipped .stepIndex{color:var(--warn);border-color:var(--warn)}
+.stepDetail{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+.stepDetail strong{font-size:15px;font-weight:600;line-height:1.35}
+.stepDetail small{font-size:13px;color:var(--muted)}
+.steps li.done .stepDetail small{color:var(--ok)}
+.steps li.skipped .stepDetail small{color:var(--warn)}
+.steps .m{flex:none}
+@media(max-width:440px){
+  .tunerPanel,.metroPanel,#runCard{padding:15px}
+  .tunerFace{padding:8px 10px 15px}
+  .tunerReadout{gap:7px}
+  .tuneDeviation{padding-left:7px}
+  .routineFocus{gap:13px}
+  .routineRing{width:132px}
+  #rTimer{font-size:31px}
+  .routineSummary{font-size:12px}
+  #dots{gap:5px}
+  .scoreCard{padding:11px}
+  .scoreCard .staff{padding:8px 4px}
+}
+@media(max-width:340px){.routineFocus{flex-direction:column}.routineCurrent{width:100%}#rStepName,#rNext{text-align:center}.tunerReadout .note-big small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.beatRail span,.tempoArc,.ringValue,#tuNeedle{transition:none!important}.beatRail{display:none}}
+#sPlayer [data-k=mode]{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#sPlayer [data-k=mode] button{min-width:0;padding:8px 9px;white-space:normal;line-height:1.2}
+@media(max-width:440px){#sPlayer [data-k=mode] button{font-size:12px;padding:8px 5px}}

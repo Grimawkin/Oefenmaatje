@@ -99,22 +99,22 @@ function sigAcc(key,L){
 function enharmUp(L,a){const li=(LET.indexOf(L)+6)%7;const NL=LET[li];let na=pc(NAT[L]+a)-NAT[NL];if(na<-6)na+=12;if(na>6)na-=12;return [NL,na];}
 function sigLabel(k){return k===0?'geen voortekening':k>0?`${k} ${k===1?'kruis':'kruisen'}`:`${-k} ${k===-1?'mol':'mollen'}`;}
 function fillLast(seq,per){const t=seq.reduce((a,x)=>a+x.d,0);if(seq.length&&t%per)seq[seq.length-1].d+=per-t%per;return seq;}
-// kruis, mol en herstellingsteken als getekende vormen (centrum op y)
+// Noto Music-glyphcontouren (Google, SIL OFL 1.1). Geen extern lettertype nodig.
+const MUSIC_GLYPHS={"g":"M314 801Q300 854 291.0 906.0Q282 958 282 1012Q282 1059 288.5 1100.5Q295 1142 307 1177Q320 1217 341.0 1252.5Q362 1288 385.5 1311.0Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524.0 1156.0Q534 1106 534 1049Q534 978 515.0 907.5Q496 837 459.5 775.0Q423 713 372 666L407 498Q422 500 432.0 501.0Q442 502 447 502Q508 502 556.0 467.5Q604 433 632.5 377.0Q661 321 661 254Q661 177 621.5 115.5Q582 54 503 25Q508 8 532 -117Q538 -147 541.0 -164.5Q544 -182 545.0 -195.0Q546 -208 546 -225Q546 -275 521.5 -314.5Q497 -354 455.5 -376.0Q414 -398 363 -398Q311 -398 271.0 -378.5Q231 -359 208.0 -324.5Q185 -290 185 -245Q185 -197 211.5 -165.0Q238 -133 287 -133Q329 -133 355.5 -163.5Q382 -194 382 -236Q382 -272 357.0 -299.0Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472.0 -320.0Q511 -275 511 -205Q511 -188 507.0 -159.5Q503 -131 493 -91Q483 -51 477.5 -25.0Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96.0 184.0Q50 266 50 361Q50 451 91 530Q132 609 192.5 675.0Q253 741 314 801ZM341 826Q364 838 390.0 870.5Q416 903 440.0 945.0Q464 987 479.0 1029.5Q494 1072 494 1106Q494 1142 483.0 1163.0Q472 1184 445 1184Q421 1184 398.5 1162.0Q376 1140 358.5 1103.5Q341 1067 331.0 1022.0Q321 977 321 930Q321 898 327.5 872.0Q334 846 341 826ZM398 379Q371 373 347.0 353.5Q323 334 308.5 306.5Q294 279 294 248Q294 223 307.0 196.5Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 301.5 151.0Q271 176 253.5 211.5Q236 247 236 287Q236 330 253.5 370.0Q271 410 302.5 442.0Q334 474 374 490L345 641Q229 547 174.5 456.5Q120 366 120 277Q120 212 154.0 156.0Q188 100 247.0 65.5Q306 31 380 31Q400 31 420.5 35.0Q441 39 464 45ZM495 55Q593 97 593 227Q593 270 571.0 305.5Q549 341 512.0 362.0Q475 383 429 383Z","f":"M50 123Q216 231 288 301Q336 348 373.0 408.5Q410 469 431.5 536.0Q453 603 453 669Q453 728 435.0 773.5Q417 819 383.0 845.0Q349 871 302 871Q284 871 264.5 867.0Q245 863 224 855Q181 839 158.0 813.5Q135 788 135 765Q135 756 143.0 752.0Q151 748 158 748Q168 748 183 752Q190 754 196.5 755.0Q203 756 210 756Q248 756 272.0 733.5Q296 711 296 674Q296 638 266.0 612.0Q236 586 195 586Q146 586 111.0 617.0Q76 648 76 697Q76 756 109.0 802.0Q142 848 198.5 874.0Q255 900 324 900Q400 900 460.0 867.0Q520 834 555.5 776.5Q591 719 591 646Q591 551 538 464Q511 419 476.5 379.0Q442 339 389.0 297.5Q336 256 256.0 208.0Q176 160 57 101ZM687 809Q710 809 726.0 793.0Q742 777 742 754Q742 731 726.0 715.5Q710 700 687 700Q664 700 648.0 715.5Q632 731 632 754Q632 777 648.0 793.0Q664 809 687 809ZM687 589Q710 589 726.0 573.0Q742 557 742 534Q742 511 726.0 495.5Q710 480 687 480Q664 480 648.0 495.5Q632 511 632 534Q632 557 648.0 573.0Q664 589 687 589Z","1":"M502 82 404 39V-135H357V20L196 -58V-233H149V-77L51 -124V-46L149 0V245L51 198V276L149 323V482H196V342L357 420V590H404V439L502 485V408L404 361V116L502 160ZM357 97V342L196 264V19Z","-1":"M51 524H88V179Q117 220 148.0 243.5Q179 267 209 267Q250 267 273.0 242.0Q296 217 296 173Q296 115 263 70Q241 40 208.0 19.0Q175 -2 138.5 -13.5Q102 -25 69 -25H51ZM88 141V3Q115 3 153 25Q192 47 215.5 83.0Q239 119 239 162Q239 191 230.5 206.5Q222 222 199 222Q171 222 140.5 198.0Q110 174 88 141Z","0":"M306 -213H259V-59L51 -156V404H98V264L306 361ZM259 19V261L98 186V-57Z","2":"M224 0V45Q224 64 211.5 75.0Q199 86 181 86Q162 86 149.0 75.0Q136 64 136 47V0H50V86H105Q119 86 127.5 100.0Q136 114 136 131Q136 147 126.5 161.5Q117 176 111 176H50V262H136V209Q136 195 149.0 185.5Q162 176 181 176Q196 176 210.0 185.0Q224 194 224 207V262H310V176H259Q246 176 235.0 160.5Q224 145 224 131Q224 114 233.5 100.0Q243 86 259 86H310V0Z","-2":"M218 107Q210 95 192.5 78.0Q175 61 147 39Q92 -4 50 -55V615H79V225Q125 262 163 262Q195 262 218 242V615H249V225Q286 262 333 262Q365 262 391.0 240.5Q417 219 417 178Q417 146 398.0 119.0Q379 92 347 65L278 6Q239 -28 218 -55ZM249 12Q289 54 316.0 95.5Q343 137 343 170Q343 198 330.0 210.5Q317 223 302 223Q286 223 270.5 211.5Q255 200 249 180ZM79 12 120 59Q149 92 161.0 117.0Q173 142 173 170Q173 221 132 221Q116 221 100.5 209.5Q85 198 79 180Z"};
+function musicGlyph(key,x,y,scale,ax,ay){
+  const d=MUSIC_GLYPHS[key];if(!d)return '';
+  return `<path d="${d}" transform="translate(${x} ${y}) scale(${scale} ${-scale}) translate(${-ax} ${-ay})" fill="currentColor"/>`;
+}
 function accSvg(type,x,y){
-  const st='stroke="currentColor" fill="none" stroke-linecap="butt"';
-  if(type===1)return `<path d="M${x-2.2} ${y-9} V${y+10} M${x+2.2} ${y-10} V${y+9}" ${st} stroke-width="1.2"/><path d="M${x-5} ${y-1.8} L${x+5} ${y-4.2} M${x-5} ${y+4.2} L${x+5} ${y+1.8}" ${st} stroke-width="2.6"/>`;
-  if(type===-1)return `<path d="M${x-3} ${y-13} V${y+5}" ${st} stroke-width="1.3"/><path d="M${x-3} ${y+5} C ${x+7} ${y-1}, ${x+5} ${y-6}, ${x-3} ${y-1}" ${st} stroke-width="1.8"/>`;
-  if(type===0)return `<path d="M${x-3} ${y-10} V${y+4} M${x+3} ${y-4} V${y+10}" ${st} stroke-width="1.2"/><path d="M${x-3} ${y-1.5} L${x+3} ${y-3.5} M${x-3} ${y+3.5} L${x+3} ${y+1.5}" ${st} stroke-width="2.4"/>`;
-  if(type===2)return `<path d="M${x-4} ${y-4} L${x+4} ${y+4} M${x+4} ${y-4} L${x-4} ${y+4}" ${st} stroke-width="2"/>`;
-  if(type===-2)return accSvg(-1,x-5,y)+accSvg(-1,x+3,y);
-  return '';
+  const anchors={1:[276,179,.024],'-1':[172,112,.032],0:[178,96,.03],2:[180,131,.031],'-2':[233,134,.028]};
+  const a=anchors[type];return a?musicGlyph(type,x,y,a[2],a[0],a[1]):'';
 }
 function renderStaff(box,items,opts){
   opts=opts||{};
   const clef=isBass()?'bass':'treble';
   const key=opts.key||0,per=opts.beats||4;
-  const sp=10,W=Math.max(300,box.clientWidth||600),narrow=W<480,noteW=(opts.noteW||34)*(narrow?0.74:1),mPad=narrow?8:12,fSize=narrow?10:12;
-  const sigW=Math.abs(key)*9+(key?8:0),clefW=40+sigW;
+  const sp=10,W=Math.max(280,(box.clientWidth||600)-16),narrow=W<480,noteW=(opts.noteW||40)*(narrow?.84:1),mPad=narrow?10:14,fSize=narrow?11:12;
+  const sigW=Math.abs(key)*12+(key?6:0),clefW=42+sigW;
   // maten bepalen
   const measures=[];let cur=[],beats=0;
   items.forEach((it,i)=>{cur.push(i);beats+=it.d;if(beats>=per-1e-6){measures.push(cur);cur=[];beats=0;}});
@@ -123,7 +123,7 @@ function renderStaff(box,items,opts){
   const avail=W-clefW-14,lines=[];let ln=[],used=0;
   measures.forEach(m=>{const w=m.length*noteW+mPad;if(ln.length&&used+w>avail){lines.push(ln);ln=[];used=0;}ln.push(m);used+=w;});
   if(ln.length||!lines.length)lines.push(ln);
-  const top=50,staffH=4*sp,below=48,fingH=opts.fing?18:0,labH=items.some(x=>x.label)?16:0;
+  const top=56,staffH=4*sp,below=48,fingH=opts.fing?23:0,labH=items.some(x=>x.label)?18:0;
   const LH=top+staffH+below+fingH+labH+6;
   const ref=clef==='treble'?30:18;
   const off=clef==='treble'?0:-14;
@@ -143,7 +143,7 @@ function renderStaff(box,items,opts){
     // voortekening
     const SH=[38,35,39,36,33,37,34],FL=[34,37,33,36,32,35,31];
     for(let k=0;k<Math.abs(key);k++){
-      const di=(key>0?SH[k]:FL[k])+off;const x=44+k*9;
+      const di=(key>0?SH[k]:FL[k])+off;const x=44+k*12;
       s+=accSvg(key>0?1:-1,x+4,yOf(di));
     }
     let x=clefW+8;
@@ -177,7 +177,10 @@ function renderStaff(box,items,opts){
           if(opts.fing){
             const fi=fingInfo(it.m);
             const hot=fi.alt||fi.trig;
-            s+=`<text x="${cx}" y="${yb+below+12}" font-size="${fi.trig&&fi.txt.length>3?fSize-2:fSize}" font-weight="${hot?800:600}" text-anchor="middle" fill="${hot?'#b8620a':'currentColor'}"${fi.trig?' letter-spacing="-0.4"':''}>${fi.txt}${fi.trig?'<tspan font-size="7" dy="-5">T</tspan>':''}${fi.alt?`<title>Hulpgreep, zuiverder dan ${fi.alt}</title>`:fi.trig?'<title>Trigger gebruiken: deze greep is van zichzelf te hoog</title>':''}</text>`;
+            if(fi.txt){
+              const fw=Math.min(nW-2,Math.max(17,fi.txt.length*5.2+(fi.trig?9:5)));
+              s+=`<rect class="fingChip${hot?' special':''}" x="${cx-fw/2}" y="${yb+below-1}" width="${fw}" height="18" rx="4"/><text class="fingText${hot?' special':''}" x="${cx}" y="${yb+below+12}" font-size="${fi.trig&&fi.txt.length>3?fSize-2:fSize}" font-weight="${hot?800:650}" text-anchor="middle"${fi.trig?' letter-spacing="-0.4"':''}>${fi.txt}${fi.trig?'<tspan font-size="7" dy="-4">T</tspan>':''}${fi.alt?`<title>Hulpgreep, zuiverder dan ${fi.alt}</title>`:fi.trig?'<title>Trigger gebruiken: deze greep is van zichzelf te hoog</title>':''}</text>`;
+            }
           }
         }
         if(it.label)s+=`<text x="${cx}" y="${yb+below+fingH+12}" font-size="10" text-anchor="middle" fill="#8a7a66">${esc(it.label)}</text>`;
@@ -194,23 +197,9 @@ function renderStaff(box,items,opts){
   s+='</svg>';
   box.innerHTML=s;
 }
-// Eenvoudige getekende sleutels (geen speciaal lettertype nodig)
-function clefG(x,y0,sp){
-  const yG=y0+3*sp; // G-lijn
-  return `<path d="M${x+9} ${y0+5.2*sp} C ${x+2} ${y0+5.6*sp}, ${x+1} ${y0+4.6*sp}, ${x+6} ${y0+4.4*sp}
-  M${x+9} ${y0+5.2*sp} L ${x+11} ${y0-1.4*sp} C ${x+12} ${y0-2.2*sp}, ${x+18} ${y0-1.6*sp}, ${x+15} ${y0-0.2*sp}
-  C ${x+12} ${y0+1.2*sp}, ${x} ${y0+2*sp}, ${x+1} ${yG+0.4*sp}
-  C ${x+2} ${yG+1.6*sp}, ${x+17} ${yG+1.4*sp}, ${x+17} ${yG}
-  C ${x+17} ${yG-1.4*sp}, ${x+6} ${yG-1.4*sp}, ${x+7} ${yG}"
-  fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`;
-}
-function clefF(x,y0,sp){
-  const yF=y0+sp; // F-lijn (4e lijn van onder)
-  return `<path d="M${x+3} ${yF+0.2*sp} C ${x+2} ${yF-1.4*sp}, ${x+16} ${yF-1.6*sp}, ${x+16} ${yF+0.4*sp}
-  C ${x+16} ${yF+2*sp}, ${x+8} ${yF+3*sp}, ${x+2} ${yF+3.4*sp}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-  <circle cx="${x+5}" cy="${yF+0.3*sp}" r="2.6" fill="currentColor"/>
-  <circle cx="${x+22}" cy="${yF-0.5*sp}" r="1.7" fill="currentColor"/><circle cx="${x+22}" cy="${yF+0.5*sp}" r="1.7" fill="currentColor"/>`;
-}
+// Sleutels: G-lus op de tweede lijn van onder, F-stippen rond de vierde.
+function clefG(x,y0,sp){return musicGlyph('g',x+8,y0+3*sp,sp/250,355,250);}
+function clefF(x,y0,sp){return musicGlyph('f',x+16,y0+sp,sp/220,396,644);}
 function highlight(box,i){box.querySelectorAll('.n').forEach(g=>g.classList.toggle('hl',+g.dataset.i===i));if(i<0)box.querySelectorAll('.lnbg').forEach(r=>r.classList.remove('on'));}
 
 /* =================== AUDIO =================== */
@@ -388,6 +377,7 @@ function applyInstrument(){
   $('iClefRow').style.display=ins.clefs.length>1?'':'none';
   document.querySelectorAll('#iClef button').forEach(b=>b.classList.toggle('on',b.dataset.v===cfg.clef));
   document.querySelectorAll('#iLevel button').forEach(b=>b.classList.toggle('on',+b.dataset.v===+cfg.level));
+  $('tuRef').textContent='A = '+cfg.a4+' Hz';
   $('iA4').value=cfg.a4;$('iLift').checked=cfg.lift!==false;$('iFourRow').style.display=baseI().v4?'':'none';$('iFour').checked=cfg.fourV!==false;$('iNat').checked=cfg.nat!==false;
   const perc=ins.kind==='perc';
   const clefTxt=isBass()?'f-sleutel, in C (je leest wat klinkt)':'g-sleutel';
@@ -512,7 +502,7 @@ function buildPlayer(card,key,getSeq,getBox,getTitle,defBpm){
   <label>elke keer +</label><input type="number" min="0" max="10" data-k="grow" value="${Math.max(0,Math.min(10,+st.grow||0))}" style="width:60px"><label>bpm</label></div>
   <div class="row"><label class="check"><input type="checkbox" data-k="follow" ${st.follow?'checked':''}> Meescrollen met de noten</label></div>
   <div class="row" style="margin-top:12px"><button class="b big" data-seqplay="${key}">▶ Speel</button></div>
-  <div class="row"><button class="b" data-k="done" style="flex:1">✅ Gehaald op dit tempo</button></div>
+  <div class="row"><button class="b" data-k="done" style="flex:1">✓ Gehaald op dit tempo</button></div>
   <div class="status" data-k="msg"></div>`;
   const q=k=>card.querySelector(`[data-k="${k}"]`);
   const save=()=>store.set('bo.player.'+key,st);
@@ -616,7 +606,11 @@ function renderScale(){
   $('sTitle').textContent=`${scaleTitle()}`+($('sType').value==='chr'?'':' · '+sigLabel(key||0))+(isBass()?' · f-sleutel':'');
   $('sMsg').textContent=msg;
   sState.tonic=+$('sTonic').value;sState.type=$('sType').value;sState.start=+$('sStart').value;store.set('bo.scale',sState);
-  renderStaff($('sStaff'),seq,{fing:$('sFing').checked,key:key||0});
+  const show=$('sFing').checked;
+  renderStaff($('sStaff'),seq,{fing:show,key:key||0});
+  $('sMeta').textContent=seq.length?I().short+' · '+(isBass()?'F-sleutel':'G-sleutel'):'';
+  $('sLegend').innerHTML=show&&seq.length?(I().kind==='slide'?'<span class="legendChip">1–7</span> Trekstanden':'<span class="legendChip">0</span> Open ventielen'+(I().trig?'<span class="legendChip special">T</span> Trigger':I().four?'<span class="legendChip special">4</span> Hulpgreep':'')):'';
+
 }
 ['sTonic','sType','sOct','sStart','sFing'].forEach(id=>$(id).addEventListener('change',renderScale));
 buildPlayer($('sPlayer'),'scale',()=>curScale,()=>$('sStaff'),()=>'Toonladder '+scaleTitle(),80);
@@ -917,14 +911,15 @@ function setBpm(v){
   const mx=M.den>=8?400:240;$('bpm').max=mx;
   M.bpm=Math.max(30,Math.min(mx,Math.round(v)));
   $('bpm').value=M.bpm;$('bpmVal').textContent=M.bpm;$('tempoName').textContent=tempoName(M.bpm);
+  $('tempoArc').setAttribute('stroke-dasharray',Math.max(0,Math.min(100,(M.bpm-30)/(mx-30)*100)).toFixed(2)+' 100');
   saveMetro();
 }
 function buildDots(){
-  const d=$('dots');d.innerHTML='';
+  const d=$('dots');d.innerHTML='';$('beatCount').textContent='Tel – / '+M.beats;
   const gs=groupStarts();
   for(let i=0;i<M.beats;i++){
     if(i>0&&M.grp&&gs.has(i)){const g=document.createElement('span');g.className='dgap';d.appendChild(g);}
-    const s=document.createElement('div');s.className='dot'+(M.accent?(i===0?' acc':gs.has(i)&&M.grp?' grp':''):'');d.appendChild(s);
+    const s=document.createElement('div');s.className='dot'+(M.accent?(i===0?' acc':gs.has(i)&&M.grp?' grp':''):'');s.textContent=i+1;s.setAttribute('aria-label','Tel '+(i+1));d.appendChild(s);
   }
 }
 function scheduler(){
@@ -954,6 +949,10 @@ function draw(){
     const q=M.queue.shift();
     const ds=[...dots].filter(x=>x.classList.contains('dot'));
     for(let i=0;i<ds.length;i++)ds[i].classList.toggle('lit',i===q.beat);
+    $('beatCount').textContent='Tel '+(q.beat+1)+' / '+M.beats;
+    M.swing=!M.swing;$('beatPulse').style.left=M.swing?'calc(100% - 13px)':'13px';
+    $('metroDial').classList.toggle('downbeat',q.beat===0&&M.accent);
+
   }
   requestAnimationFrame(draw);
 }
@@ -963,7 +962,7 @@ function startMetro(useLadder){
   audio();
   M.ladder=!!useLadder&&$('ladderOn').checked;
   if(M.ladder){setBpm(+$('lStart').value||M.bpm);M.ladderBars=0;$('ladderStatus').textContent=`Start op ${M.bpm} bpm`;}
-  M.playing=true;M.tick=0;M.queue=[];M.nextTime=ctx.currentTime+0.08;
+  M.playing=true;M.tick=0;M.queue=[];M.nextTime=ctx.currentTime+0.08;M.swing=false;$('metroState').textContent='Loopt';$('metroState').dataset.state='tuned';$('metroDial').classList.add('running');
   M.timer=setInterval(scheduler,25);scheduler();
   requestAnimationFrame(draw);
   $('play').textContent='■ Stop';$('play').classList.add('stop');
@@ -973,7 +972,7 @@ function stopMetro(){
   if(!M.playing)return;
   M.playing=false;clearInterval(M.timer);
   [...$('dots').children].forEach(d=>d.classList.remove('lit'));M._gs=null;
-  $('play').textContent='▶ Start';$('play').classList.remove('stop');
+  $('play').textContent='▶ Start';$('play').classList.remove('stop');$('metroState').textContent='Gereed';$('metroState').dataset.state='idle';$('metroDial').classList.remove('running','downbeat');$('beatCount').textContent='Tel – / '+M.beats;$('beatPulse').style.left='50%';
   keepAwake(false);
 }
 $('play').addEventListener('click',()=>M.playing?stopMetro():startMetro(true));
@@ -998,6 +997,7 @@ $('tap').addEventListener('click',()=>{
   taps.push(t);if(taps.length>5)taps.shift();
   if(taps.length>=2)setBpm(60000/((taps[taps.length-1]-taps[0])/(taps.length-1)));
 });
+$('tempoTicks').innerHTML=Array.from({length:48},(_,i)=>`<line x1="120" y1="${i%4===0?32:34}" x2="120" y2="40" class="${i%4===0?'majorTick':'minorTick'}" transform="rotate(${i*7.5} 120 120)"/>`).join('');
 buildGrpUI();setBpm(M.bpm);buildDots();
 
 
@@ -1018,31 +1018,36 @@ function detectPitch(buf,sr,minF,maxF){
   return {f:rate/(tau+sh),clarity:1-x1,rms};
 }
 (function drawGauge(){
-  const g=$('tuGauge');const cx=150,cy=160,r=125;let s='';
-  const pt=(deg,rad)=>[cx+rad*Math.sin(deg*Math.PI/180),cy-rad*Math.cos(deg*Math.PI/180)];
-  const arc=(a,b,rad,col,w)=>{const [x1,y1]=pt(a,rad),[x2,y2]=pt(b,rad);return `<path d="M${x1} ${y1} A ${rad} ${rad} 0 0 1 ${x2} ${y2}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;};
-  s+=arc(-60,60,r,'var(--line)',14)+arc(-18,18,r,'var(--brass2)',14)+arc(-6,6,r,'var(--ok)',14);
-  for(let c=-50;c<=50;c+=10){const d=c*1.2;const [x1,y1]=pt(d,r-14),[x2,y2]=pt(d,r-(c%50===0||c===0?30:22));s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--muted)" stroke-width="2"/>`;}
-  [[-50,'−50'],[0,'0'],[50,'+50']].forEach(([c,t])=>{const [x,y]=pt(c*1.2,r-44);s+=`<text x="${x}" y="${y+4}" fill="var(--muted)" font-size="12" text-anchor="middle" font-family="system-ui">${t}</text>`;});
-  s+=`<text x="40" y="172" fill="var(--muted)" font-size="12" font-family="system-ui">te laag</text><text x="260" y="172" fill="var(--muted)" font-size="12" text-anchor="end" font-family="system-ui">te hoog</text>`;
-  s+=`<g id="tuNeedle" style="transform-origin:${cx}px ${cy}px"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-r+6}" stroke="var(--brass)" stroke-width="4" stroke-linecap="round"/></g><circle cx="${cx}" cy="${cy}" r="8" fill="var(--brass)"/>`;
-  g.innerHTML=s;
+  const cx=160,cy=152,r=125,pt=(c,rad)=>[cx+rad*Math.sin(c*1.25*Math.PI/180),cy-rad*Math.cos(c*1.25*Math.PI/180)];
+  const arc=(a,b,rad,cls,w)=>{const [x1,y1]=pt(a,rad),[x2,y2]=pt(b,rad);return `<path class="${cls}" d="M${x1} ${y1} A ${rad} ${rad} 0 0 1 ${x2} ${y2}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;};
+  let s=arc(-50,50,r,'gaugeTrack',7)+arc(-15,15,r,'gaugeNear',7)+arc(-5,5,r,'gaugeOk',7);
+  for(let c=-50;c<=50;c+=5){const major=c%10===0,[x1,y1]=pt(c,r-12),[x2,y2]=pt(c,r-(major?25:19));s+=`<line class="${c===0?'zeroTick':major?'majorTick':'minorTick'}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;}
+  [-50,-30,0,30,50].forEach(c=>{const [x,y]=pt(c,r-39);s+=`<text class="gaugeNumber" x="${x}" y="${y+4}" text-anchor="middle">${c>0?'+'+c:c===0?'0':'−'+Math.abs(c)}</text>`;});
+  s+=`<text class="gaugeDirection" x="30" y="169">TE LAAG</text><text class="gaugeDirection" x="290" y="169" text-anchor="end">TE HOOG</text>
+  <g id="tuNeedle" style="transform-origin:${cx}px ${cy}px"><path class="needlePointer" d="M${cx-3} ${cy} L${cx-1.1} ${cy-r+5} L${cx+1.1} ${cy-r+5} L${cx+3} ${cy} Z"/></g><circle class="needleHub" cx="${cx}" cy="${cy}" r="7"/><circle class="hubCap" cx="${cx}" cy="${cy}" r="3"/>`;
+  $('tuGauge').innerHTML=s;
 })();
+function tunerVisual(state,label){
+  $('tuFace').dataset.state=state;$('tuLive').textContent=label;$('tuLive').dataset.state=state;
+}
+function clearTunerReadout(){
+  $('tuNote').textContent='–';$('tuCentValue').textContent='–';$('tuInfo').textContent='Speel een lange toon';$('tuCents').textContent='Nog geen meting';setNeedle(0);
+}
 const TU={on:false,stream:null,src:null,an:null,buf:null,iv:null,hist:[],target:0,quiet:0,pending:false,request:0};
-function setNeedle(dev){const d=Math.max(-50,Math.min(50,dev))*1.2;const n=$('tuNeedle');if(n)n.style.transform=`rotate(${d}deg)`;}
+function setNeedle(dev){const d=Math.max(-50,Math.min(50,dev))*1.25;const n=$('tuNeedle');if(n)n.style.transform=`rotate(${d}deg)`;}
 async function startTuner(){
   stopEverything();audio();
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('tuStatus').style.color='var(--warn)';$('tuStatus').textContent='Deze browser geeft geen toegang tot de microfoon.';return;}
-  const request=++TU.request;TU.pending=true;$('tuStart').textContent='■ Annuleren';
+  const request=++TU.request;TU.pending=true;clearTunerReadout();tunerVisual('waiting','Microfoon openen');$('tuStart').textContent='■ Annuleren';
   try{
     try{if(navigator.audioSession)navigator.audioSession.type='play-and-record';}catch(e){}
     const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
     if(request!==TU.request){stream.getTracks().forEach(t=>t.stop());return;}TU.stream=stream;TU.pending=false;
   }catch(e){
-    if(request!==TU.request)return;TU.pending=false;$('tuStart').textContent='🎙️ Start stemapparaat';
+    if(request!==TU.request)return;TU.pending=false;tunerVisual('idle','Geen toegang');$('tuStart').textContent='Start stemapparaat';
     try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(err){}
     $('tuStatus').style.color='var(--warn)';
-    $('tuStatus').textContent='Geen toegang tot de microfoon. Sta de microfoon toe in je browserinstellingen. (In de Claude-preview werkt dit niet: open de GitHub-versie.)';
+    $('tuStatus').textContent='Geen toegang tot de microfoon. Controleer de microfoonrechten in je browserinstellingen.';
     return;
   }
   const ins=physicalI();
@@ -1052,7 +1057,7 @@ async function startTuner(){
   TU.buf=new Float32Array(TU.an.fftSize);TU.hist=[];TU.quiet=0;
   TU.on=true;keepAwake(true);TU.iv=setInterval(tunerTick,90);
   $('tuStart').textContent='■ Stop stemapparaat';$('tuStart').classList.add('stop');
-  $('tuStatus').style.color='var(--muted)';$('tuStatus').textContent='Luistert… speel een lange toon.';
+  tunerVisual('waiting','Luistert');$('tuStatus').style.color='var(--muted)';$('tuStatus').textContent='Speel een lange toon.';
 }
 function stopTuner(){
   if(!TU.on&&!TU.pending)return;
@@ -1062,14 +1067,14 @@ function stopTuner(){
   if(TU.stream)TU.stream.getTracks().forEach(t=>t.stop());
   TU.stream=null;keepAwake(false);
   try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
-  $('tuStart').textContent='🎙️ Start stemapparaat';$('tuStart').classList.remove('stop');
-  $('tuStatus').textContent='';$('tuBig').classList.remove('tu-dim');setNeedle(0);
+  $('tuStart').textContent='Start stemapparaat';$('tuStart').classList.remove('stop');
+  $('tuStatus').textContent='';clearTunerReadout();tunerVisual('idle','Gereed');
 }
 function tunerTick(){
   TU.an.getFloatTimeDomainData(TU.buf);
   const r=detectPitch(TU.buf,ctx.sampleRate,TU.minF,TU.maxF);
   if(!r||r.clarity<0.8){
-    if(++TU.quiet>6){$('tuBig').classList.add('tu-dim');TU.hist=[];}
+    if(++TU.quiet===7){TU.hist=[];clearTunerReadout();tunerVisual('waiting','Luistert');$('tuStatus').textContent='Speel een lange toon.';}
     return;
   }
   TU.quiet=0;$('tuBig').classList.remove('tu-dim');
@@ -1082,14 +1087,17 @@ function tunerTick(){
   $('tuNote').textContent=nameOf(disp);
   $('tuInfo').textContent=(shift()===0?'':'klinkt als '+nameOf(m)+' · ')+f.toFixed(1).replace('.',',')+' Hz';
   const ad=Math.abs(dev);
-  const col=ad<5?'var(--ok)':ad<15?'var(--brass2)':'var(--warn)';
-  const txt=ad<5?'Zuiver! 👌':(dev>0?'Te hoog':'Te laag');
-  $('tuCents').innerHTML=`<span style="color:${col};font-weight:700">${dev>0?'+':''}${Math.round(dev)} cent · ${txt}</span>`+(TU.target?` <span class="muted">(doel ${TU.target>0?'+':''}${TU.target})</span>`:'');
+  const state=ad<5?'tuned':ad<15?'near':'offpitch',txt=ad<5?'Zuiver':dev>0?'Te hoog':'Te laag';
+  const rounded=Math.round(dev);
+  $('tuCentValue').textContent=rounded>0?'+'+rounded:rounded<0?'−'+Math.abs(rounded):'0';
+  $('tuCents').textContent=txt+(TU.target?' · doel '+(TU.target>0?'+':'')+TU.target+' cent':'');
+  if($('tuFace').dataset.state!==state)tunerVisual(state,'Meting actief');
+  $('tuStatus').textContent='';
   setNeedle(dev);
 }
 $('tuStart').addEventListener('click',()=>(TU.on||TU.pending)?stopTuner():startTuner());
 document.querySelectorAll('#tuTarget button').forEach(b=>b.addEventListener('click',()=>{
-  TU.target=+b.dataset.v;document.querySelectorAll('#tuTarget button').forEach(x=>x.classList.toggle('on',x===b));
+  TU.target=+b.dataset.v;clearTunerReadout();if(TU.on)tunerVisual('waiting','Luistert');document.querySelectorAll('#tuTarget button').forEach(x=>x.classList.toggle('on',x===b));
 }));
 
 /* =================== STEMTOON =================== */
@@ -1345,8 +1353,11 @@ function renderRoutineList(){
   const r=routines[rIdx];const ul=$('rList');
   ul.innerHTML=r.steps.map((s,i)=>{
     let cls='';if(R.active||R.finished){if(R.states[i]==='done')cls='done';else if(R.states[i]==='skipped')cls='skipped';else if(R.active&&i===R.i)cls='now';}
-    return `<li class="${cls}"><span>${ICON[s.tool]||'🎺'}</span><span>${esc(s.n)}${cls==='skipped'?' · overgeslagen':''}${s.tool==='metro'?` <span class="tag">${s.bpm} bpm${s.grow?' · +'+s.grow:''}</span>`:''}</span><span class="m">${s.m} min</span></li>`;
+    const mode=s.tool==='metro'?'Metronoom':s.tool==='drone'?'Stemtoon':'Vrij spelen';
+    const status=cls==='done'?'Voltooid':cls==='skipped'?'Overgeslagen':cls==='now'?'Nu bezig':mode;
+    return `<li class="${cls}"><span class="stepIndex" aria-hidden="true">${cls==='done'?'✓':cls==='skipped'?'–':i+1}</span><span class="stepDetail"><strong>${esc(s.n)}</strong><small>${status}${s.tool==='metro'?' · '+s.bpm+' bpm'+(s.grow?' · +'+s.grow:''):''}</small></span><span class="m">${s.m} min</span></li>`;
   }).join('')||'<li class="muted">Nog geen onderdelen.</li>';
+  if(!R.active&&!R.finished)resetRunView();else renderRoutineProgress();
 }
 function lockRoutineEditor(lock){
   ['rSel','rName','rAdd','rNew','rDel','rReset'].forEach(id=>$(id).disabled=lock);
@@ -1404,10 +1415,23 @@ $('rReset').addEventListener('click',()=>{if(R.active)return;clearGrowth();R.fin
 });
 const R={active:false,paused:false,finished:false,states:[],i:0,left:0,stepLen:0,last:0,spent:0,iv:null};
 function mmss(ms){const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function renderRoutineProgress(){
+  const r=routines[rIdx],states=R.active||R.finished?R.states:[],done=states.filter(x=>x==='done').length,skip=states.filter(x=>x==='skipped').length;
+  $('rDoneCount').textContent=done+' van '+r.steps.length+' voltooid'+(skip?' · '+skip+' overgeslagen':'');
+  $('rSegments').innerHTML=r.steps.map((s,i)=>{const state=states[i]==='done'?'done':states[i]==='skipped'?'skipped':R.active&&R.i===i?'current':'pending';
+    const label=state==='done'?'voltooid':state==='skipped'?'overgeslagen':state==='current'?'bezig':'nog te doen';
+    return `<span class="routineSegment ${state}" style="flex:${Math.max(1,+s.m||1)}" title="${esc(s.n)}: ${label}" aria-label="${esc(s.n)}: ${label}"></span>`;}).join('');
+  $('rElapsed').textContent=mmss(R.active||R.finished?R.spent:0)+' / '+mmss(total(r)*60000);
+}
+function setRoutineArc(p){
+  p=Math.max(0,Math.min(100,p||0));$('rBar').style.width=p+'%';$('rArc').setAttribute('stroke-dasharray',p+' 100');$('rBarTrack').setAttribute('aria-valuenow',String(Math.round(p)));
+}
 function resetRunView(){
-  const r=routines[rIdx];
+  const r=routines[rIdx];if(!R.active&&!R.finished)$('rStatus').textContent='';
   $('rStepName').textContent=r.steps.length?`${r.steps.length} onderdelen · ${total(r)} minuten`:'Deze routine is nog leeg';
-  $('rTimer').textContent=mmss(total(r)*60000);$('rNext').innerHTML='&nbsp;';$('rBar').style.width='0';
+  $('rTimerLabel').textContent=R.finished?'Geoefend':'Totale duur';
+  $('rTimer').textContent=mmss(R.finished?R.spent:total(r)*60000);$('rNext').textContent='';
+  setRoutineArc(0);renderRoutineProgress();
 }
 function stopTools(){stopMetro();stopDrone();}
 function startStep(){
@@ -1416,11 +1440,11 @@ function startStep(){
   stopTools();
   if(s.tool==='metro'){setBpm(s.bpm||80);startMetro(false);}
   else if(s.tool==='drone'&&I().kind!=='perc'){startDrone();}
-  $('rStepName').textContent=`${R.i+1}/${r.steps.length} · ${ICON[s.tool]||''} ${s.n}${s.tool==='metro'?' · '+M.bpm+' bpm':''}`;
+  $('rTimerLabel').textContent='Resterend';$('rStepName').textContent=`${R.i+1}/${r.steps.length} · ${s.n}${s.tool==='metro'?' · '+M.bpm+' bpm':''}`;
   const nx=r.steps[R.i+1];$('rNext').textContent=nx?'Hierna: '+nx.n:'Laatste onderdeel!';
   renderRoutineList();updRun();
 }
-function updRun(){$('rTimer').textContent=mmss(R.left);$('rBar').style.width=(100*(1-R.left/R.stepLen))+'%';}
+function updRun(){$('rTimer').textContent=mmss(R.left);setRoutineArc(100*(1-R.left/R.stepLen));$('rElapsed').textContent=mmss(R.spent)+' / '+mmss(total(routines[rIdx])*60000);}
 function tick(){
   const now=Date.now(),dt=now-R.last;R.last=now;
   if(R.paused)return;
@@ -1443,12 +1467,13 @@ function stopRoutine(logIt){
   const r=routines[rIdx];const done=R.states.filter(x=>x==='done').length,skipped=R.states.filter(x=>x==='skipped').length,min=Math.round(R.spent/60000);
   R.active=false;R.finished=true;lockRoutineEditor(false);
   $('rStart').textContent='▶ Start routine';$('rStart').classList.remove('stop');
-  $('rPause').disabled=true;$('rSkip').disabled=true;
+  $('rPause').disabled=true;$('rSkip').disabled=true;$('rPause').textContent='❚❚ Pauze';
   if(logIt!==false&&min>=1){
     addLog({t:Date.now(),piece:'Routine: '+r.name,min,bpm:null,note:`Gestopt: ${done} voltooid, ${skipped} overgeslagen van ${r.steps.length} onderdelen`});
     $('rStatus').textContent=`Gestopt. ${min} min in je logboek gezet.`;
-  }
+  }else $('rStatus').textContent=logIt===false?'Gestopt.':'Gestopt. Minder dan een halve minuut: geen oefentijd gelogd.';
   renderRoutineList();resetRunView();
+  $('rStepName').textContent='Routine gestopt';
 }
 function finishRoutine(){
   clearInterval(R.iv);stopTools();keepAwake(false);
@@ -1457,9 +1482,9 @@ function finishRoutine(){
   if(min>0)addLog({t:Date.now(),piece:'Routine: '+r.name,min,bpm:null,note});
   R.active=false;R.finished=true;lockRoutineEditor(false);
   $('rStart').textContent='▶ Start routine';$('rStart').classList.remove('stop');
-  $('rPause').disabled=true;$('rSkip').disabled=true;
+  $('rPause').disabled=true;$('rSkip').disabled=true;$('rPause').textContent='❚❚ Pauze';
   renderAll();resetRunView();
-  $('rStepName').textContent=complete?'Routine afgerond! 🎉':'Routine beëindigd';
+  $('rStepName').textContent=complete?'Routine afgerond':'Routine beëindigd';setRoutineArc(complete?100:0);
   $('rStatus').textContent=note+'. '+(min>0?`${min} min gelogd.`:'Minder dan een halve minuut: geen oefentijd gelogd.');
   if(complete&&r.steps.some(s=>s.tool==='metro'&&s.grow>0&&s.bpm<240)){pendingGrowth=r;$('rGrow').style.display='';}
 }
@@ -1470,13 +1495,13 @@ $('rGrow').addEventListener('click',()=>{
 });
 function pauseRoutine(){
   if(!R.active||R.paused)return;
-  R.paused=true;R.last=Date.now();stopTools();$('rPause').textContent='▶ Verder';$('rStatus').textContent='Gepauzeerd. Even de lippen laten rusten.';
+  R.paused=true;R.last=Date.now();stopTools();$('rTimerLabel').textContent='Gepauzeerd';$('rPause').textContent='▶ Verder';$('rStatus').textContent='Gepauzeerd. Even de lippen laten rusten.';
 }
 $('rStart').addEventListener('click',()=>R.active?stopRoutine(true):startRoutine());
 $('rPause').addEventListener('click',()=>{
   if(!R.active)return;
   if(!R.paused){pauseRoutine();return;}
-  R.paused=false;R.last=Date.now();const s=routines[rIdx].steps[R.i];
+  R.paused=false;R.last=Date.now();$('rTimerLabel').textContent='Resterend';const s=routines[rIdx].steps[R.i];
   if(s.tool==='metro'){setBpm(s.bpm||80);startMetro(false);}else if(s.tool==='drone'&&I().kind!=='perc')startDrone();$('rPause').textContent='❚❚ Pauze';$('rStatus').textContent='';
 });
 $('rSkip').addEventListener('click',()=>{if(R.active){R.paused=false;$('rPause').textContent='❚❚ Pauze';nextStep('skipped');}});
@@ -1502,7 +1527,7 @@ renderLog();showTimer();renderAll();resetRunView();
 let rsT=null;window.addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(()=>{const on=document.querySelector('main>section.on');if(!on)return;if(on.id==='toonladders')renderScale();if(on.id==='akkoorden')renderChord();if(on.id==='inblazen')renderExercise();if(on.id==='techniek')renderTech();},300);});
 if(location.hash.length>1)go(location.hash.slice(1));
 // melding bij een nieuwe versie: bij openen/terugkeren kijken we (hooguit elke 10 min) naar het versienummer in sw.js
-const APP_V=24;let updChecked=0,updDismissed=0;
+const APP_V=25;let updChecked=0,updDismissed=0;
 async function checkUpdate(force){
   if(!window.isSecureContext||location.protocol==='file:'||/claude\.ai|claudeusercontent/.test(location.hostname))return;
   const now=Date.now();if(!force&&now-updChecked<10*60*1000)return;updChecked=now;

@@ -17,3 +17,10 @@ De bestaande vormgeving en oefeningen zijn behouden. De oefenlimieten zijn per i
 `npm install --no-save playwright && npx playwright install chromium` gevolgd door `node tests/smoke.cjs` – browsertest met lokale testserver, geen internet nodig tijdens de test. De browserinstallatie was niet aanwezig in de ontwikkelomgeving; deze test is opgesteld maar nog niet uitgevoerd met een werkende Chromium.
 
 Voor publicatie: test ook een update vanaf v22 én een verse installatie op iOS Safari en Android Chrome; test microfoonrechten, werkelijke instrumenttoon, geluid, PWA-offline, logboekback-up en de oefenroutine. Controleer daarnaast alle functies in desktop Chromium.
+
+## v25 — Concert Black, tweede grafische iteratie
+
+- De toonladdergegevens en de bestaande audio- en intonatieberekening zijn niet herschreven. Notenbalken gebruiken Noto Music-contouren voor sleutels en voortekens, met expliciete bronvermelding.
+- De telanimatie volgt de bestaande audioqueue. De stemmeter verbergt verouderde metingen als er geen betrouwbare toon meer is.
+- De routine toont de actuele onderdelenstatus (voltooid, overgeslagen, actief, nog te doen) en de werkelijk geoefende tijd; een overgeslagen onderdeel telt niet als voltooid.
+- Gecontroleerd in de lokale browserpreview: onboarding, instrumentfoto, stemmeter in rust, metronoom starten/stoppen en actieve tel, toonladder en grepen, routine starten/overslaan/pauzeren/stoppen. Core-regressietest geslaagd. Testen op een fysiek instrument en op iOS/Android, inclusief microfoontoegang en PWA-installatie, staan nog open.

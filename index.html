@@ -17,7 +17,7 @@
 <body>
 <header class="appHeader">
   <button class="b sm" id="back" aria-label="Terug naar start">← Start</button>
-  <div class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l2-6 4 12 4-12 2 6h3"/><path d="M3 21h18" opacity=".35"/></svg></div>
+  <div class="brandmark"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M47 48a22 22 0 1 1 0-32" stroke-width="4"/><path d="M25 19v13a7 7 0 0 0 14 0V19M32 39v9" stroke-width="4.3"/><circle cx="49" cy="32" r="3" fill="currentColor" stroke="none"/></svg></div>
   <div class="ttl">
     <h1>oefen<span>maatje</span></h1>
     <p id="subTitle">Brassband · Concert Black</p>
@@ -39,7 +39,7 @@
       <p class="muted" style="margin:0 0 12px">De oefeningen, toonhoogte en grepen worden daarop afgestemd.</p>
       <div class="row"><select id="frInstr" aria-label="Instrument" style="flex:1"></select><button class="b big choose" id="frOk">Kies</button></div>
     </div>
-    <div class="welcomeMark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l2-6 4 12 4-12 2 6h3"/><path d="M3 21h18" opacity=".35"/></svg></div>
+    <div class="welcomeMark"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M47 48a22 22 0 1 1 0-32" stroke-width="4"/><path d="M25 19v13a7 7 0 0 0 14 0V19M32 39v9" stroke-width="4.3"/><circle cx="49" cy="32" r="3" fill="currentColor" stroke="none"/></svg></div>
   </div>
   <div class="card instrumentHero" id="instrumentBadge">
     <div class="heroCopy">
@@ -72,12 +72,12 @@
     <button class="footBtn" data-go="instrument"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m12 2 1.8 3.2 3.7.5.7 3.6 3.1 2.7-3.1 2.7-.7 3.6-3.7.5L12 22l-1.8-3.2-3.7-.5-.7-3.6L2.7 12l3.1-2.7.7-3.6 3.7-.5z"/></svg><span>Instrument</span></button>
     <button class="footBtn" data-go="hulp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.2 2.5c-1.1.7-1.5 1.1-1.5 2.5M12 17h.01"/></svg><span>Handleiding</span></button>
   </div>
-  <p class="muted appFooter">Oefenmaatje voor Brassband Euphonia · Rudi<br>Versie 24 · 28 december 2026</p>
+  <p class="muted appFooter">Oefenmaatje voor Brassband Euphonia · Rudi<br>Versie 25 · 28 december 2026</p>
 </section>
 
 <!-- HANDLEIDING -->
 <section id="hulp">
-  <div class="card"><h2>Beeldverantwoording</h2><p class="muted">De instrumentbeelden zijn echte foto’s, geen AI-illustraties. De afbeeldingen zijn voorbeelden van instrumenttypen; ze tonen niet noodzakelijk jouw merk of model.</p><div id="photoCredits"></div></div>
+  <div class="card"><h2>Beeldverantwoording</h2><p class="muted">De instrumentbeelden zijn echte foto’s, geen AI-illustraties. De afbeeldingen zijn voorbeelden van instrumenttypen; ze tonen niet noodzakelijk jouw merk of model.</p><div id="photoCredits"></div><p class="muted">Muziektekens: Noto Music (Google), <a href="NOTO-MUSIC-LICENSE.txt">SIL Open Font License 1.1</a>.</p></div>
   <div class="card">
     <h2>Op je beginscherm zetten</h2>
     <p class="muted" style="margin:0 0 8px">Dan opent de app als een gewone app en werkt hij ook zonder internet.</p>
@@ -176,10 +176,11 @@
 
 <!-- TOONLADDERS -->
 <section id="toonladders">
-  <div class="card">
+  <div class="card scaleOptions">
+    <h2>Toonladder kiezen</h2>
     <div class="row">
-      <select id="sTonic"></select>
-      <select id="sType" style="flex:1">
+      <select id="sTonic" aria-label="Grondtoon"></select>
+      <select aria-label="Type toonladder" id="sType" style="flex:1">
         <option value="maj">Majeur</option>
         <option value="nat">Mineur (natuurlijk)</option>
         <option value="har">Mineur (harmonisch)</option>
@@ -188,16 +189,17 @@
       </select>
     </div>
     <div class="row">
-      <label>Octaven</label><select id="sOct"><option value="1">1</option><option value="2">2</option></select>
-      <label>Start</label><select id="sStart"></select>
+      <label for="sOct">Octaven</label><select id="sOct"><option value="1">1</option><option value="2">2</option></select>
+      <label for="sStart">Start</label><select id="sStart"></select>
       <label class="check"><input type="checkbox" id="sFing" checked> Grepen</label>
     </div>
     <div class="status" id="sMsg" style="color:var(--muted)"></div>
   </div>
   <div class="card" id="sPlayer"></div>
-  <div class="card">
-    <h2 id="sTitle">Toonladder</h2>
+  <div class="card scoreCard">
+    <div class="scoreHeading"><h2 id="sTitle">Toonladder</h2><span id="sMeta" class="muted"></span></div>
     <div class="staff" id="sStaff"></div>
+    <div id="sLegend" class="scoreLegend"></div>
   </div>
 </section>
 
@@ -289,13 +291,17 @@
 <!-- ROUTINE -->
 <section id="routine">
   <div class="card instrumentPanel" id="runCard">
-    <div class="row"><select id="rSel" style="flex:1"></select></div>
-    <div style="margin-top:14px">
-      <div class="sub" id="rStepName">Kies een routine en druk op Start</div>
-      <div class="timer" id="rTimer">00:00</div>
-      <div class="sub" id="rNext">&nbsp;</div>
+    <div class="row"><select aria-label="Routine kiezen" id="rSel" style="flex:1"></select></div>
+    <div class="routineSummary"><span id="rDoneCount">0 van 0 voltooid</span><span id="rElapsed">00:00 / 00:00</span></div>
+    <div class="routineSegments" id="rSegments" aria-label="Voortgang per onderdeel"></div>
+    <div class="routineFocus">
+      <div class="routineRing">
+        <svg viewBox="0 0 160 160" aria-hidden="true"><circle class="ringTrack" cx="80" cy="80" r="72"/><circle class="ringValue" id="rArc" cx="80" cy="80" r="72" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 80 80)"/></svg>
+        <div class="ringContent"><span class="timeLabel" id="rTimerLabel">Totale duur</span><div class="timer" id="rTimer">00:00</div></div>
+      </div>
+      <div class="routineCurrent"><div id="rStepName">Kies een routine</div><div class="sub" id="rNext"></div></div>
     </div>
-    <div class="bar" style="margin-top:12px"><div id="rBar"></div></div>
+    <div class="bar" id="rBarTrack" role="progressbar" aria-label="Tijd binnen dit onderdeel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="rBar"></div></div>
     <div class="row" style="margin-top:14px"><button class="b big" id="rStart">▶ Start routine</button></div>
     <div class="row">
       <button class="b" id="rPause" style="flex:1" disabled>❚❚ Pauze</button>
@@ -306,7 +312,7 @@
   <div class="card">
     <h2>Onderdelen</h2>
     <ul class="steps" id="rList"></ul>
-    <p class="muted" style="margin:10px 0 0">Bij 🎵 start de stemtoon vanzelf, bij ⏱️ de metronoom op het juiste tempo. Bij onderdelen met <b>groei</b> kun je na een volledig afgeronde routine bevestigen dat het tempo volgende keer omhoog mag.</p>
+    <p class="muted" style="margin:10px 0 0">De stemtoon en metronoom starten automatisch bij de bijbehorende onderdelen. Bij onderdelen met <b>groei</b> kun je na een volledig afgeronde routine bevestigen dat het tempo volgende keer omhoog mag.</p>
   </div>
   <div class="card">
     <h2>Routine aanpassen</h2>
@@ -327,12 +333,18 @@
 <!-- METRONOOM -->
 <section id="metro">
   <div class="card instrumentPanel metroPanel">
-    <div class="tempoDial"><div class="bpm"><span id="bpmVal">90</span><small id="bpmUnit">bpm</small></div><div class="sub" id="tempoName">Andante</div></div><div class="sub" id="meterName"></div>
-    <div class="dots" id="dots"></div>
+    <div class="panelTop"><span class="instrumentLabel">Tempo</span><span class="liveState" id="metroState">Gereed</span></div>
+    <div class="tempoDial" id="metroDial">
+      <svg class="tempoFace" viewBox="0 0 240 240" aria-hidden="true"><circle class="dialTrack" cx="120" cy="120" r="105"/><circle class="tempoArc" id="tempoArc" cx="120" cy="120" r="105" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 120 120)"/><g id="tempoTicks"></g></svg>
+      <div class="tempoReadout"><div class="bpm"><span id="bpmVal">90</span><small id="bpmUnit">bpm</small></div><div class="sub" id="tempoName">Andante</div></div>
+    </div>
+    <div class="meterStrip"><div class="sub" id="meterName"></div><span class="beatCount" id="beatCount">Tel –</span></div>
+    <div class="beatRail" aria-hidden="true"><span id="beatPulse"></span></div>
+    <div class="dots" id="dots" aria-label="Tellen van de maat"></div>
     <div class="row">
       <button class="b" data-d="-5">−5</button>
       <button class="b" data-d="-1">−1</button>
-      <input type="range" id="bpm" min="30" max="240" value="90">
+      <input type="range" aria-label="Tempo" id="bpm" min="30" max="240" value="90">
       <button class="b" data-d="1">+1</button>
       <button class="b" data-d="5">+5</button>
     </div>
@@ -376,11 +388,17 @@
 <!-- STEMAPPARAAT -->
 <section id="tuner">
   <div class="card instrumentPanel tunerPanel">
-    <svg id="tuGauge" viewBox="0 0 300 175" xmlns="http://www.w3.org/2000/svg"></svg>
-    <div class="note-big" id="tuBig"><span id="tuNote">–</span><small id="tuInfo">Druk op Start en speel een lange toon</small></div>
-    <div class="sub" id="tuCents" style="font-size:18px;margin-top:6px">&nbsp;</div>
-    <div class="row" style="margin-top:14px"><button class="b big" id="tuStart">🎙️ Start stemapparaat</button></div>
-    <div class="status" id="tuStatus"></div>
+    <div class="panelTop"><span class="instrumentLabel" id="tuRef">A = 442 Hz</span><span class="liveState" id="tuLive">Gereed</span></div>
+    <div class="tunerFace" id="tuFace" data-state="idle">
+      <svg id="tuGauge" viewBox="0 0 320 178" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+      <div class="tunerReadout">
+        <div class="note-big" id="tuBig"><span id="tuNote">–</span><small id="tuInfo">Speel een lange toon</small></div>
+        <div class="tuneDeviation"><span id="tuCentValue">–</span><small>cent t.o.v. doel</small></div>
+      </div>
+      <div class="sub" id="tuCents">Nog geen meting</div>
+    </div>
+    <div class="row" style="margin-top:14px"><button class="b big" id="tuStart">Start stemapparaat</button></div>
+    <div class="status" id="tuStatus" role="status"></div>
   </div>
   <div class="card">
     <h2>Waar mik je op?</h2>
