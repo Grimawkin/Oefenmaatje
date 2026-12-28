@@ -37,7 +37,7 @@ return {scales,notes};
 console.log('PASS transposities, grepen, trekstanden, frequenties en '+result.scales+' toonladders ('+result.notes+' noten) op bereik, spelling en begin/einde');
 // Test de daadwerkelijke service-worker code met nagebootste cache-API.
 (async()=>{
- const handlers={},deleted=[],kept=['ander-project','oefenmaatje-v22','oefenmaatje-v26:https://example.com/Oefenmaatje/','oefenmaatje-v22:https://example.com/Anders/'];
+ const handlers={},deleted=[],kept=['ander-project','oefenmaatje-v22','oefenmaatje-v27:https://example.com/Oefenmaatje/','oefenmaatje-v22:https://example.com/Anders/'];
  const scope='https://example.com/Oefenmaatje/';
  const cache={addAll:async()=>{},match:async()=>undefined,put:async()=>{}};
  const sw={registration:{scope},location:{origin:'https://example.com'},addEventListener:(name,fn)=>handlers[name]=fn,skipWaiting:async()=>{},clients:{claim:async()=>{}}};

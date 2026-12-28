@@ -167,7 +167,6 @@ button.choose{width:auto;min-width:72px}
 .heroImage{position:relative;width:44%;flex:none;align-self:stretch;min-height:164px;background:#ece9e1;display:grid;place-items:center;overflow:hidden}
 .heroImage[hidden]{display:none}
 .heroImage img{display:block;width:100%;height:100%;max-height:228px;object-fit:contain;object-position:center;padding:12px 12px 22px}
-.photoCaption{position:absolute;bottom:5px;right:9px;color:#4e4b45;font-size:10px;line-height:1.2}
 .groupTitle{font-size:19px;letter-spacing:-.3px;font-weight:650;margin:25px 0 12px}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .tile{display:flex;flex-direction:column;justify-content:space-between;min-height:139px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-align:left;color:var(--text);gap:10px;position:relative;box-shadow:var(--shadow)}
@@ -381,7 +380,7 @@ button.choose{width:auto;min-width:72px}
 @media(max-width:440px){#sPlayer [data-k=mode] button{font-size:12px;padding:8px 5px}}
 
 /* v26 — integratie instrumentfoto en compacte handleiding */
-.heroImage{background:radial-gradient(ellipse at center,var(--softgold),transparent 74%)}
+.heroImage{background:#fff;margin:10px 10px 10px 0;border-radius:12px;min-height:145px}
 .heroImage img{padding:10px 12px;max-height:228px}
 .footerLink{background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;text-underline-offset:3px;padding:13px 10px 5px}
 .guide .card h2{font-size:20px;margin-bottom:12px}

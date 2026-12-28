@@ -1,6 +1,6 @@
 # Instrumentfoto’s
 
-Foto’s zijn Wikimedia Commons-voorbeeldweergaven. In v26 is de witte achtergrond transparant gemaakt en de witruimte bijgesneden. De aangepaste beelden blijven CC BY-SA 4.0.
+Foto’s zijn als onbewerkte Wikimedia Commons-voorbeeldweergaven opgenomen.
 
 - [Es-sopraancornet](https://commons.wikimedia.org/wiki/File:CornEb.02.jpg) — ricchard; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - [Yamaha YCR-6330II](https://commons.wikimedia.org/wiki/File:Yamaha_Cornet_YCR-6330II_crop.png) — Yamaha Corporation; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
@@ -11,3 +11,5 @@ Foto’s zijn Wikimedia Commons-voorbeeldweergaven. In v26 is de witte achtergro
 - [Yamaha YBL-822G](https://commons.wikimedia.org/wiki/File:Yamaha_Bass_trombone_YBL-822_G_horizontal.tif) — Yamaha Corporation; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - [Besson euphonium](https://commons.wikimedia.org/wiki/File:BC_Euphonium_ed1.jpg) — Besson / Buffet Crampon; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - [Yamaha YBB-321](https://commons.wikimedia.org/wiki/File:Yamaha_Contrabass_tuba_YBB-321.tif) — Yamaha Corporation; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+- [Besson Sovereign Es-bas](https://commons.wikimedia.org/wiki/File:Tuba-Eb-sylver.png) — AntoineVE~commonswiki (toegeschreven); publiek domein. Foto 180° gedraaid, verkleind en omgezet naar JPEG; geen uitsnede van het instrument.

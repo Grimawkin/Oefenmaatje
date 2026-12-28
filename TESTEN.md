@@ -30,3 +30,8 @@ Voor publicatie: test ook een update vanaf v22 én een verse installatie op iOS 
 - Negen bestaande instrumentfoto's met transparante achtergrond als lossless WebP, bron en CC BY-SA 4.0 vermeld; geen nieuwe afbeelding voor Es-bas.
 - Kerncontroles (node --check app.js en node tests/core.cjs): geslaagd.
 - Installatie op fysieke iPhone, Android, Windows en Mac moet nog in de praktijk worden getest.
+
+## Versie 27
+- De oorspronkelijke negen instrumentfoto's zijn byte-identiek teruggezet. Geen transparante uitsnedes, geen modeltekst. Effen witte fotopanelen met afgeronde hoeken.
+- Es-bas: Besson Sovereign, publiek domein, bron gecontroleerd; foto met originele houten achtergrond, alleen gedraaid/verkleind/omgezet.
+- Kerncontroles en cacheversie bijgewerkt.
