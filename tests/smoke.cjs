@@ -31,7 +31,7 @@ const MIME = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.js
     await page.locator('#frOk').click();assert(await page.locator('#instrumentBadge').isVisible());
     await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
     await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-    assert.deepEqual((await page.evaluate(()=>caches.keys())).sort().map(k=>k.split(':')[0]),['ander-project','oefenmaatje-v27']);
+    assert.deepEqual((await page.evaluate(()=>caches.keys())).sort().map(k=>k.split(':')[0]),['ander-project','oefenmaatje-v28']);
     await page.locator('#heroPhoto').evaluate(img=>img.decode());
     assert(await page.locator('#heroMedia').isVisible());
     await page.locator('#themeToggle').click();

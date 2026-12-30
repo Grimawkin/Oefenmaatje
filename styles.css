@@ -405,3 +405,30 @@ button.choose{width:auto;min-width:72px}
 .guide [hidden]{display:none!important}
 #installStatus{margin:12px 0;color:var(--brass2)}
 @media(max-width:520px){.heroImage img{padding:7px;max-height:190px}.guide .card{padding:15px}}
+
+/* v28 — naslagwerk */
+.theoryHome{width:100%;margin:18px 0 0;display:flex;align-items:center;text-align:left;gap:14px;color:var(--text);cursor:pointer;padding:15px 17px;}
+.theoryHome:hover{border-color:var(--brass)}
+.theoryHomeIcon{display:grid;place-items:center;width:45px;height:45px;border-radius:12px;background:var(--softgold);color:var(--brass);flex:none}
+.theoryHomeIcon svg{width:25px;height:25px}
+.theoryHome strong{font-size:17px;font-weight:670;display:block}
+.theoryHome small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.thArrow{margin-left:auto;color:var(--muted);font-size:25px}
+.thHeader{margin:4px 0 18px}.thHeader h2{font-size:28px;letter-spacing:-.7px;margin:0 0 6px}.thHeader p{font-size:15px;margin:0;line-height:1.55}
+.thTop{padding:16px;margin-bottom:16px}.thSearchWrap{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--input);border-radius:11px;padding:0 12px;color:var(--muted);min-height:48px}
+.thSearchWrap:focus-within{border-color:var(--brass)}.thSearchWrap svg{flex:none}.thSearchWrap input{min-width:0;width:100%;border:0;background:transparent;color:var(--text);font:inherit;font-size:16px;padding:13px 0;outline:none!important}.thSearchWrap input::-webkit-search-cancel-button{display:none}
+.thClear{background:transparent;border:0;color:var(--muted);font-size:23px;padding:5px 8px;cursor:pointer}
+.thCategories{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.thCategory{background:var(--button);border:1px solid var(--line);border-radius:999px;color:var(--muted);padding:9px 13px;font-size:13px;font-weight:550;min-height:38px;cursor:pointer}
+.thCategory[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#171a1d}.thResultHeader{display:flex;justify-content:space-between;font-size:13px;margin:0 3px 9px;color:var(--muted);gap:10px}
+.thResults{display:grid;gap:8px}.thEntry{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}.thEntry[open]{border-color:var(--brass)}
+.thEntry summary{padding:15px 16px;list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:65px;gap:12px}.thEntry summary::-webkit-details-marker{display:none}
+.thEntryMain strong{display:block;font-weight:650;font-size:16px}.thEntryMain span{display:block;color:var(--muted);font-size:12px;margin-top:4px}.thChevron{font-size:22px;color:var(--brass);line-height:1;transition:transform .15s}.thEntry[open] .thChevron{transform:rotate(180deg)}
+.thDetail{border-top:1px solid var(--line);padding:16px;line-height:1.55}.thDefinition{margin:0 0 12px;font-size:16px}.thSymbol{display:inline-block;background:var(--softgold);color:var(--brass2);border-radius:8px;padding:6px 15px;font-family:Georgia,serif;font-size:32px;min-width:60px;text-align:center;margin:0 0 12px}
+.thTip{padding:12px 14px;background:var(--softgold);border-radius:9px;color:var(--text)}.thTip b{font-size:13px;color:var(--brass2)}.thTip p{margin:4px 0 0;font-size:15px}
+.thExample{margin-top:16px}.thSmall{color:var(--muted);font-size:13px}.thStaff{margin:8px 0;color:var(--text);max-width:430px}.thListen{min-height:44px}
+.thMore{width:100%;margin-top:12px}.thEmpty h3{margin:0 0 8px}.thSources{margin-top:20px;line-height:1.55;font-size:14px;color:var(--muted)}.thSources summary{font-weight:600;cursor:pointer;color:var(--text)}.thSources a{color:var(--brass2)}.thSources ul{padding-left:20px}
+.theorySection [hidden]{display:none!important}
+@media(max-width:520px){.thHeader h2{font-size:24px}.thTop{padding:12px}.thCategories{gap:6px}.thCategory{font-size:12px;padding:8px 10px}.thEntry summary{padding:13px}.thDetail{padding:13px}.thResultHeader{font-size:12px}}
+.thStaff{max-width:320px}
+.thChevron{font-size:0;width:10px;height:10px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:3px}
+.thEntry[open] .thChevron{transform:rotate(225deg)}

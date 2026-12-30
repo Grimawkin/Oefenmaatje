@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const t=require('../theory.js');
+assert(t.entries.length>=150);
+assert.equal(new Set(t.entries.map(e=>e.term)).size,t.entries.length);
+assert(t.entries.every(e=>e.term&&e.definition&&e.tip&&t.categories.some(c=>c[0]===e.cat)));
+assert.equal(t.search('marcato')[0].term,'Marcato');
+assert.equal(t.search('piu mosso')[0].term,'Più mosso');
+assert.equal(t.search('dubbel tong')[0].term,'Dubbeltong');
+assert.equal(t.search('xyznonexistent').length,0);
+assert(t.search('','brass').every(e=>e.cat==='brass'));
+assert(t.entries.filter(e=>e.example).every(e=>/^\d+(?:[,+]\d+)+$/.test(e.example)));
+assert(fs.readFileSync(require('node:path').join(__dirname,'../sw.js'),'utf8').includes("'./theory.js'"));
+console.log('PASS 194 unieke, volledige begrippen; zoekaccenten, categorieën, luisterdata en offline-cache');

@@ -35,3 +35,8 @@ Voor publicatie: test ook een update vanaf v22 én een verse installatie op iOS 
 - De oorspronkelijke negen instrumentfoto's zijn byte-identiek teruggezet. Geen transparante uitsnedes, geen modeltekst. Effen witte fotopanelen met afgeronde hoeken.
 - Es-bas: Besson Sovereign, publiek domein, bron gecontroleerd; foto met originele houten achtergrond, alleen gedraaid/verkleind/omgezet.
 - Kerncontroles en cacheversie bijgewerkt.
+
+## Versie 28 — Muziektheorie
+- 194 eigen definities in negen categorieën, met praktijkvoorbeelden, zoektermen en waar toepasselijk tekens/notatie/luistervoorbeelden.
+- Theorie is beschikbaar in beide weergavemodi. Theoriegegevens worden offline gecachet.
+- Kerncontroles en theorie-datatest geslaagd. Luistervoorbeelden zijn zuivere educatieve referentietonen, gelijkzwevend op A=440; geen bestaande melodieën.
