@@ -1,6 +1,6 @@
 # Instrumentfoto’s
 
-De meeste foto’s komen uit Wikimedia Commons; de Es-basfoto is aangeleverd.
+De meeste foto’s komen uit Wikimedia Commons; de Es-basfoto komt volgens opgave van Thomann.
 
 - [Es-sopraancornet](https://commons.wikimedia.org/wiki/File:CornEb.02.jpg) — ricchard; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - [Yamaha YCR-6330II](https://commons.wikimedia.org/wiki/File:Yamaha_Cornet_YCR-6330II_crop.png) — Yamaha Corporation; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
@@ -12,4 +12,4 @@ De meeste foto’s komen uit Wikimedia Commons; de Es-basfoto is aangeleverd.
 - [Besson euphonium](https://commons.wikimedia.org/wiki/File:BC_Euphonium_ed1.jpg) — Besson / Buffet Crampon; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - [Yamaha YBB-321](https://commons.wikimedia.org/wiki/File:Yamaha_Contrabass_tuba_YBB-321.tif) — Yamaha Corporation; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-- Es-bas — aangeleverde foto; maker en licentie nog niet vastgesteld. Ongewijzigd opgenomen.
+- Es-bas — herkomst: Thomann (volgens opgave); maker en gebruiksrechten nog niet vastgesteld. Ongewijzigd opgenomen.

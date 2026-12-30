@@ -45,3 +45,6 @@ Voor publicatie: test ook een update vanaf v22 én een verse installatie op iOS 
 - Aangeleverde Es-basfoto ongewijzigd toegevoegd.
 - Dubbele en drievoudige tongslag als hoofdtermen; eerdere namen blijven doorzoekbaar.
 - Cacheversie verhoogd.
+
+## Versie 30 — Beeldverantwoording
+- Thomann vermeld als herkomst van de Es-basfoto; maker en gebruiksrechten niet vastgesteld.
