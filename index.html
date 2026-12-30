@@ -68,11 +68,26 @@
     <button class="tile" data-go="log"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18m4-13h5m-5 4h5m-5 4h3"/></svg></i><div><strong>Logboek</strong><span>Weekdoel en records</span></div><b class="tileArrow" aria-hidden="true">›</b></button>
     </div>
   </div>
+  <button class="theoryHome card" data-go="theorie"><span class="theoryHomeIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C8 3 4 4 2 5v15c4-2 7-1 10 1 3-2 6-3 10-1V5c-2-1-6-2-10 1zM12 6v15"/></svg></span><span><strong>Muziektheorie</strong><small>Zoek een term, teken of begrip op</small></span><span class="thArrow" aria-hidden="true">›</span></button>
   <div class="homeFooter">
     <button class="footBtn" data-go="instrument"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m12 2 1.8 3.2 3.7.5.7 3.6 3.1 2.7-3.1 2.7-.7 3.6-3.7.5L12 22l-1.8-3.2-3.7-.5-.7-3.6L2.7 12l3.1-2.7.7-3.6 3.7-.5z"/></svg><span>Instrument</span></button>
     <button class="footBtn" data-go="hulp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.2 2.5c-1.1.7-1.5 1.1-1.5 2.5M12 17h.01"/></svg><span>Handleiding</span></button>
   </div>
-  <p class="muted appFooter">Oefenmaatje voor Brassband Euphonia · Rudi<br>Versie 27 · 28 december 2026<br><button class="footerLink" data-go="credits">Beeldverantwoording</button></p>
+  <p class="muted appFooter">Oefenmaatje voor Brassband Euphonia · Rudi<br>Versie 29 · 30 december 2026<br><button class="footerLink" data-go="credits">Beeldverantwoording</button></p>
+</section>
+
+<section id="theorie" class="theorySection">
+  <div class="thHeader"><h2>Muziektheorie</h2><p class="muted">Van bladmuziek tot brassband. Zoek op een term of kies een onderwerp.</p></div>
+  <div class="thTop card">
+    <div class="thSearchWrap"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="thSearch" placeholder="Zoek, bijvoorbeeld marcato of terts" aria-label="Zoek muziektheorie" autocomplete="off"><button type="button" class="thClear" id="thClear" aria-label="Wis zoekopdracht" hidden>×</button></div>
+    <div id="thCategories" class="thCategories" role="group" aria-label="Categorie"></div>
+  </div>
+  <div class="thResultHeader"><span id="thCount" role="status" aria-live="polite"></span><span class="muted">Tik om te lezen</span></div>
+  <div id="thResults" class="thResults"></div>
+  <div class="card thEmpty" id="thEmpty" hidden><h3>Geen begrippen gevonden</h3><p class="muted">Probeer een andere zoekterm of zoek in alle categorieën.</p><button class="b" id="thReset">Wis filters</button></div>
+  <button class="b thMore" id="thMore" hidden>Toon meer</button>
+  <p id="thAudioStatus" class="muted" role="status"></p>
+  <details class="thSources card"><summary>Bronnen en uitleg</summary><p>De beschrijvingen zijn in eigen woorden geschreven. Speeltips zijn algemene richtlijnen; notatie, stijl en aanwijzingen van de dirigent gaan altijd voor. Luistervoorbeelden zijn korte, gelijkzwevende referentietonen op A = 440 Hz, geen opnamen van instrumenten.</p><ul><li><a href="https://musictheory.pugetsound.edu/hw/MusicTheory-Aug-2020.pdf" target="_blank" rel="noopener noreferrer">Music Theory for the 21st-Century Classroom</a> – Universiteit van Puget Sound.</li><li><a href="https://jp.yamaha.com/files/download/other_assets/3/335943/altohorn_en_om_b0.pdf" target="_blank" rel="noopener noreferrer">Yamaha – handleiding koperblazers en compensatiesysteem</a>.</li><li>Reine intervalverhoudingen: 5:4, 6:5, 3:2; centwaarden berekend met 1200 × log₂(verhouding).</li></ul></details>
 </section>
 
 <!-- HANDLEIDING -->
@@ -135,6 +150,7 @@
       <dt>Stemtoon</dt><dd>Stem op gehoor met een aanhoudende referentietoon. Bij Stem-Bes, Stem-A en Stem-F zie je welke noot jij speelt.</dd>
       <dt>Metronoom</dt><dd>Kies maatsoort, onderverdeling en tempo. Ook onregelmatige maatsoorten zijn mogelijk. De tempoladder versnelt in zelfgekozen stappen.</dd>
       <dt>Loop</dt><dd>Open een eigen opname, markeer een passage met A en B en oefen eventueel langzamer zonder de toonhoogte te veranderen.</dd>
+      <dt>Muziektheorie</dt><dd>Zoek muzikale termen, tekens en begrippen op. Kies een categorie, lees de speeltip en luister bij intervallen en akkoorden naar een voorbeeld.</dd>
       <dt>Logboek</dt><dd>Bekijk je oefentijd, weekdoel en tempo-records. Routines en behaalde toonladdertempo’s worden hierin bijgehouden.</dd>
     </dl>
   </div>
@@ -151,7 +167,7 @@
 <section id="credits" class="guide">
   <div class="card">
     <h2>Beeldverantwoording</h2>
-    <p>De instrumentbeelden zijn echte foto's uit Wikimedia Commons, zonder digitale uitsnede van de instrumenten. Ze tonen voorbeeldmodellen, niet noodzakelijk jouw eigen instrument. De Es-basfoto is 180 graden gedraaid voor een rechtopstaande weergave.</p>
+    <p>De instrumentbeelden zijn echte foto's. De meeste komen uit Wikimedia Commons; de Es-basfoto is aangeleverd. De foto's zijn niet digitaal uitgesneden. Ze tonen voorbeeldmodellen, niet noodzakelijk jouw eigen instrument.</p>
     <p>De foto's zijn beschikbaar onder de hieronder vermelde licenties.</p>
     <div id="photoCredits"></div>
     <p class="muted">Muziektekens: Noto Music (Google), <a href="NOTO-MUSIC-LICENSE.txt">SIL Open Font License 1.1</a>.</p>
@@ -569,6 +585,7 @@
 <div id="updBar" role="status"><span>Er is een nieuwe versie van de app.</span><button id="updGo">Verversen</button><button class="x" id="updX" aria-label="Later">✕</button></div>
 <div id="playBar"><button class="b big" id="playBarBtn">▶ Speel</button></div>
 
+<script src="theory.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
