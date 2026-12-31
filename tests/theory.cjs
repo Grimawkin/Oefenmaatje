@@ -15,4 +15,7 @@ assert.equal(t.search('xyznonexistent').length,0);
 assert(t.search('','brass').every(e=>e.cat==='brass'));
 assert(t.entries.filter(e=>e.example).every(e=>/^\d+(?:[,+]\d+)+$/.test(e.example)));
 assert(fs.readFileSync(require('node:path').join(__dirname,'../sw.js'),'utf8').includes("'./theory.js'"));
-console.log('PASS 194 unieke, volledige begrippen; zoekaccenten, categorieën, luisterdata en offline-cache');
+console.log('PASS 196 unieke, volledige begrippen; zoekaccenten, categorieën, luisterdata en offline-cache');
+for(const [q,terms] of Object.entries(t.symbols))assert.deepEqual(t.search(q).map(e=>e.term).sort(),[...terms].sort());
+assert.equal(t.search('punt boven de noot')[0].term,'Staccato');
+assert.equal(t.search('punt achter de noot')[0].term,'Punt achter een noot');

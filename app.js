@@ -36,13 +36,6 @@ const toTw=d=>isBass()?d-I().t:d;
 const sounding=d=>d+shift();
 function hz(m){const a=Math.max(400,Math.min(480,+cfg.a4||442));return a*Math.pow(2,(m-69)/12);}
 const PHOTOS={"sop":{"src":"photos/sop.jpg","source":"https://commons.wikimedia.org/wiki/File:CornEb.02.jpg","author":"ricchard","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Es-sopraancornet"},"cor":{"src":"photos/cor.png","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Cornet_YCR-6330II_crop.png","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YCR-6330II"},"bug":{"src":"photos/bug.jpg","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Flugelhorn_YFH-8310Z.jpg","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YFH-8310Z"},"alt":{"src":"photos/alt.jpg","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Alto_horn_YAH-203.tif","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YAH-203"},"bar":{"src":"photos/bar.jpg","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Baritone_horn_YBH-301.tif","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YBH-301"},"tbn":{"src":"photos/tbn.png","source":"https://commons.wikimedia.org/wiki/File:Yamaha_tenor_trombone_YSL-882V.png","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YSL-882V"},"btb":{"src":"photos/btb.jpg","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Bass_trombone_YBL-822_G_horizontal.tif","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YBL-822G"},"eup":{"src":"photos/eup.jpg","source":"https://commons.wikimedia.org/wiki/File:BC_Euphonium_ed1.jpg","author":"Besson / Buffet Crampon","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Besson euphonium"},"bbb":{"src":"photos/bbb.jpg","source":"https://commons.wikimedia.org/wiki/File:Yamaha_Contrabass_tuba_YBB-321.tif","author":"Yamaha Corporation","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","model":"Yamaha YBB-321"},"ebb":{"src":"photos/ebb.jpg","author":"Herkomst: Thomann","license":"Maker en gebruiksrechten nog niet vastgesteld","model":"Es-bas"}};
-function setMode(m){
-  m=m==='simple'?'simple':'full';store.set('bo.mode',m);
-  document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
-  $('extendedTools').style.display=m==='simple'?'none':'';
-}
-document.querySelectorAll('#modeSeg button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
-setMode(store.get('bo.mode','full'));
 function saveCfg(){store.set('bo.cfg',cfg);}
 // aantal octaven omhoog zodat de laagste klinkende toon minstens ~185 Hz (Fis3) is
 function liftOct(m){return cfg.lift===false?0:Math.max(0,Math.ceil((54-m)/12));}
@@ -325,7 +318,7 @@ document.addEventListener('pointerdown',wakeAudio,true);
 function stopEverything(){stopMetro();stopDrone();stopSeq();stopChord();stopTuner();if(!au.paused)au.pause();}
 
 /* =================== NAVIGATIE =================== */
-const TITLES={home:'Brassband · Concert Black',instrument:'Instrument',toonladders:'Toonladders',techniek:'Techniek',akkoorden:'Akkoorden',inblazen:'Inblazen',routine:'Routine',metro:'Metronoom',drone:'Stemtoon',loop:'Loop',log:'Logboek',tuner:'Stemapparaat',hulp:'Handleiding',credits:'Beeldverantwoording',theorie:'Muziektheorie'};
+const TITLES={home:'Brassband Euphonia',instrument:'Instrument',toonladders:'Toonladders',techniek:'Techniek',akkoorden:'Akkoorden',inblazen:'Inblazen',routine:'Routine',metro:'Metronoom',drone:'Stemtoon',loop:'Loop',log:'Logboek',tuner:'Stemapparaat',hulp:'Handleiding',credits:'Beeldverantwoording',theorie:'Muziektheorie'};
 function go(id){
   if(!TITLES[id])id='home';
   stopTheoryAudio();stopSeq();stopChord();if(id!=='tuner')stopTuner();
@@ -334,6 +327,8 @@ function go(id){
   $('subTitle').textContent=TITLES[id];
   window.scrollTo(0,0);
   if(id!=='routine'&&R.active&&!R.paused)pauseRoutine();
+
+  if(id==='tuner')$('tuTrend').hidden=true;
   if(id==='toonladders')renderScale();
   if(id==='akkoorden')renderChord();
   if(id==='inblazen')renderExercise();
@@ -894,6 +889,8 @@ const NOTE_SYM={2:'𝅗𝅥',4:'♩',8:'♪',16:'𝅘𝅥𝅯'};
 const NOTE_NAME={2:'halve noot',4:'kwartnoot',8:'achtste noot',16:'zestiende noot'};
 function buildGrpUI(){
   const n=M.beats,opts=groupings(n);
+  $('compoundRow').hidden=!(M.den===8&&n%3===0&&n>=6);
+  if($('compoundRow').hidden)$('compoundPulse').checked=false;
   $('grp').innerHTML=`<option value="">geen (alleen accent op tel 1)</option>`+opts.map(g=>`<option value="${g}">${g}</option>`).join('');
   if(M.grp&&!opts.includes(M.grp))M.grp='';
   $('grp').value=M.grp;
@@ -903,7 +900,7 @@ function buildGrpUI(){
 }
 function groupStarts(){const st=new Set([0]);if(M.grp){let i=0;M.grp.split('+').forEach(g=>{st.add(i);i+=+g;});}return st;}
 function tempoName(b){
-  b=b*4/M.den; // tempoaanduiding naar kwartnoot-tempo
+  b=b*4/M.den*($('compoundPulse').checked?3:1); // tempoaanduiding naar kwartnoot-tempo
   if(b<60)return'Largo';if(b<66)return'Larghetto';if(b<76)return'Adagio';if(b<108)return'Andante';
   if(b<120)return'Moderato';if(b<156)return'Allegro';if(b<176)return'Vivace';if(b<200)return'Presto';return'Prestissimo (succes!)';
 }
@@ -922,17 +919,35 @@ function buildDots(){
     const s=document.createElement('div');s.className='dot'+(M.accent?(i===0?' acc':gs.has(i)&&M.grp?' grp':''):'');s.textContent=i+1;s.setAttribute('aria-label','Tel '+(i+1));d.appendChild(s);
   }
 }
-function scheduler(){
-  while(M.nextTime<ctx.currentTime+0.12){
-    const isBeat=M.tick%M.sub===0;
-    const beatIdx=Math.floor(M.tick/M.sub);
-    const gs=M._gs||(M._gs=groupStarts());
-    click(M.nextTime,isBeat?(M.accent?(beatIdx===0?0:(M.grp&&gs.has(beatIdx))?3:1):1):2);
-    if(isBeat)M.queue.push({beat:beatIdx,time:M.nextTime});
-    M.nextTime+=60/M.bpm/M.sub;
-    M.tick++;
-    if(M.tick>=M.beats*M.sub){M.tick=0;barDone();}
+function prepareBars(){
+ const raw=$('barChain').value.trim();
+ const bars=[];
+ if(raw){
+  for(const item of raw.split(/[,;\s]+/)){
+   const m=/^([1-9]|1[0-5])\/(2|4|8|16)$/.exec(item);
+   if(!m||bars.length===32){$('chainStatus').textContent='Gebruik maximaal 32 maten, bijvoorbeeld 4/4 3/4 5/8.';return false}
+   bars.push({n:+m[1],d:+m[2]});
   }
+ }
+ M.chain=bars;M.gap=+$('quietBars').value;M.dotted=$('compoundPulse').checked&&M.den===8&&M.beats%3===0&&M.beats>=6;
+ $('chainStatus').textContent=bars.length?'De reeks herhaalt. Het tempo geldt voor '+(M.dotted?'de gepunte kwart':NOTE_NAME[M.den])+'.':'';
+ return true;
+}
+function barSpec(){
+ const bar=M.chain[M.bar%M.chain.length]||{n:M.beats,d:M.den};
+ const grouped=M.dotted&&bar.d===8&&bar.n>=6&&bar.n%3===0;
+ const group=M.chain.length?defaultGroup(bar.n,bar.d):M.grp;
+ const starts=[0];if(!grouped&&group)for(const a of group.split('+'))starts.push(starts.at(-1)+Number(a));
+ return {n:grouped?bar.n/3:bar.n,ratio:(M.den/bar.d)*(grouped?3:1)/(M.dotted?3:1),name:bar.n+'/'+bar.d,starts,quiet:M.gap>0&&M.bar%(4+M.gap)>=4};
+}
+function scheduler(){
+ while(M.nextTime<ctx.currentTime+.12){
+  const bar=barSpec(),beat=Math.floor(M.tick/M.sub),first=M.tick%M.sub===0;
+  if(!bar.quiet)click(M.nextTime,!first?2:!M.accent?1:beat===0?0:bar.starts.includes(beat)?3:1);
+  if(first)M.queue.push({beat,time:M.nextTime,bar});
+  M.nextTime+=60/M.bpm/M.sub*bar.ratio;
+  if(++M.tick>=bar.n*M.sub){M.tick=0;M.bar++;barDone()}
+ }
 }
 function barDone(){
   if(!M.ladder)return;
@@ -947,9 +962,12 @@ function draw(){
   const dots=$('dots').children;
   while(M.queue.length&&M.queue[0].time<=ctx.currentTime){
     const q=M.queue.shift();
+    if(q.beat===0&&(M.chain.length||M.dotted)){
+      dots.innerHTML=Array.from({length:q.bar.n},(_,i)=>'<div class="dot '+(M.accent&&q.bar.starts.includes(i)?i?'grp':'acc':'')+'">'+(i+1)+'</div>').join('');
+    }
     const ds=[...dots].filter(x=>x.classList.contains('dot'));
     for(let i=0;i<ds.length;i++)ds[i].classList.toggle('lit',i===q.beat);
-    $('beatCount').textContent='Tel '+(q.beat+1)+' / '+M.beats;
+    $('beatCount').textContent=q.bar.name+' · '+(q.bar.quiet?'Stil · ':'')+'Tel '+(q.beat+1)+' / '+q.bar.n;
     M.swing=!M.swing;$('beatPulse').style.left=M.swing?'calc(100% - 13px)':'13px';
     $('metroDial').classList.toggle('downbeat',q.beat===0&&M.accent);
 
@@ -960,6 +978,8 @@ function startMetro(useLadder){
   if(M.playing)stopMetro();
   stopSeq();stopChord();
   audio();
+  M.bar=0;M.chain=[];M.gap=0;M.dotted=false;
+  if(useLadder&&!prepareBars()){$('barChain').closest('details').open=true;$('barChain').focus();return;}
   M.ladder=!!useLadder&&$('ladderOn').checked;
   if(M.ladder){setBpm(+$('lStart').value||M.bpm);M.ladderBars=0;$('ladderStatus').textContent=`Start op ${M.bpm} bpm`;}
   M.playing=true;M.tick=0;M.queue=[];M.nextTime=ctx.currentTime+0.08;M.swing=false;$('metroState').textContent='Loopt';$('metroState').dataset.state='tuned';$('metroDial').classList.add('running');
@@ -970,7 +990,7 @@ function startMetro(useLadder){
 }
 function stopMetro(){
   if(!M.playing)return;
-  M.playing=false;clearInterval(M.timer);
+  M.playing=false;clearInterval(M.timer);buildDots();
   [...$('dots').children].forEach(d=>d.classList.remove('lit'));M._gs=null;
   $('play').textContent='▶ Start';$('play').classList.remove('stop');$('metroState').textContent='Gereed';$('metroState').dataset.state='idle';$('metroDial').classList.remove('running','downbeat');$('beatCount').textContent='Tel – / '+M.beats;$('beatPulse').style.left='50%';
   keepAwake(false);
@@ -978,7 +998,7 @@ function stopMetro(){
 $('play').addEventListener('click',()=>M.playing?stopMetro():startMetro(true));
 $('bpm').addEventListener('input',e=>setBpm(+e.target.value));
 document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>setBpm(M.bpm+(+b.dataset.d))));
-function meterChanged(){M.tick=0;M._gs=null;buildGrpUI();buildDots();setBpm(M.bpm);saveMetro();}
+function meterChanged(){stopMetro();M.tick=0;M._gs=null;buildGrpUI();pulseLabel();buildDots();setBpm(M.bpm);saveMetro();}
 $('beats').addEventListener('change',e=>{M.beats=+e.target.value;M.grp=defaultGroup(M.beats,M.den);meterChanged();});
 $('den').addEventListener('change',e=>{M.den=+e.target.value;M.grp=defaultGroup(M.beats,M.den);meterChanged();});
 $('grp').addEventListener('change',e=>{M.grp=e.target.value;meterChanged();});
@@ -998,6 +1018,10 @@ $('tap').addEventListener('click',()=>{
   if(taps.length>=2)setBpm(60000/((taps[taps.length-1]-taps[0])/(taps.length-1)));
 });
 $('tempoTicks').innerHTML=Array.from({length:48},(_,i)=>`<line x1="120" y1="${i%4===0?32:34}" x2="120" y2="40" class="${i%4===0?'majorTick':'minorTick'}" transform="rotate(${i*7.5} 120 120)"/>`).join('');
+function pulseLabel(){
+ if($('compoundPulse').checked){$('bpmUnit').textContent='♩. per minuut';$('meterName').textContent=M.beats+'/8 · tel = gepunte kwart';}
+}
+for(const id of ['compoundPulse','barChain','quietBars'])$(id).onchange=()=>{stopMetro();buildGrpUI();pulseLabel();$('chainStatus').textContent=''};
 buildGrpUI();setBpm(M.bpm);buildDots();
 
 
@@ -1008,7 +1032,7 @@ function detectPitch(buf,sr,minF,maxF){
   let rms=0;for(let i=0;i<data.length;i++)rms+=data[i]*data[i];rms=Math.sqrt(rms/data.length);
   if(rms<0.008)return null;
   const maxLag=Math.min(Math.floor(rate/minF),(data.length>>1)-1),minLag=Math.max(2,Math.floor(rate/maxF));
-  const W=Math.min(data.length-maxLag,Math.max(3*maxLag,1024));
+  const W=Math.min(data.length-maxLag-1,Math.max(3*maxLag,1024));
   const c=new Float32Array(maxLag+2);c[0]=1;let run=0;
   for(let tau=1;tau<=maxLag+1;tau++){let s=0;for(let i=0;i<W;i++){const x=data[i]-data[i+tau];s+=x*x;}run+=s;c[tau]=run?s*tau/run:1;}
   let tau=-1;
@@ -1018,23 +1042,46 @@ function detectPitch(buf,sr,minF,maxF){
   return {f:rate/(tau+sh),clarity:1-x1,rms};
 }
 (function drawGauge(){
-  const cx=160,cy=152,r=125,pt=(c,rad)=>[cx+rad*Math.sin(c*1.25*Math.PI/180),cy-rad*Math.cos(c*1.25*Math.PI/180)];
-  const arc=(a,b,rad,cls,w)=>{const [x1,y1]=pt(a,rad),[x2,y2]=pt(b,rad);return `<path class="${cls}" d="M${x1} ${y1} A ${rad} ${rad} 0 0 1 ${x2} ${y2}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;};
-  let s=arc(-50,50,r,'gaugeTrack',7)+arc(-15,15,r,'gaugeNear',7)+arc(-5,5,r,'gaugeOk',7);
-  for(let c=-50;c<=50;c+=5){const major=c%10===0,[x1,y1]=pt(c,r-12),[x2,y2]=pt(c,r-(major?25:19));s+=`<line class="${c===0?'zeroTick':major?'majorTick':'minorTick'}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;}
-  [-50,-30,0,30,50].forEach(c=>{const [x,y]=pt(c,r-39);s+=`<text class="gaugeNumber" x="${x}" y="${y+4}" text-anchor="middle">${c>0?'+'+c:c===0?'0':'−'+Math.abs(c)}</text>`;});
-  s+=`<text class="gaugeDirection" x="30" y="169">TE LAAG</text><text class="gaugeDirection" x="290" y="169" text-anchor="end">TE HOOG</text>
-  <g id="tuNeedle" style="transform-origin:${cx}px ${cy}px"><path class="needlePointer" d="M${cx-3} ${cy} L${cx-1.1} ${cy-r+5} L${cx+1.1} ${cy-r+5} L${cx+3} ${cy} Z"/></g><circle class="needleHub" cx="${cx}" cy="${cy}" r="7"/><circle class="hubCap" cx="${cx}" cy="${cy}" r="3"/>`;
-  $('tuGauge').innerHTML=s;
+ const point=(v,r)=>[160+r*Math.sin(v*Math.PI/120),165-r*Math.cos(v*Math.PI/120)];
+ const arc=(a,b,r,col,w)=>'<path d="M'+point(a,r)+' A'+r+' '+r+' 0 0 1 '+point(b,r)+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+ let s=arc(-50,50,146,'var(--line)',3)+arc(-15,15,146,'var(--brass)',3)+arc(-5,5,146,'var(--ok)',5);
+ for(let i=-50;i<=50;i++){
+ const major=i%10===0,[x,y]=point(i,138),[u,v]=point(i,major?124:i%5===0?128:133);
+ s+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+(i===0?'var(--ok)':'var(--muted)')+'" stroke-width="'+(major?1.7:1)+'" opacity="'+(major?1:.6)+'"/>';
+ if(major){const [tx,ty]=point(i,110);s+='<text x="'+tx+'" y="'+(ty+4)+'" text-anchor="middle" fill="var(--muted)" font-size="10">'+signedCent(i)+'</text>'}
+ }
+ $('tuGauge').innerHTML=s+'<g id="tuNeedle" style="transform-origin:160px 165px"><path d="M154 8H166L160 19Z" fill="var(--reading)"/><path d="M160 19V44" stroke="var(--reading)" stroke-width="2.8"/></g><g class="gaugeDirection"><text x="12" y="157">TE LAAG</text><text x="308" y="157" text-anchor="end">TE HOOG</text></g>';
 })();
+function signedCent(v){const x=Math.round(v);return x>0?'+'+x:x<0?'−'+Math.abs(x):'0'}
+let lineSamples=[],lineNote=null;
+function resetLine(){lineNote=null;lineSamples=[]}
+function trackPitch(m,dev){
+ const now=performance.now();
+ if(m!==lineNote||now-lineSamples.at(-1)?.t>400){resetLine();lineNote=m}
+ lineSamples.push({t:now,v:dev});
+ while(now-lineSamples[0].t>15000)lineSamples.shift();
+ const duration=(now-lineSamples[0].t)/1000;
+ if(duration<.65)return;
+ const vals=lineSamples.map(x=>x.v),avg=vals.reduce((a,b)=>a+b,0)/vals.length;
+ const sd=Math.sqrt(vals.reduce((a,b)=>a+(b-avg)**2,0)/vals.length);
+ const scale=Math.max(20,Math.ceil(Math.max(...vals.map(Math.abs))/10)*10);
+ const y=v=>52-v*42/scale;
+ const path=lineSamples.map(x=>[30+280*(x.t-lineSamples[0].t)/(1000*duration),y(x.v)].join(',')).join(' ');
+ $('tuTrend').hidden=false;
+ $('tuTrendNote').textContent=nameOf(m-shift())+' · '+duration.toFixed(1).replace('.',',')+' s';
+ $('tuPlot').innerHTML='<rect x="30" y="'+y(5)+'" width="280" height="'+(y(-5)-y(5))+'" fill="var(--ok)" opacity=".12"/>'+[scale,0,-scale].map(v=>'<text x="24" y="'+(y(v)+3)+'" font-size="10" text-anchor="end" fill="var(--muted)">'+signedCent(v)+'</text><path d="M30 '+y(v)+'h280" stroke="var(--line)"/>').join('')+'<polyline points="'+path+'" stroke="var(--brass)" stroke-width="2" fill="none" stroke-linejoin="round"/>';
+ $('tuMean').textContent=signedCent(avg)+' cent';$('tuSpread').textContent=sd.toFixed(1).replace('.',',')+' cent';
+ $('tuEnd').textContent=signedCent(vals.slice(-3).reduce((a,b)=>a+b,0)/3-vals.slice(0,3).reduce((a,b)=>a+b,0)/3)+' cent';
+}
 function tunerVisual(state,label){
   $('tuFace').dataset.state=state;$('tuLive').textContent=label;$('tuLive').dataset.state=state;
 }
 function clearTunerReadout(){
+  resetLine();
   $('tuNote').textContent='–';$('tuCentValue').textContent='–';$('tuInfo').textContent='Speel een lange toon';$('tuCents').textContent='Nog geen meting';setNeedle(0);
 }
 const TU={on:false,stream:null,src:null,an:null,buf:null,iv:null,hist:[],target:0,quiet:0,pending:false,request:0};
-function setNeedle(dev){const d=Math.max(-50,Math.min(50,dev))*1.25;const n=$('tuNeedle');if(n)n.style.transform=`rotate(${d}deg)`;}
+function setNeedle(dev){const d=Math.max(-50,Math.min(50,dev))*1.5;const n=$('tuNeedle');if(n)n.style.transform=`rotate(${d}deg)`;}
 async function startTuner(){
   stopEverything();audio();
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('tuStatus').style.color='var(--warn)';$('tuStatus').textContent='Deze browser geeft geen toegang tot de microfoon.';return;}
@@ -1093,11 +1140,11 @@ function tunerTick(){
   $('tuCents').textContent=txt+(TU.target?' · doel '+(TU.target>0?'+':'')+TU.target+' cent':'');
   if($('tuFace').dataset.state!==state)tunerVisual(state,'Meting actief');
   $('tuStatus').textContent='';
-  setNeedle(dev);
+  setNeedle(dev);trackPitch(m,dev);
 }
 $('tuStart').addEventListener('click',()=>(TU.on||TU.pending)?stopTuner():startTuner());
 document.querySelectorAll('#tuTarget button').forEach(b=>b.addEventListener('click',()=>{
-  TU.target=+b.dataset.v;clearTunerReadout();if(TU.on)tunerVisual('waiting','Luistert');document.querySelectorAll('#tuTarget button').forEach(x=>x.classList.toggle('on',x===b));
+  $('tuTrend').hidden=true;TU.hist=[];TU.target=+b.dataset.v;clearTunerReadout();if(TU.on)tunerVisual('waiting','Luistert');document.querySelectorAll('#tuTarget button').forEach(x=>x.classList.toggle('on',x===b));
 }));
 
 /* =================== STEMTOON =================== */
@@ -1542,6 +1589,35 @@ const platform=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&na
 document.querySelectorAll('.installPlatform').forEach(el=>{el.open=el.dataset.platform===platform;});
 
 /* =================== MUZIEKTHEORIE =================== */
+function pulse32(bus,t,d,f=392,vol=.14){
+ const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='triangle';osc.frequency.value=f;
+ gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(vol,t+.006);gain.gain.setValueAtTime(vol,t+d*.72);gain.gain.linearRampToValueAtTime(0,t+d);
+ osc.connect(gain);gain.connect(bus);osc.start(t);osc.stop(t+d+.01);
+}
+const listening32={
+ 'Maatsoort':['3/4 en daarna 6/8. Hoor hoe het accent verschuift.',[2,1,2,1,2,1,2,1,2,1,2,1,2,1,1,2,1,1,2,1,1,2,1,1],.24],
+ 'Samengestelde maatsoort':['6/8 met twee hoofdaccenten per maat.',[2,1,1,2,1,1,2,1,1,2,1,1],.25],
+ 'Onregelmatige maatsoort':['5/8 als 2 + 3, daarna als 3 + 2.',[2,1,2,1,1,2,1,2,1,1,2,1,1,2,1,2,1,1,2,1],.26],
+ 'Triool':['Eerst twee achtsten per tel, daarna drie gelijke noten per tel.',[2,0,0,1,0,0,2,0,0,1,0,0,2,0,1,0,1,0,2,0,1,0,1,0],.115],
+ 'Syncopatie':['De hoge tik geeft de tel. De lage klank schuift naar de tussentel.',[1,0,1,0,1,0,1,0,0,1,0,1,0,1,0,1],.3,.8,2],
+ 'Swing':['Rechte achtsten en daarna een lang-kortvoorbeeld op trioolbasis.',[2,0,0,1,0,0,2,0,0,1,0,0,2,0,0,0,1,0,2,0,0,0,1,0],.11],
+ 'Hemiool':['Twee groepen van drie en daarna drie groepen van twee.',[2,1,1,2,1,1,2,1,2,1,2,1],.3],
+ 'Staccato':['Vier korte, losse tonen.',[1,1,1,1],.48,.33],
+ 'Tenuto':['Vier gedragen tonen.',[1,1,1,1],.48,.97],
+ 'Marcato':['Hoor het verschil tussen gewone en benadrukte aanzetten.',[1,1,2,2,1,1,2,2],.4,.75],
+ 'Dubbele tongslag':['Ritmisch model van ta-ka. De tikken laten de groepering horen.',[2,1,2,1,2,1,2,1],.18,.55],
+ 'Drievoudige tongslag':['Ritmisch model van ta-ta-ka in groepjes van drie.',[2,1,1,2,1,1,2,1,1,2,1,1],.17,.55]
+};
+function hear32(example,button){
+ if(thPlaying===button){stopTheoryAudio();return}
+ stopTheoryAudio();stopEverything();audio();
+ const [,pattern,step,length=.58,beat]=example;
+ thBus=ctx.createGain();thBus.connect(outBus);
+ const start=ctx.currentTime+.06;
+ pattern.forEach((v,i)=>{const at=start+i*step;if(v)pulse32(thBus,at,step*length,392,v===2?.18:.085);if(beat&&i%beat===0)pulse32(thBus,at,.04,1100,.065)});
+ thPlaying=button;button.textContent='Stop';button.setAttribute('aria-pressed','true');
+ thTimer=setTimeout(stopTheoryAudio,(pattern.length*step+.14)*1000);
+}
 const TH=window.OefenTheorie;
 let thCategory='all',thLimit=24,thBus=null,thTimer=null,thPlaying=null;
 const thCat=id=>TH.categories.find(c=>c[0]===id)?.[1]||'';
@@ -1599,6 +1675,12 @@ function renderTheory(){
   const sign=e.sign?'<div class="thSymbol" aria-label="Muzikaal teken">'+esc(e.sign)+'</div>':'';
   c.innerHTML=sign+'<p class="thDefinition">'+esc(e.definition)+'</p><div class="thTip"><b>In de praktijk</b><p>'+esc(e.tip)+'</p></div>'+(e.example?'<div class="thExample"><span class="thSmall">'+(e.example.includes('+')?'Akkoordtonen, afzonderlijk genoteerd':'Interval')+' · klinkende toonhoogte</span><div class="staff thStaff"></div><button class="b thListen" aria-pressed="false">♪ Luister</button></div>':'');
   if(e.example){c.querySelector('.thListen').addEventListener('click',ev=>playTheory(e,ev.currentTarget));d.addEventListener('toggle',()=>{if(d.open)drawTheoryExample(d,e);else if(d.contains(thPlaying))stopTheoryAudio();});}
+  if(listening32[e.term]){
+    const sample=listening32[e.term],box=document.createElement('div');box.className='thExample';
+    box.innerHTML='<p class="muted">'+esc(sample[0])+'</p><button class="b thListen" aria-pressed="false">♪ Luister</button>';
+    const button=box.querySelector('button');button.onclick=()=>hear32(sample,button);
+    d.addEventListener('toggle',()=>{if(!d.open&&thPlaying===button)stopTheoryAudio()});c.append(box);
+  }
   d.appendChild(c);frag.appendChild(d);
  }
  list.appendChild(frag);
@@ -1609,6 +1691,11 @@ function renderTheory(){
 function initTheory(){
  if(!TH)return;
  const holder=$('thCategories');
+ for(const [sign,term] of Object.entries(TH.symbols)){
+   const b=document.createElement('button');b.className='b';b.textContent=sign;b.setAttribute('aria-label',sign+' · '+term.join(' of '));
+   b.onclick=()=>{thCategory='all';thLimit=24;$('thSearch').value=sign;$('signPicker').open=false;renderTheory();if($('thResults').children.length===1)$('thResults').firstChild.open=true;$('thSearch').focus();};
+   $('signGrid').append(b);
+ }
  for(const [id,title] of [['all','Alles'],...TH.categories]){
   const b=document.createElement('button');b.type='button';b.className='thCategory';b.dataset.category=id;b.textContent=title;b.setAttribute('aria-pressed',String(id==='all'));
   b.addEventListener('click',()=>{thCategory=id;thLimit=24;renderTheory();});holder.appendChild(b);
@@ -1627,7 +1714,7 @@ renderLog();showTimer();renderAll();resetRunView();
 let rsT=null;window.addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(()=>{const on=document.querySelector('main>section.on');if(!on)return;if(on.id==='toonladders')renderScale();if(on.id==='akkoorden')renderChord();if(on.id==='inblazen')renderExercise();if(on.id==='techniek')renderTech();},300);});
 if(location.hash.length>1)go(location.hash.slice(1));
 // melding bij een nieuwe versie: bij openen/terugkeren kijken we (hooguit elke 10 min) naar het versienummer in sw.js
-const APP_V=30;let updChecked=0,updDismissed=0;
+const APP_V=33;let updChecked=0,updDismissed=0;
 async function checkUpdate(force){
   if(!window.isSecureContext||location.protocol==='file:'||/claude\.ai|claudeusercontent/.test(location.hostname))return;
   const now=Date.now();if(!force&&now-updChecked<10*60*1000)return;updChecked=now;

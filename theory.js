@@ -49,8 +49,10 @@ rhythm|Kwartnoot|crotchet quarter note|Een vierde van een hele noot.|In 4/4 duur
 rhythm|Achtste noot|achtsten quaver|Een achtste van een hele noot, half zo lang als een kwartnoot.|Tel twee achtsten per kwarttel.|♪
 rhythm|Zestiende noot|zestienden semiquaver|Een zestiende van een hele noot.|Verdeel één kwarttel in vier gelijke delen.
 rhythm|Rust|rest stilte|Een genoteerde tijdsduur waarin je niet speelt.|Tel een lange rust mee; de muziek loopt door.
-rhythm|Punt achter een noot|gepuncteerd dotted|Verlengt de noot met de helft van haar eigen waarde.|Een gepunte kwartnoot duurt drie achtsten.|♩.
+rhythm|Punt achter een noot|gepuncteerd gestippeld dotted punt achter de noot|Verlengt de noot met de helft van haar eigen waarde.|Een gepunte kwartnoot duurt drie achtsten.|♩.
 rhythm|Overbinding|tie bindboog|Verbindt twee noten van gelijke hoogte tot één aangehouden toon.|Geef de tweede noot geen nieuwe aanzet.
+rhythm|Swing|swing feel rechte achtsten|Opeenvolgende achtsten kunnen lang en kort klinken. De verhouding verschilt per tempo en stijl.|Luister naar de ritmesectie. De trioolverdeling in het voorbeeld is een benadering.
+rhythm|Hemiool|hemiola drie tegen twee|Zes gelijke noten krijgen tijdelijk een andere accentverdeling, bijvoorbeeld drie groepen van twee in plaats van twee groepen van drie.|Houd de onderverdeling gelijk terwijl je het accent verschuift.
 rhythm|Triool|triplet|Drie gelijke delen in de tijd die normaal voor twee van die notenwaarden staat.|Speel drie gelijkmatige achtstentrioolnoten in één kwarttel.|3
 rhythm|Duool|duplet|Twee gelijke delen in de tijd die normaal drie van die waarden bevat.|Komt vaak voor in samengestelde maatsoorten.|2
 rhythm|Syncopatie|syncope|Een accent of toon die tegen de gewone metrische accentverdeling ingaat.|Blijf de hoofdtel voelen wanneer een noot vóór de tel inzet.
@@ -75,9 +77,9 @@ dynamics|Morendo|uitsterven|Geleidelijk wegstervend, vaak met minder sterkte en 
 dynamics|Smorzando|smorz uitdoven|Uitdovend of wegstervend.|Maak de overgang zonder plotseling de lucht af te snijden.
 dynamics|Niente|n niets|Naar of vanuit vrijwel geen hoorbaar geluid.|Bouw heel geleidelijk op of af; voorkom een onbedoelde harde aanzet.
 articulation|Legato|gebonden slur|Noten zo vloeiend mogelijk met elkaar verbinden.|Verbind de luchtstroom; een nieuwe tongaanzet is alleen nodig als het technisch vereist is.
-articulation|Staccato|stacc kort punt|Noten los van elkaar spelen, meestal korter dan de geschreven duur.|Behoud een mooie toon; lengte hangt af van tempo en stijl.|•
+articulation|Staccato|stacc kort punt puntje boven de noot punt onder de noot|Noten los van elkaar spelen, meestal korter dan de geschreven duur.|Behoud een mooie toon; lengte hangt af van tempo en stijl.|•
 articulation|Staccatissimo|zeer kort|Sterker losgemaakt dan staccato, de precieze lengte hangt van de context af.|Maak de aanzet helder en voorkom agressief blazen.|▾
-articulation|Tenuto|ten houden streep|De toon zijn volle duur geven, soms met lichte nadruk.|Denk aan gedragen lengte, niet automatisch harder.|—
+articulation|Tenuto|ten houden streep streepje boven de noot|De toon zijn volle duur geven, soms met lichte nadruk.|Denk aan gedragen lengte, niet automatisch harder.|—
 articulation|Accent|accentteken|Een nadruk op een toon, door aanzet, sterkte of timing.|Laat de nadruk passen binnen de frase.|>
 articulation|Marcato|markato nadrukkelijk|Gemarkeerd en duidelijk geaccentueerd spelen.|Een duidelijke aanzet betekent niet automatisch een korte toon.|^
 articulation|Portato|non legato mezzo staccato|Licht losgemaakte, gedragen noten, tussen legato en staccato in.|Laat een kleine scheiding horen zonder de muzikale lijn te verliezen.
@@ -212,13 +214,19 @@ terms|Ad libitum|ad lib vrij|Naar believen; uitvoering of passage kan naar conte
 const entries=raw.trim().split('\n').map((line,i)=>{const [cat,term,aliases,definition,tip,sign='',example='']=line.split('|');return {id:i,cat,term,aliases,definition,tip,sign,example};});
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/♯/g,'is').replace(/♭/g,'es').replace(/[^a-z0-9+/# ]/g,' ').replace(/\s+/g,' ').trim();
 const index=entries.map(e=>({...e,search:norm([e.term,e.aliases,e.definition,e.tip,e.sign].join(' ')),name:norm(e.term+' '+e.aliases)}));
+const symbols={'♯':['Kruis'],'♭':['Mol'],'♮':['Herstellingsteken'],'•':['Staccato'],'♩.':['Punt achter een noot'],'—':['Tenuto'],'^':['Marcato'],'>':['Accent','Decrescendo'],'<':['Crescendo'],'pp':['Pianissimo'],'p':['Piano'],'mp':['Mezzo piano'],'mf':['Mezzo forte'],'f':['Forte'],'ff':['Fortissimo'],'sfz':['Sforzando'],'fp':['Forte piano'],'tr':['Triller']};
 function search(query,category='all'){
+ const rawQuery=String(query??'').trim().toLowerCase();
+ const symbol=rawQuery==='.'?'•':rawQuery==='#'?'♯':rawQuery;
+ if(Object.prototype.hasOwnProperty.call(symbols,symbol))return index.filter(e=>(category==='all'||e.cat===category)&&symbols[symbol].includes(e.term));
+ if(rawQuery&&!norm(rawQuery))return [];
+
  const words=norm(query).split(' ').filter(Boolean);
  return index.filter(e=>(category==='all'||e.cat===category)&&words.every(w=>e.search.includes(w))).sort((a,b)=>{
  const q=norm(query);function rank(e){return !q?0:norm(e.term)===q?3:norm(e.term).startsWith(q)?2:e.name.includes(q)?1:0;}return rank(b)-rank(a)||a.term.localeCompare(b.term,'nl');
  });
 }
-const api={categories,entries,search};
+const api={categories,entries,search,symbols};
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
 window.OefenTheorie=api;
 })();

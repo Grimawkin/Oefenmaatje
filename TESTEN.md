@@ -48,3 +48,16 @@ Voor publicatie: test ook een update vanaf v22 én een verse installatie op iOS 
 
 ## Versie 30 — Beeldverantwoording
 - Thomann vermeld als herkomst van de Es-basfoto; maker en gebruiksrechten niet vastgesteld.
+
+## Versie 31
+- Startscherm met hulpmiddelen, naslagwerk en uitklapbare oefeningen.
+- Tekenzoeker en muziektheorie over de volle breedte.
+
+## Versie 32
+- Ritmehulp voor één maat met noten en rusten, voorbeelden, tel en herhaling.
+- Stemapparaat met wijzer op de schaal en analyse van de laatste lange toon.
+- Maatwisselingen, stille maten en gepunte kwarten bij de metronoom.
+- Twaalf ritmische en articulatievoorbeelden. Tests met synthetische tonen en gesimuleerde klok.
+
+## Versie 33
+- Losse ritmehulp verwijderd. Luistervoorbeelden blijven in muziektheorie.

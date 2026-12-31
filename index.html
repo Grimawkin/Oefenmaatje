@@ -20,7 +20,7 @@
   <div class="brandmark"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M47 48a22 22 0 1 1 0-32" stroke-width="4"/><path d="M25 19v13a7 7 0 0 0 14 0V19M32 39v9" stroke-width="4.3"/><circle cx="49" cy="32" r="3" fill="currentColor" stroke="none"/></svg></div>
   <div class="ttl">
     <h1>oefen<span>maatje</span></h1>
-    <p id="subTitle">Brassband · Concert Black</p>
+    <p id="subTitle">Brassband Euphonia</p>
   </div>
   <button class="iconBtn" id="themeToggle" aria-label="Lichte weergave" title="Lichte/donkere weergave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
 </header>
@@ -28,12 +28,6 @@
 
 <!-- START -->
 <section id="home" class="on">
-  <div class="homeTop">
-    <div><h2 class="pageTitle">Mijn oefenruimte</h2></div>
-    <div class="seg" id="modeSeg" role="group" aria-label="Weergave">
-      <button data-m="full" class="on">Uitgebreid</button><button data-m="simple">Eenvoudig</button>
-    </div>
-  </div>
   <div class="card welcome" id="firstRun" style="display:none">
     <div class="welcomeCopy"><h2>Welk instrument speel je?</h2>
       <p class="muted" style="margin:0 0 12px">De oefeningen, toonhoogte en grepen worden daarop afgestemd.</p>
@@ -57,8 +51,9 @@
     <button class="tile pitch" data-go="drone" data-basic="1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c2-7 4-7 6 0s4 7 6 0 4-7 6 0"/></svg></i><div><strong>Stemtoon</strong><span>Stemmen op gehoor</span></div><b class="tileArrow" aria-hidden="true">›</b></button>
     <button class="tile pitch" data-go="akkoorden" data-basic="1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg></i><div><strong>Akkoorden</strong><span>Harmonie en balans</span></div><b class="tileArrow" aria-hidden="true">›</b></button>
   </div>
-  <div class="extendedGroup" id="extendedTools">
-    <h2 class="groupTitle">Oefenen</h2>
+  <h2 class="groupTitle">Naslagwerk</h2><div class="referenceTools">  <button class="theoryHome card" data-go="theorie"><span class="theoryHomeIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C8 3 4 4 2 5v15c4-2 7-1 10 1 3-2 6-3 10-1V5c-2-1-6-2-10 1zM12 6v15"/></svg></span><span><strong>Muziektheorie</strong><small>Termen en tekens</small></span><span class="thArrow" aria-hidden="true">›</span></button>
+</div>  <details class="extendedGroup" id="extendedTools">
+    <summary>Oefenen <span>Routine, oefeningen en logboek</span></summary>
     <div class="tiles practiceTools">
     <button class="tile pitch" data-go="inblazen"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h13a3 3 0 1 0-3-3M2 12h17a3 3 0 1 1-3 3M5 16h6a3 3 0 1 1-3 3"/></svg></i><div><strong>Inblazen</strong><span>Lange tonen en lipslurs</span></div><b class="tileArrow" aria-hidden="true">›</b></button>
     <button class="tile pitch" data-go="toonladders"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18M3 8h18M3 12h18M3 16h18M3 20h18" opacity=".45"/><path d="M9 17V8m8 5V4"/><ellipse cx="7" cy="17" rx="2.4" ry="1.7" fill="currentColor"/><ellipse cx="15" cy="13" rx="2.4" ry="1.7" fill="currentColor"/></svg></i><div><strong>Toonladders</strong><span>Noten en grepen</span></div><b class="tileArrow" aria-hidden="true">›</b></button>
@@ -67,20 +62,20 @@
     <button class="tile" data-go="loop"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg></i><div><strong>Loop</strong><span>Opname vertragen en herhalen</span></div><b class="tileArrow" aria-hidden="true">›</b></button>
     <button class="tile" data-go="log"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18m4-13h5m-5 4h5m-5 4h3"/></svg></i><div><strong>Logboek</strong><span>Weekdoel en records</span></div><b class="tileArrow" aria-hidden="true">›</b></button>
     </div>
-  </div>
-  <button class="theoryHome card" data-go="theorie"><span class="theoryHomeIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C8 3 4 4 2 5v15c4-2 7-1 10 1 3-2 6-3 10-1V5c-2-1-6-2-10 1zM12 6v15"/></svg></span><span><strong>Muziektheorie</strong><small>Zoek een term, teken of begrip op</small></span><span class="thArrow" aria-hidden="true">›</span></button>
+  </details>
   <div class="homeFooter">
     <button class="footBtn" data-go="instrument"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m12 2 1.8 3.2 3.7.5.7 3.6 3.1 2.7-3.1 2.7-.7 3.6-3.7.5L12 22l-1.8-3.2-3.7-.5-.7-3.6L2.7 12l3.1-2.7.7-3.6 3.7-.5z"/></svg><span>Instrument</span></button>
     <button class="footBtn" data-go="hulp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.2 2.5c-1.1.7-1.5 1.1-1.5 2.5M12 17h.01"/></svg><span>Handleiding</span></button>
   </div>
-  <p class="muted appFooter">Oefenmaatje voor Brassband Euphonia · Rudi<br>Versie 30 · 30 december 2026<br><button class="footerLink" data-go="credits">Beeldverantwoording</button></p>
+  <p class="muted appFooter">Oefenmaatje voor Brassband Euphonia · Rudi<br>Versie 33 · 31 december 2026<br><button class="footerLink" data-go="credits">Beeldverantwoording</button></p>
 </section>
+
 
 <section id="theorie" class="theorySection">
   <div class="thHeader"><h2>Muziektheorie</h2><p class="muted">Van bladmuziek tot brassband. Zoek op een term of kies een onderwerp.</p></div>
   <div class="thTop card">
     <div class="thSearchWrap"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="thSearch" placeholder="Zoek, bijvoorbeeld marcato of terts" aria-label="Zoek muziektheorie" autocomplete="off"><button type="button" class="thClear" id="thClear" aria-label="Wis zoekopdracht" hidden>×</button></div>
-    <div id="thCategories" class="thCategories" role="group" aria-label="Categorie"></div>
+    <details id="signPicker"><summary>Zoek op een muziekteken</summary><div id="signGrid"></div></details><div id="thCategories" class="thCategories" role="group" aria-label="Categorie"></div>
   </div>
   <div class="thResultHeader"><span id="thCount" role="status" aria-live="polite"></span><span class="muted">Tik om te lezen</span></div>
   <div id="thResults" class="thResults"></div>
@@ -121,7 +116,7 @@
   </div>
   <div class="card">
     <h2>Aan de slag</h2>
-    <ol class="guideSteps"><li>Kies bij <b>Instrument</b> jouw instrument, notatie en niveau.</li><li>Controleer de stemming van je band (standaard A = 442 Hz).</li><li>Kies op het startscherm <b>Uitgebreid</b> voor alle oefeningen, of <b>Eenvoudig</b> voor akkoorden, stemapparaat, stemtoon en metronoom.</li><li>Wil je gericht oefenen? Begin met een routine, of kies een losse oefening.</li></ol>
+    <ol class="guideSteps"><li>Kies bij <b>Instrument</b> jouw instrument, notatie en niveau.</li><li>Controleer de stemming van je band (standaard A = 442 Hz).</li><li>Onder <b>Naslagwerk</b> vind je muziektheorie. Tik op <b>Oefenen</b> om de oefeningen en het logboek te openen.</li><li>Wil je gericht oefenen? Begin met een routine, of kies een losse oefening.</li></ol>
   </div>
   <div class="card">
     <h2>Instrument instellen</h2>
@@ -146,11 +141,11 @@
   <div class="card">
     <h2>Hulpmiddelen</h2>
     <dl class="guideList">
-      <dt>Stemapparaat</dt><dd>Tik op Start en geef toestemming voor de microfoon. Je ziet de noot in jouw notatie. Kies bij <i>Waar mik je op?</i> eventueel een akkoordfunctie.</dd>
+      <dt>Stemapparaat</dt><dd>Tik op Start en geef toestemming voor de microfoon. Je ziet de noot in jouw notatie. Kies bij <i>Waar mik je op?</i> eventueel een akkoordfunctie. Speel een lange toon en bekijk na afloop het verloop in cent. Er wordt geen opname bewaard.</dd>
       <dt>Stemtoon</dt><dd>Stem op gehoor met een aanhoudende referentietoon. Bij Stem-Bes, Stem-A en Stem-F zie je welke noot jij speelt.</dd>
-      <dt>Metronoom</dt><dd>Kies maatsoort, onderverdeling en tempo. Ook onregelmatige maatsoorten zijn mogelijk. De tempoladder versnelt in zelfgekozen stappen.</dd>
+      <dt>Metronoom</dt><dd>Kies maatsoort, onderverdeling en tempo. Ook onregelmatige maatsoorten zijn mogelijk. De tempoladder versnelt in zelfgekozen stappen. Stel onder Maatwisselingen een reeks of stille maten in. Bij 6/8 kun je in tweeën tellen.</dd>
       <dt>Loop</dt><dd>Open een eigen opname, markeer een passage met A en B en oefen eventueel langzamer zonder de toonhoogte te veranderen.</dd>
-      <dt>Muziektheorie</dt><dd>Zoek muzikale termen, tekens en begrippen op. Kies een categorie, lees de speeltip en luister bij intervallen en akkoorden naar een voorbeeld.</dd>
+      <dt>Muziektheorie</dt><dd>Tik op een muziekteken of zoek op een omschrijving zoals ‘punt boven de noot’. Kies een categorie, lees de speeltip en luister bij onder meer ritmes, articulaties, intervallen en akkoorden naar een voorbeeld.</dd>
       <dt>Logboek</dt><dd>Bekijk je oefentijd, weekdoel en tempo-records. Routines en behaalde toonladdertempo’s worden hierin bijgehouden.</dd>
     </dl>
   </div>
@@ -367,6 +362,7 @@
   </div>
 </section>
 
+
 <!-- METRONOOM -->
 <section id="metro">
   <div class="card instrumentPanel metroPanel">
@@ -395,6 +391,7 @@
       <select id="beats"></select><span style="font-size:22px;font-weight:700">/</span>
       <select id="den"><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option><option value="16">16</option></select>
     </div>
+    <div id="compoundRow" hidden><label class="check"><input type="checkbox" id="compoundPulse"> Tel in gepunte kwarten</label></div>
     <div class="row" id="grpRow">
       <label for="grp">Groepering</label><select id="grp" style="flex:1"></select>
     </div>
@@ -402,10 +399,15 @@
       <label for="sub">Onderverdeling</label>
       <select id="sub"><option value="1">geen</option><option value="2">2 per tel</option><option value="3">3 per tel (triool)</option><option value="4">4 per tel</option></select>
     </div>
-    <p class="muted" style="margin:4px 0 0">De onderste noot (2, 4, 8 of 16) bepaalt welke noot één tel krijgt; het tempo geldt voor die noot. Bij bijvoorbeeld 7/8 kies je de groepering, zoals 2+2+3. Het begin van elke groep krijgt dan een licht accent.</p>
+    <p class="muted" style="margin:4px 0 0">Standaard bepaalt de noemer welke noot één tel krijgt. Bij 6/8, 9/8 en 12/8 kun je ook in gepunte kwarten tellen. Bij bijvoorbeeld 7/8 kies je de groepering, zoals 2+2+3. Het begin van elke groep krijgt dan een licht accent.</p>
     <div class="row"><label class="check"><input type="checkbox" id="accent" checked> Accenten (tel 1 en begin van elke groep)</label></div>
     <div class="row"><label for="vol">Volume</label><input type="range" id="vol" min="0" max="100" value="85"></div>
   </div>
+  <details class="card extra32"><summary>Maatwisselingen en stille maten</summary>
+<label for="barChain">Maatreeks</label><input id="barChain" type="text" maxlength="160" placeholder="4/4 3/4 5/8 4/4">
+<p class="muted">Scheid maten met spaties. De ingestelde teleenheid blijft gelijk. Laat leeg voor één vaste maatsoort.</p>
+<label for="quietBars">Na vier hoorbare maten</label><select id="quietBars"><option value="0">Gewoon doortellen</option><option value="1">1 stille maat</option><option value="2">2 stille maten</option><option value="4">4 stille maten</option></select>
+<p id="chainStatus" role="status"></p></details>
   <div class="card">
     <h2>Tempoladder</h2>
     <p class="muted" style="margin:0 0 10px">Begin langzaam en laat de metronoom vanzelf opschuiven. Omlaag kan ook: kies dan een eindtempo onder het starttempo. Ideaal voor die maat die je op de repetitie slim wegmoffelt.</p>
@@ -427,16 +429,21 @@
   <div class="card instrumentPanel tunerPanel">
     <div class="panelTop"><span class="instrumentLabel" id="tuRef">A = 442 Hz</span><span class="liveState" id="tuLive">Gereed</span></div>
     <div class="tunerFace" id="tuFace" data-state="idle">
-      <svg id="tuGauge" viewBox="0 0 320 178" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
-      <div class="tunerReadout">
+      <div class="dial32"><svg id="tuGauge" viewBox="0 0 320 172" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+      
         <div class="note-big" id="tuBig"><span id="tuNote">–</span><small id="tuInfo">Speel een lange toon</small></div>
-        <div class="tuneDeviation"><span id="tuCentValue">–</span><small>cent t.o.v. doel</small></div>
+        </div><div class="tunerReadout"><div class="tuneDeviation"><span id="tuCentValue">–</span><small>cent</small></div>
       </div>
       <div class="sub" id="tuCents">Nog geen meting</div>
     </div>
     <div class="row" style="margin-top:14px"><button class="b big" id="tuStart">Start stemapparaat</button></div>
     <div class="status" id="tuStatus" role="status"></div>
   </div>
+  <div class="card" id="tuTrend" hidden>
+    <div class="panelTop"><h2 style="margin:0">Laatste lange toon</h2><strong id="tuTrendNote"></strong></div>
+    <svg id="tuPlot" viewBox="0 0 320 104" width="100%" role="img" aria-label="Afwijking in cent, van begin tot eind"></svg>
+    <div class="tuStats"><div>Gemiddeld<strong id="tuMean"></strong></div><div>Spreiding<strong id="tuSpread"></strong></div><div>Eind − begin<strong id="tuEnd"></strong></div></div>
+    <details><summary>Hoe lees ik dit?</summary>De groene strook ligt binnen 5 cent van je doel. De spreiding is de standaardafwijking. Een negatief verschil betekent dat je lager eindigde. Je ziet maximaal de laatste 15 seconden. Speel alleen, in een stille ruimte. De analyse is indicatief.</details></div>
   <div class="card">
     <h2>Waar mik je op?</h2>
     <div class="seg" id="tuTarget">

@@ -31,15 +31,13 @@ const MIME = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.js
     await page.locator('#frOk').click();assert(await page.locator('#instrumentBadge').isVisible());
     await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
     await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-    assert.deepEqual((await page.evaluate(()=>caches.keys())).sort().map(k=>k.split(':')[0]),['ander-project','oefenmaatje-v30']);
+    assert.deepEqual((await page.evaluate(()=>caches.keys())).sort().map(k=>k.split(':')[0]),['ander-project','oefenmaatje-v33']);
     await page.locator('#heroPhoto').evaluate(img=>img.decode());
     assert(await page.locator('#heroMedia').isVisible());
     await page.locator('#themeToggle').click();
     assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
     await page.locator('#themeToggle').click();
-    await page.locator('#modeSeg [data-m=simple]').click();
-    assert(!(await page.locator('#extendedTools').isVisible()));
-    await page.locator('#modeSeg [data-m=full]').click();
+    assert(!(await page.locator(".practiceTools").isVisible()));await page.locator("#extendedTools summary").click();assert(await page.locator(".practiceTools").isVisible());
     console.log('PASS onboarding, foto, thema, weergave en cache-isolatie');
     await go('toonladders');
     await page.locator('#sPlayer [data-k=done]').click();
